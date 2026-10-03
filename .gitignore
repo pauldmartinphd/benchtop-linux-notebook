@@ -9,3 +9,7 @@
 # research strategy. Ignored belt-and-suspenders so an in-place `git init`
 # in the source notes folder can never accidentally stage it.
 Patching Research Plan.md
+
+# Working files (designs, audits, a patch): kept with the
+# notes, not published.
+outputs/
