@@ -53,6 +53,14 @@ For a GUI: `firewall-config` (GTK) or Cockpit's firewall panel.
 * [Fedora crypto-policies](https://gitlab.com/redhat-crypto/fedora-crypto-policies)
 * [OpenSUSE crypto-policies](https://en.opensuse.org/SDB:Crypto-policies)
 
+#TODO — Crypto policy and post-quantum cryptography (PQC)
+
+This records an idea, not a decision.  Decide TCBL's system crypto policy and how far to go with post-quantum algorithms.  Prompted by Rocky Linux 10.3 (November 2026), which added ML-KEM key exchange to IKEv2 (libreswan), hybrid ML-KEM key exchange in SSH's FIPS mode, post-quantum OpenPGP verification, and a NO-HMAC-SHA1 crypto-policies subpolicy ([9to5Linux](https://9to5linux.com/rocky-linux-10-3-released-with-more-post-quantum-cryptography-improvements)).
+
+* In Tumbleweed (checked November 21, 2026): crypto-policies and crypto-policies-scripts 20250714, OpenSSL 3.5.3, OpenSSH 10.6p2, GnuTLS 3.8.13, NSS 3.132, and liboqs 0.16.0 with oqs-provider 0.11.0 (the Open Quantum Safe OpenSSL provider).  TCBL changes none of their defaults.
+* To verify on silversurfer, not assumed: which policy is active (`update-crypto-policies --show`); whether OpenSSH negotiates `mlkem768x25519-sha256` by default (`ssh -Q kex`, `ssh -v`); which TLS groups OpenSSL 3.5 offers by default (`openssl list -tls-groups`); and whether GnuTLS and NSS offer hybrid ML-KEM.
+* Questions: whether TCBL sets a policy of its own or a subpolicy (for example disabling SHA-1), and how that interacts with openSUSE's packages; whether oqs-provider belongs in a pattern; Flatpak applications (Firefox included) bring their own TLS libraries and ignore the host's policy; and the disk encryption, Secure Boot and TPM chain, which uses no post-quantum algorithms.
+
 ### Ideas
 
 * fTPM Integration
