@@ -1,6 +1,6 @@
 # Upstream reports
 
-Reports drafted for filing upstream, with where each goes and what to check first. Each moves to the build log, with its link, once filed. Before filing one, search the project's issues for a duplicate (done for 9). Reports decided against are listed at the end; their drafts are in this file's history (commit `f2a8d9e`).
+Reports drafted for filing upstream, with where each goes and what to check first. Each moves to the build log, with its link, once filed. Before filing one, search the project's issues for a duplicate (done for 9). Reports decided against are listed at the end; their drafts are in this file's history (commit `68641e5`).
 
 Source references are to the versions read on November 2, 2026: systemd `main`, tik 1.5.1 (the version in Tumbleweed), and yast-samba-server `master` (5.0.2).
 
