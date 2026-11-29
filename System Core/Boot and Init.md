@@ -101,6 +101,13 @@ No text logins on the virtual consoles.  The first console belongs to the login 
 
 For a rescue shell when the desktop doesn't start: hold Space while the computer starts to show the boot menu, press e, and add `systemd.unit=rescue.target SYSTEMD_SULOGIN_FORCE=1` to the kernel command line.  root has no password, and SYSTEMD_SULOGIN_FORCE=1 lets the rescue shell start without one.  The TPM only unlocks the disk for the unchanged command line, so the disk asks for its recovery key
 
+#TODO — Recovery when the login screen does not start (silversurfer, November 28, 2026).  After a test file in /etc/environment.d set XDG_DATA_DIRS for every session manager, the laptop came up without a login screen: the screen stayed black, Escape showed the boot messages ending at "Finished Plymouth switch root service", and with quiet, loglevel=2 and splash removed the kernel messages ran to about 21 seconds, with services starting, and nothing followed.  The file is the only change since the last good boot; how it stops the login screen is not known, and the repair (removing the file) is not done yet.  Holding Space did not show the boot menu; tapping Escape did.  Open:
+
+- A way to the boot menu that works on every machine, and the instruction above and in 90-tcbl-no-text-login.conf corrected to it
+- A message on screen when the login screen fails, in place of a black or frozen screen
+- Each repair path tested: the rescue target above, a text login for one boot (systemd.wants=getty@tty2.service), ssh, and the previous snapshot from the boot menu
+- Tests that change /etc go to a VM first
+
 ## The Disk Prompt and Restarts
 
 The laptop restarted on November 2 at 22:08 while suspended and waited at the disk prompt until the next afternoon.  Nothing manages power at the prompt: logind, which suspends on a closed lid, and GNOME start only once the disk is unlocked.

@@ -54,6 +54,8 @@ Fingerprint (November 8, 2026): the first login takes the password, which also u
 - Not in the common PAM stack: with `pam_fprintd` there, GDM's password login also accepted a fingerprint.  The first version (`pam-config -a --fprintd`) did that and was replaced the same day.
 - Tested on silversurfer, November 15: works as described.
 
+#TODO — Unlocking after sleep ended the session (silversurfer, November 28, 2026, GNOME 51.1).  After three misread fingerprints at the unlock prompt, GDM's worker for the session (gdm-session-worker) died with SIGTRAP, the session's GNOME services stopped and GDM showed the login screen.  The journal has 201 failed gdm-password conversations from that second, with process IDs in one narrow range, which suggests that the prompt restarted authentication in a burst; not confirmed.  TCBL configures nothing on this path.  Open: the stack trace (`sudo coredumpctl info 7089`), fprintd's and GNOME Shell's messages from that boot, and whether three wrong reads reproduce it.  GNOME Shell's login and unlock code was reorganized in 51; 50.5 and earlier have the previous single file
+
 #TODO — Secret Service: oo7 in place of gnome-keyring
 
 - Fedora 45 switches its GNOME desktops' Secret Service from gnome-keyring to oo7 (accepted change; oo7 migrates the existing keyrings and comes with a PAM module).  Tumbleweed packages oo7 0.4.3 (`oo7-daemon`, `oo7-portal`, `oo7-cli`) but no PAM module, so it could not unlock at login yet; TCBL uses gnome-keyring 51.1.  Revisit when Tumbleweed has the PAM module, or GNOME or openSUSE makes oo7 the default.
