@@ -1,6 +1,6 @@
 # Technicomp Benchtop Linux — Build Configuration
 
-Technicomp Benchtop Linux is an immutable GNOME desktop image built with kiwi on the openSUSE Build Service. It is based on openSUSE Tumbleweed. The image is assembled against a tested Tumbleweed snapshot, and each package's source is held in a GitHub repository that the Build Service retrieves automatically through scmsync. Because the image is immutable, the entire package set must resolve as a single unit; when it does, the Build Service produces the image, and the running system is updated afterwards by transactional-update.
+The openSUSE Build Service uses KIWI to build Benchtop’s immutable GNOME workstation image from a tested Tumbleweed snapshot. It retrieves the package sources from GitHub through scmsync and builds the image once it can resolve the full package set. Installed systems receive updates through transactional-update.
 
 ## Base distribution
 

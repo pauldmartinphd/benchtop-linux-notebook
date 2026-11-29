@@ -1,14 +1,14 @@
 # Technicomp Benchtop Linux — design notes
 
-Benchtop Linux is a GNOME workstation built on openSUSE Tumbleweed, with an immutable base updated through transactional-update. The design keeps the development tools and applications current while taking a more conservative approach to the kernel and desktop: an upstream kernel.org LTS kernel and GNOME’s old stable release (n−1). GNOME Software is the application manager, with Flatpak for GUI applications and Homebrew for additional CLI tools. Planned AppImage support adds an AppImage backend and AppImageHub integration to GNOME Software, with per-user installation under `~/Applications/` and generated desktop launchers.
+The November x86-64 alpha uses openSUSE Tumbleweed’s kernel and GNOME desktop. It updates the base system with transactional-update. Users can install Flatpaks through GNOME Software and run the included `brew` command to set up Homebrew in their own accounts.
 
-These notes record the design, configuration choices, experiments, and unresolved questions. [Build Configuration](Build%20Configuration.md) describes the working Tumbleweed/OBS image and its source repositories. It also identifies work still needed for the custom kernel and GNOME release policy; those design goals should not be read as completed build features.
+Benchtop plans to keep Tumbleweed’s development tools while tracking an upstream LTS kernel and the preceding upstream-supported GNOME release (n−1). The proposed AppImageHub backend would install AppImages in `~/Applications/` and create their desktop launchers.
+
+[Build Configuration](Build%20Configuration.md) documents the working image and links to its package sources.
 
 Start with the [distro vision](System%20Core/Distro%20Vision.md) for the intended workstation, then use the topic notes below. Package lists are working selections and candidates, not an inventory verified against a released image. Configuration snippets describe the intended settings or experiments; the implementation lives in the separate build repositories.
 
 ## Supported hardware baseline
-
-The minimum design and test target is:
 
 * CPU: x86-64-v3, 4 cores minimum; 8 cores recommended
 * Memory: 16 GB minimum; 32 GB or more recommended
@@ -16,7 +16,7 @@ The minimum design and test target is:
 * Display: 1920 × 1080 minimum
 * Graphics: hardware acceleration suitable for the supported GNOME/Wayland stack
 
-Lower-spec hardware may work, but it is outside the design and test target. The project does not aim to make this workstation environment suitable for very limited hardware.
+Older or smaller systems may run Benchtop outside this test baseline.
 
 ## Notes by topic
 

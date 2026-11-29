@@ -2,9 +2,9 @@
 
 ## Touchpad / Kinetic Scrolling
 
-The aim is consistent kinetic scrolling across applications, with a way to adjust speed for different touchpads and touchscreens. The original notes question whether more of that behavior should live in the compositor rather than being implemented separately by applications and toolkits. The proposal also needs to prevent momentum from transferring unexpectedly between windows.
+Kinetic scrolling should feel consistent across applications and stop when focus moves to another window. Users need a speed setting for their touchpad or touchscreen.
 
-Input passes through libinput, the display/compositor stack, and the application toolkit. The exact responsibilities need to be traced for the target applications before choosing an implementation.
+Trace scroll events from libinput through the compositor to the application toolkit to determine where momentum and speed should be controlled.
 
 ### Momentum algorithm references
 

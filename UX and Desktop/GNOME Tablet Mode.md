@@ -1,6 +1,6 @@
 # GNOME Tablet Mode
 
-The goal is a touch interface with larger controls and workspace behavior suited to a tablet. These notes retain the selected interactions and the extension recipe; extension compatibility needs checking against the GNOME release in the image.
+Tablet mode needs larger touch targets and workspaces that can be managed by touch. Check the extensions below against the GNOME release in the image.
 
 ## Settings
 

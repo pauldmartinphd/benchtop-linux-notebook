@@ -2,9 +2,7 @@
 
 ## Latency (Desktop Responsiveness)
 
-Measure whether the desktop remains responsive under heavy background load. The original notes named large file copies, video encoding, and all-core compilation as the main tests. The expanded procedure below is a proposed test plan; no results are recorded here.
-
-Measure GUI FPS and input latency under:
+This test plan measures how background work affects desktop frame rate and input latency. Run each workload separately:
 
 * Large file copies (e.g., 50GB dd or rsync between disks)
 * Video encoding script (e.g., ffmpeg x265 encoding, all cores)
@@ -26,7 +24,7 @@ Test procedure:
 3. Interaction test: Open/close apps, switch windows, scroll web pages, drag windows, play video
 4. Record: Frame times, scheduling latency percentiles (p50, p95, p99, max)
 
-Proposed target from the expanded notes: p99 scheduling latency below 1 ms, with no visible window-management stutter under full CPU load. This remains a target to validate, not a measured result or a substitute for input-to-display measurements.
+The proposed target under full CPU load is p99 scheduling latency below 1 ms, with no visible window-management stutter. Measure input-to-display latency separately.
 
 ## Throughput
 

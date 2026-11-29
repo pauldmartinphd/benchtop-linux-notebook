@@ -73,7 +73,7 @@ What NixOS makes harder, stated honestly: FHS-assuming binaries need `programs.a
 
 ## 3. Core architecture decisions
 
-### 3.1 Base: nixos-unstable, flake-pinned, CI-gated
+### 3.1 Pinning the base system
 
 The system is a flake whose primary input is `github:NixOS/nixpkgs/nixos-unstable`. We do not track the branch live; we ship **tested lock snapshots**. CI bumps `flake.lock` daily, evaluates, builds the full system closure for all hosts plus the ISO, runs a smoke test (boot the ISO in a VM), pushes to the binary cache, and auto-merges on green. A red bump stays open with the failure attached and retries next day.
 
@@ -208,7 +208,7 @@ Column key: **Source** = the note file the decision comes from; **Phase** per §
 | Benchmark harness | Scripted per Benchmarking.md: cyclictest p99 under load matrix, MangoHUD frametime logging, fio/iperf3/stream/kernel-compile throughput; comparisons vs stock, CachyOS, Clear Linux, and Fedora defaults; the HZ=1000 experiment pairs with NO_HZ_FULL as the note prescribes; drives §3.2 and scheduler/THP decisions | Benchmarking | C |
 | Preload/ananicy/nohang/bpftune/auto-cpufreq/zorin-exec-guard | **Not** shipped by default (overlap and regression risk with oomd/scx/tuned; exec-guard duplicates Flatpak sandboxing rationale); documented as opt-ins in docs | Gaming Mode, Power Management | — |
 
-### 5.3 Desktop: GNOME (old-stable), theming, fonts, input
+### 5.3 GNOME desktop configuration
 
 | Area | Implementation | Source | Phase |
 |---|---|---|---|
@@ -235,7 +235,7 @@ Column key: **Source** = the note file the decision comes from; **Phase** per §
 | Security tools | `profiles/security-tools`: Wireshark/termshark, Ghidra, imHex, Seer+GDB, mitmproxy, nmap/rustscan, Sleuthkit/Autopsy ⚠ (packaging state), Volatility, Hashcat, John, Cyberchef, fail2ban (for exposed hosts). The note's open categories: "OS hash-check installs" is satisfied natively (Nix verifies every store path by hash, and the ISO ships checksummed/signed); exploit-scanning and web-scanning tool selection (nuclei/ZAP class) is backlog | Security Tools | E |
 | Rust replacements | Watch item (sudo-rs et al. per Ubuntu's path) — adopt when nixpkgs/NixOS offers first-class switches; not v1 | Security Architecture (Scratch) | — |
 
-### 5.5 Networking, printing, sharing
+### 5.5 Network services
 
 | Area | Implementation | Source | Phase |
 |---|---|---|---|

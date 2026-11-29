@@ -1,6 +1,6 @@
 # Distro vision
 
-Benchtop is intended to be a complete technical workstation: an immutable base with the drivers, firmware, development tools, and desktop integration needed for ordinary work already configured. The active build uses openSUSE Tumbleweed. The kernel and GNOME are intended to follow upstream-maintained releases more conservatively than the rest of the system: kernel.org LTS and GNOME old stable (n−1). [Build Configuration](../Build%20Configuration.md) records what is implemented and what remains to be built.
+Benchtop uses openSUSE Tumbleweed to build an immutable workstation with its development tools and hardware support preconfigured. The release plan calls for an upstream LTS kernel and GNOME old stable (n−1). [Build Configuration](../Build%20Configuration.md) documents the current image.
 
 The base should be small enough to understand and maintain, without requiring users to assemble basic hardware support themselves. That includes GPU and Wi-Fi drivers, printer and scanner support, function keys, and proprietary drivers or firmware where needed. Remove obsolete dependencies such as GTK2 and Python 2 where the supported application set allows it. Prefer userspace implementations for legacy filesystems and file-sharing protocols.
 
@@ -12,15 +12,13 @@ Compatibility with existing system-administration tools and practices is a subst
 
 ## Supported hardware baseline
 
-The minimum design and test target is:
-
 * CPU: x86-64-v3, 4 cores minimum; 8 cores recommended
 * Memory: 16 GB minimum; 32 GB or more recommended
 * Storage: 256 GB SSD minimum; 1 TB recommended
 * Display: 1920 × 1080 minimum
 * Graphics: hardware acceleration suitable for the supported GNOME/Wayland stack
 
-Lower-spec hardware may work, but it is outside the design and test target. The project does not aim to make this workstation environment suitable for very limited hardware.
+Older or smaller systems may run Benchtop outside this test baseline.
 
 ## Applications and settings
 
@@ -44,4 +42,4 @@ These are design explorations. The original list also proposed ZFS root with a l
 
 Bluefin is a reference for providing upstream tools and keeping application workflows portable across distributions. Benchtop uses GNOME Software rather than adopting Bluefin’s Bazaar choice. See its [introduction](https://docs.projectbluefin.io/introduction), [developer environment](https://docs.projectbluefin.io/bluefin-dx), and [command-line tools](https://docs.projectbluefin.io/command-line).
 
-Two questions in the original notes remain research hypotheses: whether rolling distributions deliver security fixes faster than distributions maintaining older releases, and whether language-native package managers such as pip and npm provide a better update path than distro-managed libraries. Neither should be presented as an established result of these design notes.
+How quickly do upstream security fixes reach users of rolling distributions and distributions that backport fixes? A related question is whether users get library updates sooner through pip or npm than through their distribution.
