@@ -206,9 +206,9 @@ Note: OpenSUSE's kernel accepts only a signed database (CONFIG_CFG80211_REQUIRE_
 ## Monitoring Services
 
 ### Log Monitoring
-Only root and the members of systemd-journal read the whole system journal.  Upstream systemd also gives read access to the wheel and adm groups (ACLs in its tmpfiles.d/systemd.conf), but OpenSUSE builds systemd with -Dadm-group=false -Dwheel-group=false, so on Benchtop administrators (wheel) read only their own journal
+On OpenSUSE only root and the members of systemd-journal read the whole system journal.  Upstream systemd also gives read access to the wheel and adm groups (ACLs in its tmpfiles.d/systemd.conf), but OpenSUSE builds systemd with -Dadm-group=false -Dwheel-group=false.  Benchtop restores the wheel ACLs with upstream's own lines, unchanged, in 90-tcbl-journal-wheel.conf (benchtop-settings), so administrators read the system journal without sudo, as they use dumpcap and the SMBus devices.  This covers anyone made an administrator later.  The ACLs are set at boot; on a system installed before the change, journal files archived before that boot stay readable only by root and systemd-journal until they rotate out
 
-#TODO — Journal access for administrators.  Either add users to systemd-journal when they are created (the installer and GNOME's account creation), or give wheel the read ACL that upstream systemd sets, in a 90-tcbl- tmpfiles.d drop-in, as Benchtop gives dumpcap and the SMBus devices to wheel.  The second covers anyone made an administrator later
+#TODO — Check on silversurfer after the update: journalctl -b as an administrator, without sudo, shows the system's messages and no hint about groups; getfacl /var/log/journal lists group:wheel:r-x
 
 ### Core Dumps
 

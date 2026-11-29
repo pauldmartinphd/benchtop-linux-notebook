@@ -65,4 +65,4 @@ There is no daily record before the notes were imported. This background comes f
 | [2026-11-19](2026-11-19.md) | The dock dropped after a resume, then a hang in the next suspend; TCBL's user services run for the login screen's user |
 | [2026-11-20](2026-11-20.md) | Tumbleweed moves to Agama by the end of 2026 |
 | [2026-11-21](2026-11-21.md) | chrony's `-s` has no Bugzilla report; sdbootutil fix prepared |
-| [2026-11-28](2026-11-28.md) | sdbootutil link removed; status of the other workarounds |
+| [2026-11-28](2026-11-28.md) | sdbootutil link removed; status of the other workarounds; online Agama installer; journal access for wheel |
