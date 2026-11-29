@@ -10,9 +10,9 @@ Start with the [distro vision](System%20Core/Distro%20Vision.md) for the intende
 
 The minimum design and test target is:
 
-* CPU: x86-64-v3, 4 cores / 8 threads or better
+* CPU: x86-64-v3, 4 cores minimum; 8 cores recommended
 * Memory: 16 GB minimum; 32 GB or more recommended
-* Storage: 1 TB SSD minimum
+* Storage: 256 GB SSD minimum; 1 TB recommended
 * Display: 1920 × 1080 minimum
 * Graphics: hardware acceleration suitable for the supported GNOME/Wayland stack
 
