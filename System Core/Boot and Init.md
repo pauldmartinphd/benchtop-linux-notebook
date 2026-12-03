@@ -105,14 +105,14 @@ For a rescue shell when the desktop doesn't start: tap Escape repeatedly while t
 
 - Boot menu: holding Space did not show it; tapping Escape did
 - Rescue shell: the instruction as documented until December 3 (a bare SYSTEMD_SULOGIN_FORCE=1) ended in "Cannot open access to console, the root account is locked"; the systemd.setenv= form above worked
-- ssh: not tested.  The attempt went to another device's address, which was mistaken for silversurfer's; whether sshd is enabled is not checked
+- ssh: not tested during the failure; the attempt went to another device's address, which was mistaken for silversurfer's.  After the repair, ssh from magneto works by address and not by name (silversurfer and silversurfer.pauldmartin.net do not resolve), so it would have been a repair path only with the address known
 - Not tried: a text login for one boot (systemd.wants=getty@tty2.service), the debug shell (systemd.debug_shell, Ctrl+Alt+F9), the previous snapshot from the boot menu
 
 Open:
 
 - A way to the boot menu that works on every machine
 - A message on screen when the login screen fails, in place of a black or frozen screen
-- Whether ssh should be available for repair
+- Finding a TCBL machine by name on the local network (ssh works by address only); silversurfer.local is not tried yet
 - The untried repair paths, in a VM
 - Tests that change /etc go to a VM first
 
