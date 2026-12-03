@@ -105,7 +105,7 @@ For a rescue shell when the desktop doesn't start: tap Escape repeatedly while t
 
 - Boot menu: holding Space did not show it; tapping Escape did
 - Rescue shell: the instruction as documented until December 3 (a bare SYSTEMD_SULOGIN_FORCE=1) ended in "Cannot open access to console, the root account is locked"; the systemd.setenv= form above worked
-- ssh: refused at the address taken to be silversurfer's (10.0.0.229, no host name in the router's list); whether sshd is enabled is not checked
+- ssh: not tested.  The attempt went to another device's address, which was mistaken for silversurfer's; whether sshd is enabled is not checked
 - Not tried: a text login for one boot (systemd.wants=getty@tty2.service), the debug shell (systemd.debug_shell, Ctrl+Alt+F9), the previous snapshot from the boot menu
 
 Open:
