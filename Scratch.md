@@ -10,6 +10,7 @@ https://github.com/AnnoyingTechnology/gnome-extension-cool-my-ryzen-ai-max
 ## Applications
 https://github.com/wimpysworld/sidra
 https://github.com/n4n0GH/Indeks (to try myself, not for Benchtop: a document manager for KDE Plasma in the spirit of DEVONthink and EagleFiler; it indexes folders in place. Qt 6 and Kirigami, GPL-2.0-or-later, Flatpak and AppImage from its own releases)
+https://github.com/oxcar/mapache (a native desktop OpenStreetMap editor with iD's presets, checks while editing and an optional 3D view; in beta. GPL-3.0, releases for Linux, macOS and Windows)
 
 ## Hardware families to investigate
 
