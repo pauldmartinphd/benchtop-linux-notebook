@@ -99,13 +99,21 @@ No text logins on the virtual consoles.  The first console belongs to the login 
     NAutoVTs=0
     ReserveVT=0
 
-For a rescue shell when the desktop doesn't start: hold Space while the computer starts to show the boot menu, press e, and add `systemd.unit=rescue.target SYSTEMD_SULOGIN_FORCE=1` to the kernel command line.  root has no password, and SYSTEMD_SULOGIN_FORCE=1 lets the rescue shell start without one.  The TPM only unlocks the disk for the unchanged command line, so the disk asks for its recovery key
+For a rescue shell when the desktop doesn't start: tap Escape repeatedly while the computer starts to show the boot menu, press e, and add `systemd.unit=rescue.target systemd.setenv=SYSTEMD_SULOGIN_FORCE=1` to the kernel command line.  root has no password, and SYSTEMD_SULOGIN_FORCE=1 lets the rescue shell start without one; systemd hands it to the rescue shell only in the systemd.setenv= form.  The TPM only unlocks the disk for the unchanged command line, so the disk asks for its recovery key.  Used on silversurfer on December 3, 2026, with quiet, loglevel=2 and splash also removed from the line
 
-#TODO — Recovery when the login screen does not start (silversurfer, November 28, 2026).  After a test file in /etc/environment.d set XDG_DATA_DIRS for every session manager, the laptop came up without a login screen: the screen stayed black, Escape showed the boot messages ending at "Finished Plymouth switch root service", and with quiet, loglevel=2 and splash removed the kernel messages ran to about 21 seconds, with services starting, and nothing followed.  The file is the only change since the last good boot; how it stops the login screen is not known, and the repair (removing the file) is not done yet.  Holding Space did not show the boot menu; tapping Escape did.  Open:
+#TODO — Recovery when the login screen does not start (silversurfer, November 28 to December 3, 2026).  After a test file in /etc/environment.d set XDG_DATA_DIRS for every session manager, the laptop came up without a login screen: the screen stayed black, Escape showed the boot messages ending at "Finished Plymouth switch root service", and with quiet, loglevel=2 and splash removed the kernel messages ran to about 21 seconds, with services starting, and nothing followed.  Removing the file from the rescue shell restored the boot, so the file was the cause; how it stops the login screen is not known, and no log of the failed boots was kept as far as is known.  What the repair showed:
 
-- A way to the boot menu that works on every machine, and the instruction above and in 90-tcbl-no-text-login.conf corrected to it
+- Boot menu: holding Space did not show it; tapping Escape did
+- Rescue shell: the instruction as documented until December 3 (a bare SYSTEMD_SULOGIN_FORCE=1) ended in "Cannot open access to console, the root account is locked"; the systemd.setenv= form above worked
+- ssh: refused at the address taken to be silversurfer's (10.0.0.229, no host name in the router's list); whether sshd is enabled is not checked
+- Not tried: a text login for one boot (systemd.wants=getty@tty2.service), the debug shell (systemd.debug_shell, Ctrl+Alt+F9), the previous snapshot from the boot menu
+
+Open:
+
+- A way to the boot menu that works on every machine
 - A message on screen when the login screen fails, in place of a black or frozen screen
-- Each repair path tested: the rescue target above, a text login for one boot (systemd.wants=getty@tty2.service), ssh, and the previous snapshot from the boot menu
+- Whether ssh should be available for repair
+- The untried repair paths, in a VM
 - Tests that change /etc go to a VM first
 
 ## The Disk Prompt and Restarts

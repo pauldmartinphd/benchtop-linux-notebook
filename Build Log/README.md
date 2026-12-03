@@ -66,3 +66,4 @@ There is no daily record before the notes were imported. This background comes f
 | [2026-11-20](2026-11-20.md) | Tumbleweed moves to Agama by the end of 2026 |
 | [2026-11-21](2026-11-21.md) | chrony's `-s` has no Bugzilla report; sdbootutil fix prepared |
 | [2026-11-28](2026-11-28.md) | sdbootutil link removed; status of the other workarounds; online Agama installer; journal access for wheel; silversurfer: session lost at unlock, no login screen after a test |
+| [2026-12-03](2026-12-03.md) | silversurfer repaired from the rescue shell; the rescue instruction corrected |
