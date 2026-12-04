@@ -128,9 +128,9 @@ https://github.com/gissf1/zram-hibernate/issues
 
     systemctl enable --now systemd-oomd.service
 
-#TODO — A low-memory window, as on macOS (Paul, December 4, 2026; priority: high). A daemon watches memory pressure (PSI, `/proc/pressure/memory`) and, before the system runs out, opens a window like macOS's Force Quit Applications: a list of what is running, from which the user quits what they choose. Two tabs: one for graphical applications, one for command-line programs. This is the low-memory GUI that [Distro Vision](../System%20Core/Distro%20Vision.md) asks for. To work out:
+#TODO — A low-memory window, as on macOS (Paul, December 4, 2026; priority: high). A daemon watches memory pressure (PSI, `/proc/pressure/memory`) and, before the system runs out, opens a window like macOS's Force Quit Applications: a list of what is running, from which the user quits what they choose. Two tabs: one for graphical applications, one for command-line programs. This is the low-memory GUI that [Distro Vision](../System%20Core/Distro%20Vision.md) asks for. Decided (Paul, December 4): the window opens before systemd-oomd starts killing, so that the user has the choice first; oomd stays as the last resort behind it. To work out:
 
-- How it sits with systemd-oomd, which acts on the same signal by killing: the window has to come first, with oomd as the last resort behind it.
+- The two thresholds: the window's has to be reached well before oomd's limits, with time left for the user to act.
 - Where each list comes from: GNOME Shell knows the graphical applications; command-line programs would come from sessions and control groups. What to show beside each entry (memory use, so the choice is informed).
 - How the window appears and stays usable when memory is already short: started early and kept in memory, or part of GNOME Shell.
 - What GNOME and GLib already provide for low memory (GLib's memory monitor and its warning signal); not checked.
