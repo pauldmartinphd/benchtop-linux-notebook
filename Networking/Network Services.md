@@ -30,7 +30,10 @@ Change line `hosts: files mdns_minimal [NOTFOUND=return] dns` to:
 - firewalld's own zones already express the kinds: public allows ssh and dhcpv6-client; home and internal add mdns and samba-client; work allows ssh and dhcpv6-client. On a connection marked home, the `.local` name above would be answered.
 - NetworkManager keeps the zone per connection (`connection.zone`) and firewalld applies it. GNOME Settings 51.1 has no control for it; nm-connection-editor has one (General, "Firewall zone"), as do Cockpit and nmcli.
 - firewalld has no drop-in files for zones: a zone is changed by a whole file in `/etc/firewalld/zones` or by `firewall-cmd`, as `cockpit-firewalld` does. Policies are separate files (`/usr/lib/firewalld/policies`).
-- To work out: how the public zone loses ssh and Cockpit and the other zones gain Cockpit in a supported way (Fedora Workstation ships a zone of its own as a precedent), and where the user chooses the kind of network.
+- Decided (Paul, December 3): TCBL redefines `public` itself, with nothing open; home and work are the kinds with open ports; internal is not one of TCBL's kinds. Not Fedora's way (a zone of its own made the default), which would leave firewalld's `public` with ssh.
+- Draft: `/etc/firewalld/zones/public.xml` (firewalld's documented override of a zone) with no services, and a policy, `/usr/lib/firewalld/policies/tcbl-cockpit.xml`, that allows Cockpit from home and work to the host; ssh is in firewalld's own home and work; `cockpit-firewalld` leaves the admin pattern.
+- Tried with firewalld 2.1.1 and three network namespaces, not on TCBL: from the public network ssh, Cockpit and another port are rejected; from home and from work ssh and Cockpit connect and the other port is rejected; ping is answered from all three.
+- Open: whether `public` keeps `dhcpv6-client`, without which a network that assigns IPv6 addresses by DHCPv6 gives the machine none; an interface without a zone, such as Tailscale's, falls into `public`; an installed system that already has its own `public.xml` (silversurfer) keeps it; firewalld's other zones, internal among them, stay in its list; where the user chooses the kind of network.
 
 ## File Sharing
 
