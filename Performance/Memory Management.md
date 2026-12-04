@@ -53,6 +53,8 @@ See https://wiki.linuxaudio.org/wiki/system_configuration#sysctlconf
 
 Note: there is a lot of debate about these settings. Depending on the workload it can help performance, hurt performance (on memory pressure) or make no difference. `always` is opt-out and `madvise` is opt-in. The selected desktop policy is `always`, with the shrinker splitting huge pages that are mostly zeros. The [gaming proposal](Gaming%20Mode.md) disables proactive compaction during a session and restores the previous settings afterward; its benefit still needs measurement on the target workload.
 
+#TODO — CachyOS removed its `thp-shrinker.conf` on December 4, 2026 as obsolete (CachyOS-Settings `a0b6dc1`; the commit gives no reason, and its pull request, 328, could not be read that day). TCBL's `90-tcbl-thp-shrinker.conf` has the same setting. Find out why it is obsolete there (a kernel change, or a change of CachyOS's own kernel) and whether that applies to Tumbleweed's kernel.
+
 ###### 2024-09-07 Note: I think maybe we want 2MB THP to minimize TLB use
 See also: https://www.phoronix.com/news/Glibc-malloc-2MB-THP-AArch64
 
