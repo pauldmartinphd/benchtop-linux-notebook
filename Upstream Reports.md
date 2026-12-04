@@ -104,6 +104,53 @@ Seen with `sdbootutil-1+git20261026.4e266f0` on Tumbleweed (which still reads th
 Expected: each drop-in name contributes once. One way: skip a running-system drop-in whose name was already listed from the snapshot, so that the snapshot's own file wins, in the same way an `/etc` file replaces the `/usr/lib` file of the same name.
 ~~~
 
+## 10. openSUSE tuned: tuned-ppd cannot write its log, `/var/log/tuned` is created with `var_log_t`
+
+- Where: <https://bugzilla.opensuse.org>, product openSUSE Tumbleweed, component SELinux, summary with the `[SELinux]` prefix and the body in the SELinux team's form, as in bsc#1241061.
+- Status: seen on the VM installation of December 4, 2026 (tuned 2.28.0-1.1, selinux-policy 20261127-1.1), not on silversurfer, whose directory has the right label. Cause confirmed there and in openSUSE's `tuned.spec` (pool/tuned, September 29): the directory is a `%ghost` entry and `tmpfiles.d/tuned.conf` creates only `/run/tuned`. A tmpfiles line corrected it on the VM (tried with mode 0755 in `/etc/tmpfiles.d`, on the existing directory). TCBL carries the line in `90-tcbl-tuned-log.conf`; to drop when the package has it.
+- Bugzilla search, December 4: no report of this. bsc#1241061 ("[SELinux] tuned-ppd errors", April 2025, fixed) was another file, `/etc/tuned/ppd_base_profile`, left with an old label. The forum thread of September 2026 has the same denial and names no report (<https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986>).
+- Before filing: paste the audit line (`sudo grep 'comm="tuned-ppd"' /var/log/audit/audit.log | head -1` on the VM).
+
+Title:
+
+~~~
+[SELinux] tuned-ppd cannot write its log: /var/log/tuned is created with var_log_t
+~~~
+
+Body:
+
+~~~
+Operating System: openSUSE Tumbleweed 20261203 packages, fresh installation with Agama (a Tumbleweed derivative; tuned and selinux-policy are Tumbleweed's)
+SELinux status, mode and policy name: enabled, enforcing, targeted
+SELinux policy version and repository: selinux-policy-20261127-1.1, repo-oss
+The software (incl. version) that is affected by the SELinux issue and the error message: tuned-ppd 2.28.0-1.1. tuned-ppd.service fails at every start:
+
+PermissionError: [Errno 13] Permission denied: '/var/log/tuned/tuned-ppd.log'
+
+SELinux Audit log:
+
+[paste the line]
+
+Any other important details:
+
+/var/log/tuned has the wrong label, on a new installation:
+
+# ls -ldZ /var/log/tuned
+drwxr-xr-x. 1 root root system_u:object_r:var_log_t:s0 18 Dec  4 16:18 /var/log/tuned
+# matchpathcon /var/log/tuned
+/var/log/tuned	system_u:object_r:tuned_log_t:s0
+
+The tuned package has the directory only as %ghost (tuned.spec: "%ghost %attr(750, root, root) %dir %{_localstatedir}/log/tuned"), and its tmpfiles.d/tuned.conf creates only /run/tuned. So tuned creates /var/log/tuned itself at its first start, and the directory takes the label of /var/log. tuned.log in it gets tuned_log_t, but tuned-ppd may not write to the directory.
+
+restorecon fixes it. A line in tuned's tmpfiles.d/tuned.conf would prevent it:
+
+d /var/log/tuned 0750 root root -
+
+With such a line in /etc/tmpfiles.d the directory got tuned_log_t and tuned-ppd started.
+
+Same denial in the forum, September: https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986
+~~~
+
 ## Not filed (decided November 20, 2026)
 
 - 1. yast2-samba-server, `Supplements: samba`: YaST is being retired, and TCBL is not affected (its base pattern conflicts with `yast2`).
