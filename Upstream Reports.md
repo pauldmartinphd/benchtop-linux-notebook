@@ -109,7 +109,7 @@ Expected: each drop-in name contributes once. One way: skip a running-system dro
 - Where: <https://bugzilla.opensuse.org>, product openSUSE Tumbleweed, component SELinux, summary with the `[SELinux]` prefix and the body in the SELinux team's form, as in bsc#1241061.
 - Status: seen on the VM installation of December 4, 2026 (tuned 2.28.0-1.1, selinux-policy 20261127-1.1), not on silversurfer, whose directory has the right label. Cause confirmed there and in openSUSE's `tuned.spec` (pool/tuned, September 29): the directory is a `%ghost` entry and `tmpfiles.d/tuned.conf` creates only `/run/tuned`. A tmpfiles line corrected it on the VM (tried with mode 0755 in `/etc/tmpfiles.d`, on the existing directory). TCBL carries the line in `90-tcbl-tuned-log.conf`; to drop when the package has it.
 - Bugzilla search, December 4: no report of this. bsc#1241061 ("[SELinux] tuned-ppd errors", April 2025, fixed) was another file, `/etc/tuned/ppd_base_profile`, left with an old label. The forum thread of September 2026 has the same denial and names no report (<https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986>).
-- December 4: title and body entered in Bugzilla's form in the app's browser, as below; not yet submitted. The audit line is given without its pid and inode.
+- Filed December 4 as [bsc#1293386](https://bugzilla.opensuse.org/show_bug.cgi?id=1293386) (openSUSE Tumbleweed, SELinux), from the account technicomplabs@pauldmartin.org, with the text below; the audit line is given without its pid and inode. When the package has the line, TCBL's `90-tcbl-tuned-log.conf` goes.
 
 Title:
 

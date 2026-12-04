@@ -67,4 +67,4 @@ There is no daily record before the notes were imported. This background comes f
 | [2026-11-21](2026-11-21.md) | chrony's `-s` has no Bugzilla report; sdbootutil fix prepared |
 | [2026-11-28](2026-11-28.md) | sdbootutil link removed; status of the other workarounds; online Agama installer; journal access for wheel; silversurfer: session lost at unlock, no login screen after a test |
 | [2026-12-03](2026-12-03.md) | silversurfer repaired from the rescue shell; the rescue instruction corrected |
-| [2026-12-04](2026-12-04.md) | firewall: Tailscale in work, public fully closed; TODOs: choosing the kind of network, a low-memory window, the outbound firewall in GNOME Settings; Avahi the only mDNS responder; first Agama installation in a VM; a GRUB theme for the installer medium |
+| [2026-12-04](2026-12-04.md) | firewall: Tailscale in work, public fully closed; TODOs: choosing the kind of network, a low-memory window, the outbound firewall in GNOME Settings; Avahi the only mDNS responder; first Agama installation in a VM and what its checks found; a GRUB theme for the installer medium; discard through LUKS; the time zone from the location; tuned-ppd (bsc#1293386) |
