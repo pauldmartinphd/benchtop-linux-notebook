@@ -51,9 +51,9 @@ See https://wiki.linuxaudio.org/wiki/system_configuration#sysctlconf
 	w! /sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none - - - - 409
 [Link](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/lib/tmpfiles.d/thp-shrinker.conf)
 
-Note: there is a lot of debate about these settings. Depending on the workload it can help performance, hurt performance (on memory pressure) or make no difference. `always` is opt-out and `madvise` is opt-in. The selected desktop policy is `always`, with the shrinker splitting huge pages that are mostly zeros. The [gaming proposal](Gaming%20Mode.md) disables proactive compaction during a session and restores the previous settings afterward; its benefit still needs measurement on the target workload.
+Note: there is a lot of debate about these settings. Depending on the workload it can help performance, hurt performance (on memory pressure) or make no difference. `always` is opt-out and `madvise` is opt-in. The selected desktop policy is `always`, without the shrinker setting since December 4, 2026 (below). The [gaming proposal](Gaming%20Mode.md) disables proactive compaction during a session and restores the previous settings afterward; its benefit still needs measurement on the target workload.
 
-#TODO — CachyOS removed its `thp-shrinker.conf` on December 4, 2026 as obsolete (CachyOS-Settings `a0b6dc1`; the commit gives no reason, and its pull request, 328, could not be read that day). TCBL's `90-tcbl-thp-shrinker.conf` has the same setting. Find out why it is obsolete there (a kernel change, or a change of CachyOS's own kernel) and whether that applies to Tumbleweed's kernel.
+Dropped December 4, 2026 (Paul): the shrinker setting above is no longer in tc-benchtop-settings (`923bdb5`). CachyOS removed its `thp-shrinker.conf` the same day as obsolete (CachyOS-Settings `a0b6dc1`, pull request 328), with the kernel's message as the reason: "khugepaged: mTHP collapse does not support max_ptes_none values other than 0 or 511, defaulting to 0". `max_ptes_none` is back at the kernel's default, 511, which leaves the shrinker inactive. Not checked: whether Tumbleweed's kernel prints that message (`journalctl -k | grep khugepaged`).
 
 ###### 2024-09-07 Note: I think maybe we want 2MB THP to minimize TLB use
 See also: https://www.phoronix.com/news/Glibc-malloc-2MB-THP-AArch64
