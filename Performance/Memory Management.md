@@ -127,3 +127,11 @@ https://github.com/gissf1/zram-hibernate/issues
 ## OOM Killer
 
     systemctl enable --now systemd-oomd.service
+
+#TODO — A low-memory window, as on macOS (Paul, December 4, 2026; priority: high). A daemon watches memory pressure (PSI, `/proc/pressure/memory`) and, before the system runs out, opens a window like macOS's Force Quit Applications: a list of what is running, from which the user quits what they choose. Two tabs: one for graphical applications, one for command-line programs. This is the low-memory GUI that [Distro Vision](../System%20Core/Distro%20Vision.md) asks for. To work out:
+
+- How it sits with systemd-oomd, which acts on the same signal by killing: the window has to come first, with oomd as the last resort behind it.
+- Where each list comes from: GNOME Shell knows the graphical applications; command-line programs would come from sessions and control groups. What to show beside each entry (memory use, so the choice is informed).
+- How the window appears and stays usable when memory is already short: started early and kept in memory, or part of GNOME Shell.
+- What GNOME and GLib already provide for low memory (GLib's memory monitor and its warning signal); not checked.
+- Whether it is one more TCBL program to maintain or belongs upstream.

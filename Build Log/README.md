@@ -67,4 +67,4 @@ There is no daily record before the notes were imported. This background comes f
 | [2026-11-21](2026-11-21.md) | chrony's `-s` has no Bugzilla report; sdbootutil fix prepared |
 | [2026-11-28](2026-11-28.md) | sdbootutil link removed; status of the other workarounds; online Agama installer; journal access for wheel; silversurfer: session lost at unlock, no login screen after a test |
 | [2026-12-03](2026-12-03.md) | silversurfer repaired from the rescue shell; the rescue instruction corrected |
-| [2026-12-04](2026-12-04.md) | firewall: Tailscale in work, public fully closed; TODO for choosing the kind of network |
+| [2026-12-04](2026-12-04.md) | firewall: Tailscale in work, public fully closed; TODOs: choosing the kind of network, a low-memory window |
