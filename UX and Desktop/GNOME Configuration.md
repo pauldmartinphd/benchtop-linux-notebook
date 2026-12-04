@@ -129,6 +129,7 @@ The fit is a Nautilus Flatpak built by TCBL: the add-on would be built into it a
 * https://github.com/pop-os/firmware-manager
 * https://www.reddit.com/r/gnome/comments/qyi9lc/does_gnome_plans_to_integrate_firewall_settings/
 * A choice of the kind of network (public, home, work) when a network is joined, stored as the connection's firewall zone.  TODO in [Network Services](../Networking/Network%20Services.md)
+* A control that turns the outbound firewall (OpenSnitch) on.  TODO in [Security Architecture](../Security/Security%20Architecture.md)
 
 ## Long Term Improvements
 

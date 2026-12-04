@@ -39,6 +39,14 @@ For a GUI: `firewall-config` (GTK) or Cockpit's firewall panel.
 ### Outbound
 [OpenSnitch](https://github.com/evilsocket/opensnitch) — Application-level outbound firewall (similar to Little Snitch on macOS). Prompts the user when an application tries to make an outbound connection for the first time. The aim is to make unexpected outbound connections visible to the user.
 
+#TODO — The outbound firewall switched on from GNOME Settings (Paul, December 4, 2026).  GNOME Settings gets a control with which the user turns the outbound firewall on, with OpenSnitch behind it.  To work out:
+
+- Packaging: OpenSnitch is not in OpenSUSE's Factory under the names opensnitch or opensnitch-ui (checked December 4), so TCBL would build it
+- Its own interface is a separate Qt program.  What of it the control in GNOME Settings replaces, and what it only opens
+- How GNOME Settings is extended.  It is not known to accept panels from outside its own source; not checked
+- How it goes with firewalld, which handles the inbound side ([Network Services](../Networking/Network%20Services.md))
+- What the user meets once it is on: a question for each program's first connection
+
 ## Rust Replacements for Security-Critical Tools
 
 * https://discourse.ubuntu.com/t/carefully-but-purposefully-oxidising-ubuntu/56995
