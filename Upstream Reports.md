@@ -109,46 +109,46 @@ Expected: each drop-in name contributes once. One way: skip a running-system dro
 - Where: <https://bugzilla.opensuse.org>, product openSUSE Tumbleweed, component SELinux, summary with the `[SELinux]` prefix and the body in the SELinux team's form, as in bsc#1241061.
 - Status: seen on the VM installation of December 4, 2026 (tuned 2.28.0-1.1, selinux-policy 20261127-1.1), not on silversurfer, whose directory has the right label. Cause confirmed there and in openSUSE's `tuned.spec` (pool/tuned, September 29): the directory is a `%ghost` entry and `tmpfiles.d/tuned.conf` creates only `/run/tuned`. A tmpfiles line corrected it on the VM (tried with mode 0755 in `/etc/tmpfiles.d`, on the existing directory). TCBL carries the line in `90-tcbl-tuned-log.conf`; to drop when the package has it.
 - Bugzilla search, December 4: no report of this. bsc#1241061 ("[SELinux] tuned-ppd errors", April 2025, fixed) was another file, `/etc/tuned/ppd_base_profile`, left with an old label. The forum thread of September 2026 has the same denial and names no report (<https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986>).
-- Before filing: paste the audit line (`sudo grep 'comm="tuned-ppd"' /var/log/audit/audit.log | head -1` on the VM).
+- December 4: title and body entered in Bugzilla's form in the app's browser, as below; not yet submitted. The audit line is given without its pid and inode.
 
 Title:
 
 ~~~
-[SELinux] tuned-ppd cannot write its log: /var/log/tuned is created with var_log_t
+[SELinux] tuned-ppd fails to start: /var/log/tuned gets var_log_t
 ~~~
 
 Body:
 
 ~~~
-Operating System: openSUSE Tumbleweed 20261203 packages, fresh installation with Agama (a Tumbleweed derivative; tuned and selinux-policy are Tumbleweed's)
+Operating System: Tumbleweed 20261203, fresh install with Agama (a Tumbleweed-based derivative; tuned and selinux-policy are stock)
 SELinux status, mode and policy name: enabled, enforcing, targeted
 SELinux policy version and repository: selinux-policy-20261127-1.1, repo-oss
-The software (incl. version) that is affected by the SELinux issue and the error message: tuned-ppd 2.28.0-1.1. tuned-ppd.service fails at every start:
+Affected software: tuned-ppd 2.28.0-1.1
 
-PermissionError: [Errno 13] Permission denied: '/var/log/tuned/tuned-ppd.log'
+tuned-ppd.service fails on every start:
 
-SELinux Audit log:
+  PermissionError: [Errno 13] Permission denied: '/var/log/tuned/tuned-ppd.log'
 
-[paste the line]
+Audit log (pid and inode left out):
 
-Any other important details:
+  avc: denied { write } for comm="tuned-ppd" name="tuned" dev="dm-0" scontext=system_u:system_r:tuned_ppd_t:s0 tcontext=system_u:object_r:var_log_t:s0 tclass=dir permissive=0
 
-/var/log/tuned has the wrong label, on a new installation:
+/var/log/tuned has the wrong label on a fresh install:
 
-# ls -ldZ /var/log/tuned
-drwxr-xr-x. 1 root root system_u:object_r:var_log_t:s0 18 Dec  4 16:18 /var/log/tuned
-# matchpathcon /var/log/tuned
-/var/log/tuned	system_u:object_r:tuned_log_t:s0
+  # ls -ldZ /var/log/tuned
+  drwxr-xr-x. 1 root root system_u:object_r:var_log_t:s0 18 Dec  4 16:18 /var/log/tuned
+  # matchpathcon /var/log/tuned
+  /var/log/tuned  system_u:object_r:tuned_log_t:s0
 
-The tuned package has the directory only as %ghost (tuned.spec: "%ghost %attr(750, root, root) %dir %{_localstatedir}/log/tuned"), and its tmpfiles.d/tuned.conf creates only /run/tuned. So tuned creates /var/log/tuned itself at its first start, and the directory takes the label of /var/log. tuned.log in it gets tuned_log_t, but tuned-ppd may not write to the directory.
+The tuned package only has the directory as %ghost, and its tmpfiles.d/tuned.conf only creates /run/tuned. So tuned creates /var/log/tuned itself on first start and it inherits var_log_t.
 
-restorecon fixes it. A line in tuned's tmpfiles.d/tuned.conf would prevent it:
+restorecon fixes it. This line in tuned's tmpfiles.d/tuned.conf would prevent it:
 
-d /var/log/tuned 0750 root root -
+  d /var/log/tuned 0750 root root -
 
-With such a line in /etc/tmpfiles.d the directory got tuned_log_t and tuned-ppd started.
+I tried that line in /etc/tmpfiles.d: the directory got tuned_log_t and tuned-ppd started.
 
-Same denial in the forum, September: https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986
+Same denial on the forum in September: https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986
 ~~~
 
 ## Not filed (decided November 20, 2026)
