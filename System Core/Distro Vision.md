@@ -6,9 +6,9 @@ The base should be small enough to understand and maintain, without requiring us
 
 ## Why NixOS was rejected
 
-KIWI already provides a declarative description of the system image, including its package selection and build configuration. NixOS offers additional control over dependencies and system configuration, but those benefits do not justify changing the distribution for Benchtop.
+The patterns and Agama's product file already provide a declarative description of the system, including its package selection and disk layout. (Until December 2026 this was a KIWI image description.) NixOS offers additional control over dependencies and system configuration, but those benefits do not justify changing the distribution for Benchtop.
 
-Compatibility with existing system-administration tools and practices is a substantial concern. Tools that assume conventional filesystem paths, package management, or directly editable system configuration can need adaptation under NixOS. Its Nix language and module system also introduce a configuration syntax and model far removed from conventional Linux administration. For Benchtop, the resulting integration and maintenance work outweighs the additional declarative benefits. The project will continue with Tumbleweed, OBS, and KIWI.
+Compatibility with existing system-administration tools and practices is a substantial concern. Tools that assume conventional filesystem paths, package management, or directly editable system configuration can need adaptation under NixOS. Its Nix language and module system also introduce a configuration syntax and model far removed from conventional Linux administration. For Benchtop, the resulting integration and maintenance work outweighs the additional declarative benefits. The project will continue with Tumbleweed, OBS, and Agama.
 
 ## Supported hardware baseline
 
