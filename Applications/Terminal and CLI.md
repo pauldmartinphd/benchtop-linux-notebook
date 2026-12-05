@@ -1,6 +1,6 @@
 # Terminal and CLI
 
-Paul's personal terminal and command-line applications. This is his own working list, not a Benchtop selection, default, or candidate list; see [Application candidates](Application%20List.md) for those. Zsh and Neovim are the current choices; Nushell and Helix are possible successors.
+Research on interesting terminal and command-line applications. Some may one day go into a package set of CLI applications for Benchtop, others only into Paul's own environment; nothing here is decided, and inclusion does not make an application part of the base system. Zsh and Neovim are the current choices; Nushell and Helix are possible successors.
 
 ## Shell
 
@@ -40,7 +40,7 @@ Paul's personal terminal and command-line applications. This is his own working 
 
 ## Terminal Productivity Apps
 1. Browser — spegel
-2. Email — aerc (https://aerc-mail.org/) or neomutt (https://neomutt.org/). To evaluate: TideMail (https://github.com/allisonhere/tidemail), a new client in Go with a split-pane layout, several IMAP accounts in one unified inbox, mouse support, search, snoozing and scheduled sending ([OMG! Ubuntu, December 4, 2026](https://www.omgubuntu.co.uk/2026/12/tidemail-terminal-email-client)). It installs with a script into `~/.local/bin`.
+2. Email — aerc (https://aerc-mail.org/) or neomutt (https://neomutt.org/). To evaluate: TideMail (https://github.com/allisonhere/tidemail), a new client in Go with a split-pane layout, several IMAP accounts in one unified inbox, mouse support, search, snoozing and scheduled sending ([OMG! Ubuntu, December 4, 2026](https://www.omgubuntu.co.uk/2026/12/tidemail-terminal-email-client)). The article names no license and no packages; it installs with a script into `~/.local/bin`.
 3. Calendar — calcurse (https://calcurse.org/) or khal (https://github.com/pimutils/khal)
 4. Todo — taskwarrior (https://taskwarrior.org/)
 5. Notes — frogmouth
