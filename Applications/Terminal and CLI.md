@@ -40,7 +40,7 @@ Zsh and Neovim are the current choices; Nushell and Helix are possible successor
 
 ## Terminal Productivity Apps
 1. Browser — spegel
-2. Email — aerc (https://aerc-mail.org/) or neomutt (https://neomutt.org/)
+2. Email — aerc (https://aerc-mail.org/) or neomutt (https://neomutt.org/). To evaluate: TideMail (https://github.com/allisonhere/tidemail), a new client in Go with a split-pane layout, several IMAP accounts in one unified inbox, mouse support, search, snoozing and scheduled sending ([OMG! Ubuntu, December 4, 2026](https://www.omgubuntu.co.uk/2026/12/tidemail-terminal-email-client)). The article names no license and no packages; it installs with a script into `~/.local/bin`.
 3. Calendar — calcurse (https://calcurse.org/) or khal (https://github.com/pimutils/khal)
 4. Todo — taskwarrior (https://taskwarrior.org/)
 5. Notes — frogmouth
