@@ -1,0 +1,95 @@
+[sudo] password for tester: 
+
+===== the label of /var/log/tuned =====
+drwxr-xr-x. 1 root root system_u:object_r:var_log_t:s0 18 Dec  4 16:18 /var/log/tuned
+/var/log/tuned	system_u:object_r:tuned_log_t:s0
+/var/log/tuned/tuned-ppd.log	system_u:object_r:tuned_log_t:s0
+Would relabel /var/log/tuned from system_u:object_r:var_log_t:s0 to system_u:object_r:tuned_log_t:s0
+tuned-2.28.0-1.1.noarch
+/usr/lib/python3.13/site-packages/tuned/__pycache__/logs.cpython-313.pyc
+/usr/lib/python3.13/site-packages/tuned/logs.py
+/usr/lib/python3.13/site-packages/tuned/profiles/functions/__pycache__/function_log.cpython-313.pyc
+/usr/lib/python3.13/site-packages/tuned/profiles/functions/function_log.py
+/usr/lib/tmpfiles.d/tuned.conf
+/var/log/tuned
+--- /usr/lib/tmpfiles.d/tuned.conf
+# tuned runtime directory
+d /run/tuned 0755 root root -
+selinux-policy-20261127-1.1.noarch
+selinux-policy-targeted-20261127-1.1.noarch
+vm-diag4.sh: line 16: sesearch: command not found
+vm-diag4.sh: line 17: sesearch: command not found
+
+===== hwclock and /etc/adjtime =====
+ls: cannot access '/etc/adjtime': No such file or directory
+type=AVC msg=audit(1796416481.504:28): avc:  denied  { write } for  pid=968 comm="hwclock" name="etc" dev="dm-0" ino=256 scontext=system_u:system_r:hwclock_t:s0 tcontext=system_u:object_r:etc_t:s0 tclass=dir permissive=0
+  chronyd.service                                                                                                       
+
+===== how the installer formatted the disk =====
+2026-12-04 15:04:46 <1> agama(1612) [Ruby] proposal/agama_devices_creator.rb(Y2Storage::Proposal::AgamaDevicesCreator#populated_devicegraph):56 planned devices = [#<Y2Storage::Planned::Partition:0x00007fe5753a7458 @planned_id="c967f146-5129-44ab-a9c4-b3f83a6f9209", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=false, @read_only=false, @encryption_pervasive
+2026-12-04 15:04:46 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_distribution):58 Calculating best space distribution for [#<Y2Storage::Planned::Partition:0x00007fe5753a7458 @planned_id="c967f146-5129-44ab-a9c4-b3f83a6f9209", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=fa
+2026-12-04 15:04:46 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_candidate):452 best_for result: #<PartitionsDistribution spaces=[#<AssignedSpace disk_space=#<FreeDiskSpace disk_name=/dev/sda, size=67107823.5 KiB (64.00 GiB), start_offset=1 MiB>, partitions=[#<Y2Storage::Planned::Partition:0x00007fe5753a7458 @planned_id="c967f146-5129-44ab-a9c4-b3f83a6f9209", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 
+2026-12-04 15:04:48 <1> agama(1612) [Ruby] proposal/agama_devices_creator.rb(Y2Storage::Proposal::AgamaDevicesCreator#populated_devicegraph):56 planned devices = [#<Y2Storage::Planned::Partition:0x00007fe578751920 @planned_id="1fe91266-7ffd-46a0-b502-0d23d7e3c260", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=false, @read_only=false, @encryption_pervasive
+2026-12-04 15:04:48 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_distribution):58 Calculating best space distribution for [#<Y2Storage::Planned::Partition:0x00007fe578751920 @planned_id="1fe91266-7ffd-46a0-b502-0d23d7e3c260", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=fa
+2026-12-04 15:04:48 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_candidate):452 best_for result: #<PartitionsDistribution spaces=[#<AssignedSpace disk_space=#<FreeDiskSpace disk_name=/dev/sda, size=67107823.5 KiB (64.00 GiB), start_offset=1 MiB>, partitions=[#<Y2Storage::Planned::Partition:0x00007fe578751920 @planned_id="1fe91266-7ffd-46a0-b502-0d23d7e3c260", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 
+2026-12-04 15:04:58 <1> agama(1612) [Ruby] proposal/agama_devices_creator.rb(Y2Storage::Proposal::AgamaDevicesCreator#populated_devicegraph):56 planned devices = [#<Y2Storage::Planned::Partition:0x00007fe5753a9258 @planned_id="cc689d02-d180-40b7-93ab-61d06aa813eb", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=false, @read_only=false, @encryption_pervasive
+2026-12-04 15:04:58 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_distribution):58 Calculating best space distribution for [#<Y2Storage::Planned::Partition:0x00007fe5753a9258 @planned_id="cc689d02-d180-40b7-93ab-61d06aa813eb", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=fa
+2026-12-04 15:04:58 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_candidate):452 best_for result: #<PartitionsDistribution spaces=[#<AssignedSpace disk_space=#<FreeDiskSpace disk_name=/dev/sda, size=67107823.5 KiB (64.00 GiB), start_offset=1 MiB>, partitions=[#<Y2Storage::Planned::Partition:0x00007fe5753a9258 @planned_id="cc689d02-d180-40b7-93ab-61d06aa813eb", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 
+2026-12-04 15:07:05 <1> agama(1612) [Ruby] proposal/agama_devices_creator.rb(Y2Storage::Proposal::AgamaDevicesCreator#populated_devicegraph):56 planned devices = [#<Y2Storage::Planned::Partition:0x00007fe5753a8358 @planned_id="3c8f4137-5311-44b2-87b1-248be5ff46bf", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=false, @read_only=false, @encryption_pervasive
+2026-12-04 15:07:05 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_distribution):58 Calculating best space distribution for [#<Y2Storage::Planned::Partition:0x00007fe5753a8358 @planned_id="3c8f4137-5311-44b2-87b1-248be5ff46bf", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=fa
+2026-12-04 15:07:05 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_candidate):452 best_for result: #<PartitionsDistribution spaces=[#<AssignedSpace disk_space=#<FreeDiskSpace disk_name=/dev/sda, size=67107823.5 KiB (64.00 GiB), start_offset=1 MiB>, partitions=[#<Y2Storage::Planned::Partition:0x00007fe5753a8358 @planned_id="3c8f4137-5311-44b2-87b1-248be5ff46bf", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 
+2026-12-04 15:07:14 <1> agama(1612) [Ruby] proposal/agama_devices_creator.rb(Y2Storage::Proposal::AgamaDevicesCreator#populated_devicegraph):56 planned devices = [#<Y2Storage::Planned::Partition:0x00007fe5753a8d58 @planned_id="65a24d89-df68-4e03-b207-20df636d41be", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=false, @read_only=false, @encryption_pervasive
+2026-12-04 15:07:14 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_distribution):58 Calculating best space distribution for [#<Y2Storage::Planned::Partition:0x00007fe5753a8d58 @planned_id="65a24d89-df68-4e03-b207-20df636d41be", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 GiB (1073741824)>, @max_size=<DiskSize 1.00 GiB (1073741824)>, @weight=100, @subvolumes=[], @reformat=false, @snapshots=false, @quota=fa
+2026-12-04 15:07:14 <1> agama(1612) [Ruby] proposal/partitions_distribution_calculator.rb(Y2Storage::Proposal::PartitionsDistributionCalculator#best_candidate):452 best_for result: #<PartitionsDistribution spaces=[#<AssignedSpace disk_space=#<FreeDiskSpace disk_name=/dev/sda, size=67107823.5 KiB (64.00 GiB), start_offset=1 MiB>, partitions=[#<Y2Storage::Planned::Partition:0x00007fe5753a8d58 @planned_id="65a24d89-df68-4e03-b207-20df636d41be", @size=<DiskSize 0.00 B (0)>, @min_size=<DiskSize 1.00 
+agama-logs.VKxfHO/
+agama-logs.VKxfHO/rpm-qa.out.log
+agama-logs.VKxfHO/libzypp.out.log
+agama-logs.VKxfHO/journal.out.log
+agama-logs.VKxfHO/journal_json.out.log
+agama-logs.VKxfHO/etc/
+agama-logs.VKxfHO/etc/os-release
+agama-logs.VKxfHO/run/
+agama-logs.VKxfHO/run/agama/
+agama-logs.VKxfHO/run/agama/dbus.log
+agama-logs.VKxfHO/var/
+agama-logs.VKxfHO/var/log/
+agama-logs.VKxfHO/var/log/zypp/
+agama-logs.VKxfHO/var/log/pbl.log
+agama-logs.VKxfHO/var/log/YaST2/
+agama-logs.VKxfHO/var/log/YaST2/y2log
+agama-logs.VKxfHO/var/log/YaST2/config_diff_2026_12_03.log
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/04-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/13-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/10-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/14-committed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/09-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/06-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/06-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/13-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/07-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/03-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/05-probed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/08-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/05-probed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/14-committed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/09-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/12-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/03-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/01-probed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/02-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/11-proposed.yml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/11-proposed.xml
+agama-logs.VKxfHO/var/log/YaST2/storage-inst/07-proposed.yml
+
+===== the first boot's prediction messages =====
+Dec 04 16:14:55 localhost kernel: Command line: initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-ad9452744891d69ce1c0e51063e60c6c056bf09d root=/dev/mapper/root splash=silent mitigations=auto quiet s
+Dec 04 16:14:55 localhost kernel: Kernel command line: initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-ad9452744891d69ce1c0e51063e60c6c056bf09d root=/dev/mapper/root splash=silent mitigations=auto 
+Dec 04 16:14:57 localhost dracut-cmdline[257]: Using kernel command line parameters:  rd.driver.pre=btrfs rd.luks.uuid=luks-ff54fa5f-2269-4de0-8387-7ba2bcf6ad57 rd.driver.pre=overlay root=UUID=f8c6499
+Dec 04 16:15:05 localhost plymouthd[410]: 00:00:15.475 ply-utils.c:959:ply_get_kernel_command_line                   : Kernel command line is: 'initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-ad945
+Dec 04 16:16:16 localhost systemd[1]: measure-pcr-validator.service: Deactivated successfully.
+Dec 04 21:31:05 localhost.localdomain dracut[7705]: *** Including module: measure-pcr ***
+Dec 04 21:33:32 localhost.localdomain plymouthd[13005]: 05:18:42.981 ply-utils.c:959:ply_get_kernel_command_line                   : Kernel command line is: 'initrd=\opensuse-tumbleweed\7.3.6-2-defaul
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -1 45c6b39c608949f1968d43de6d2a9b22 Fri 2026-12-04 16:14:55 CET Fri 2026-12-04 21:33:35 CET
+  0 e77a296c9804405b9b4d2ac0276be116 Fri 2026-12-04 21:34:00 CET Fri 2026-12-04 21:41:43 CET

@@ -1,0 +1,51 @@
+[sudo] password for tester: 
+--- /etc/crypttab now
+root UUID=ff54fa5f-2269-4de0-8387-7ba2bcf6ad57 none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes,discard
+--- sdbootutil mkinitrd
+
+WARNING: PCRs 4 dropped from the policy (component mapping)
+NVIndex policy created
+WARNING: Volume key cannot be extracted. Dropping PCR 15
+WARNING: File measure-pcr-prediction should be updated
+WARNING: Call sdbootutil update-predictions --measure-pcr
+exit status: 0
+--- sdbootutil status
+System
+  ESP:             /boot
+  Secure Boot:     enabled in the firmware
+  Shim:            installed
+  Transactional:   yes
+  TPM2:            yes
+
+Boot loader
+  Type:            systemd-boot
+  In the ESP:      up to date (262.2)
+  Shim:            up to date (16.1-202606170714)
+  Booted entry:    opensuse-tumbleweed-7.3.6-2-default-1.conf
+  Next boot:       opensuse-tumbleweed-7.3.6-2-default-1.conf
+
+Devices
+  /dev/sda2 (root)
+    Unlocks with:  password, tpm2
+
+TPM2 policy
+  Backend:         pcrlock
+  Requested PCRs:  4,7,9
+  Bound PCRs:
+     PCR 7: 2 value(s), 6 before the PolicyOR limit, current value matches
+     PCR 9: 4 value(s), 4 before the PolicyOR limit, current value matches
+  Requested but not bound:
+    PCR 4: no component matches the event log
+
+PCR 15
+  Enabled:         yes
+  This boot:       measured as predicted
+
+Recovery PIN (only whether it can be reached, never its value)
+  Reachable:       no
+
+Last update-predictions
+  Result:          success (exit 0)
+  Finished:        Fri 2026-12-04 16:17:23 CET
+
+Run 'sdbootutil status --full' for the full report

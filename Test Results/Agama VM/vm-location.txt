@@ -1,0 +1,12 @@
+false
+false
+gnome-initial-setup-51.1-1.1.x86_64
+geoclue2-2.8.2-1.2.x86_64
+enable=true
+enable=true
+enable=true
+enable=true
+enable=true
+enable=true
+enable=true
+enable=true

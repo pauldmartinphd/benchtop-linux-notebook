@@ -1,0 +1,616 @@
+[sudo] password for tester: 
+
+===== date, kernel, system =====
+Fri Dec  4 07:08:39 PM CET 2026
+7.3.6-2-default
+NAME="Technicomp Benchtop Linux"
+VERSION_ID="20261203"
+PRETTY_NAME="Technicomp Benchtop Linux"
+2055
+
+===== kernel command line =====
+initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-ad9452744891d69ce1c0e51063e60c6c056bf09d root=/dev/mapper/root splash=silent mitigations=auto quiet security=selinux quiet loglevel=2 splash vt.global_cursor_default=0 security=selinux selinux=1 measure-pcr-validator.ignore=yes threadirqs rcu_nocbs=all intel_iommu=on rootflags=subvol=@/.snapshots/1/snapshot
+--- /etc/kernel/cmdline
+root=/dev/sda2 splash=silent mitigations=auto quiet security=selinux
+--- /usr/lib/kernel/cmdline.d/90-tcbl.conf
+# Technicomp Benchtop Linux: the kernel command line options that cannot be set
+# anywhere else. sdbootutil adds this file to /etc/kernel/cmdline for every boot
+# entry it writes. A file of the same name in /etc/kernel/cmdline.d replaces it,
+# and an empty one there switches it off.
+
+# boot messages: only critical ones on screen; Plymouth's splash and its
+# graphical disk-password prompt; no console cursor
+quiet loglevel=2 splash vt.global_cursor_default=0
+
+# SELinux instead of AppArmor, which openSUSE's kernel selects by default, as
+# openSUSE's own SELinux setup (transactional-update setup-selinux) sets it
+security=selinux selinux=1
+
+# sdbootutil's check of the disk-unlock measurement (PCR 15) warns instead of
+# powering off
+measure-pcr-validator.ignore=yes
+
+# desktop latency: interrupt handlers as threads; RCU callbacks moved off every
+# CPU (notes: Performance/Kernel Tuning.md)
+threadirqs rcu_nocbs=all
+
+# the IOMMU on Intel machines too: openSUSE's kernel leaves
+# CONFIG_INTEL_IOMMU_DEFAULT_ON off, although upstream turns it on. The AMD
+# IOMMU is on by default; without an Intel DMAR table the option does nothing
+intel_iommu=on
+
+===== Secure Boot, boot loader, firmware boot order =====
+SecureBoot enabled
+System:
+      Firmware: UEFI 2.70 (EDK II 1.00)
+ Firmware Arch: x64
+   Secure Boot: enabled (user)
+  TPM2 Support: yes
+  Measured UKI: no
+   Measured OS: no
+  Boot into FW: supported
+ Platform Lang: n/a
+
+Current Boot Loader:
+        Product: systemd-boot 262.2
+       Features: ✓ Boot counting
+                 ✓ Menu timeout control
+                 ✓ One-shot menu timeout control
+                 ✓ Default entry control
+                 ✓ One-shot entry control
+                 ✓ Support for XBOOTLDR partition
+                 ✓ Support for passing random seed to OS
+                 ✓ Load drop-in drivers
+                 ✓ Support Type #1 sort-key field
+                 ✓ Support @saved pseudo-entry
+                 ✓ Support Type #1 devicetree field
+                 ✓ Enroll SecureBoot keys
+                 ✓ Retain SHIM protocols
+                 ✓ Menu can be disabled
+                 ✓ Multi-Profile UKIs are supported
+                 ✓ Loader reports network boot URL
+                 ✓ Support Type #1 uki field
+                 ✓ Support Type #1 uki-url field
+BootCurrent: 0004
+Timeout: 0 seconds
+BootOrder: 0001,0004,0002,0000,0003
+Boot0000* UiApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+Boot0001* UEFI QEMU DVD-ROM QM00001 	PciRoot(0x0)/Pci(0x1f,0x2)/Sata(0,65535,0){auto_created_boot_option}
+Boot0002* UEFI QEMU HARDDISK QM00003 	PciRoot(0x0)/Pci(0x1f,0x2)/Sata(1,65535,0){auto_created_boot_option}
+Boot0003* EFI Internal Shell	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(7c04a583-9e3e-4f1c-ad65-e05268d0b4d1)
+Boot0004* Technicomp Boot Manager (systemd-boot)	HD(1,GPT,2c2330ee-0dde-43e7-b310-42b8db34cadc,0x800,0x200000)/File(\EFI\systemd\shim.efi)
+
+===== disks =====
+NAME      SIZE TYPE  FSTYPE      MOUNTPOINTS
+sda        64G disk              
+├─sda1      1G part  vfat        /boot
+└─sda2     63G part  crypto_LUKS 
+  └─root   63G crypt btrfs       /srv
+                                 /usr/local
+                                 /opt
+                                 /home
+                                 /.snapshots
+                                 /var
+                                 /root
+                                 /etc
+                                 /
+sr0      1024M rom               
+zram0     7.7G disk  swap        [SWAP]
+NAME     DISC-ALN DISC-GRAN DISC-MAX DISC-ZERO
+sda             0      512B       2G         0
+├─sda1          0      512B       2G         0
+└─sda2          0      512B       2G         0
+  └─root        0        0B       0B         0
+sr0             0        0B       0B         0
+zram0           0        4K       2T         0
+
+===== encryption =====
+--- /dev/sda2
+SLOT TYPE    
+   0 password
+   1 tpm2
+	tpm2-hash-pcrs:   
+	tpm2-pcr-bank:    n/a
+	tpm2-pubkey:
+	            (null)
+	tpm2-pubkey-ref:  (null)
+	tpm2-pubkey-pcrs: 
+	tpm2-primary-alg: ecc
+	tpm2-pin:         false
+	tpm2-pcrlock:     true
+	tpm2-argon2id:    false
+	tpm2-salt:        false
+	tpm2-srk:         true
+	tpm2-pcrlock-nv:  true
+	tpm2-policy-hash:
+	            50 42 75 c2 a4 2e d7 54 87 24 27 ac d0 d7 e6 85
+	            76 40 26 bc 73 a9 d1 c6 2c f9 94 e1 ae 65 dd 6a
+	tpm2-blob:  00 9e 00 20 65 cc b6 c0 a4 c1 db 30 d2 69 46 9d
+	            65 0b e0 cb 80 e7 14 27 be 1b 49 c8 39 ed d2 bc
+	            7d ff 3c 41 00 10 b5 47 0f 9c 8a a7 d0 10 c5 cd
+	            5f 2d 22 26 36 fa 2a 2e 48 d7 c0 e2 77 84 9f 3d
+	            44 27 59 20 08 e0 83 a4 58 2e 4a 2d 6c cb 6a 7d
+	            2a 7c 50 40 e6 11 48 77 c3 3d cf c9 fb 71 3a 5f
+	            7b 97 21 22 d9 c2 ec f0 15 61 7f fb 83 16 0a 96
+	            6e 7a d2 cb 9c 45 cd 0b 83 7a 35 b9 23 b0 b7 6f
+	            00 f5 a1 65 d3 44 40 c0 1b 13 05 ea 72 99 02 b7
+	            27 83 d9 f6 78 60 92 eb b3 0b 9b e3 5d bc d3 13
+	            00 4e 00 08 00 0b 00 00 04 12 00 20 50 42 75 c2
+	            a4 2e d7 54 87 24 27 ac d0 d7 e6 85 76 40 26 bc
+	            73 a9 d1 c6 2c f9 94 e1 ae 65 dd 6a 00 10 00 20
+	            81 11 12 d9 9f 53 14 2d b7 3d ab bb 74 d2 29 61
+	            1a 3c 5a c4 d7 bd 82 2c 5f 6e 17 38 73 4d 59 24
+	Keyslot:    1
+Digests:
+  0: pbkdf2
+	Hash:       sha512
+	Iterations: 31568
+	Salt:       
+7c 
+a4 
+f2 
+77 
+06 
+eb 
+57 
+7a 
+3d 
+1d 
+72 
+be 
+0b 
+3f 
+a3 
+3b 
+	            
+d4 
+fe 
+d4 
+d8 
+bd 
+6d 
+d6 
+91 
+ce 
+9f 
+95 
+e0 
+7d 
+e1 
+d1 
+d1 
+	Digest:     
+8c 
+4a 
+b1 
+ac 
+47 
+f5 
+fe 
+c8 
+d3 
+b5 
+6c 
+ac 
+cc 
+16 
+cc 
+24 
+	            
+d9 
+0c 
+78 
+b1 
+68 
+51 
+8e 
+39 
+28 
+35 
+02 
+97 
+da 
+2e 
+92 
+24 
+	            
+3a 
+c4 
+c7 
+d6 
+64 
+83 
+6c 
+34 
+95 
+dd 
+d2 
+f1 
+a6 
+36 
+31 
+ff 
+	            
+4e 
+be 
+53 
+ed 
+39 
+cc 
+e2 
+8e 
+73 
+fd 
+07 
+52 
+2f 
+16 
+86 
+76 
+Command successful.
+Version:       	2
+	PBKDF:      pbkdf2
+	PBKDF:      pbkdf2
+Tokens:
+  0: systemd-tpm2
+--- root
+  cipher:  aes-xts-plain64
+  device:  /dev/sda2
+--- /etc/crypttab
+root UUID=ff54fa5f-2269-4de0-8387-7ba2bcf6ad57 none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes
+--- unlock messages of this boot
+Dec 04 16:14:55 localhost kernel: ACPI: TPM2 0x000000007FB77000 00004C (v04 BOCHS  BXPC     00000001 BXPC 00000001)
+Dec 04 16:14:55 localhost kernel: ACPI: Reserving TPM2 table memory at [mem 0x7fb77000-0x7fb7704b]
+Dec 04 16:14:56 localhost systemd[1]: systemd 262.2 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE -SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+Dec 04 16:14:56 localhost systemd[1]: Created slice Slice /system/systemd-cryptsetup.
+Dec 04 16:15:08 localhost systemd[1]: Starting Import TPM2 credentials into the initrd...
+Dec 04 16:15:08 localhost systemd[1]: Finished Import TPM2 credentials into the initrd.
+Dec 04 16:15:08 localhost systemd-cryptsetup[525]: Set cipher aes, mode xts-plain64, key size 512 bits for device /dev/disk/by-uuid/ff54fa5f-2269-4de0-8387-7ba2bcf6ad57.
+Dec 04 16:15:08 localhost systemd-cryptsetup[525]: Automatically discovered security TPM2 token unlocks volume.
+Dec 04 16:16:16 localhost systemd[1]: Stopped Import TPM2 credentials into the initrd.
+Dec 04 16:16:25 localhost systemd[1]: systemd 262.2 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE -SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+Dec 04 16:17:03 localhost.localdomain sh[1265]: Generating TPM2 predictions
+Dec 04 16:17:11 localhost.localdomain sh[1265]: Generating TPM2 predictions with systemd-pcrlock (systemd-boot)
+
+===== file systems =====
+--- /etc/fstab
+/dev/mapper/root / btrfs ro=vfs 0 0
+/dev/mapper/root /var btrfs subvol=/@/var,x-initrd.mount 0 0
+/dev/mapper/root  /usr/local   btrfs  subvol=/@/usr/local   0  0
+/dev/mapper/root  /srv         btrfs  subvol=/@/srv         0  0
+/dev/mapper/root /root btrfs subvol=/@/root,x-initrd.mount 0 0
+/dev/mapper/root  /opt         btrfs  subvol=/@/opt         0  0
+/dev/mapper/root  /home        btrfs  subvol=/@/home        0  0
+/dev/mapper/root  /.snapshots  btrfs  subvol=/@/.snapshots  0  0
+UUID=94B6-5D1E    /boot        vfat   utf8,dmask=0077       0  0
+/etc /etc none bind,x-initrd.mount 0 0
+TARGET SOURCE                             FSTYPE OPTIONS
+/      /dev/mapper/root[/@/.snapshots/1/snapshot]
+│                                         btrfs  ro,relatime,seclabel,space_cache=v2,subvolid=264,subvol=/@/.snapshots/1
+├─/.snapshots
+│      /dev/mapper/root[/@/.snapshots]    btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=263,subvol=/@/.snapshots
+├─/home
+│      /dev/mapper/root[/@/home]          btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=262,subvol=/@/home
+├─/opt /dev/mapper/root[/@/opt]           btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=261,subvol=/@/opt
+├─/usr/local
+│      /dev/mapper/root[/@/usr/local]     btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=258,subvol=/@/usr/local
+├─/srv /dev/mapper/root[/@/srv]           btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=259,subvol=/@/srv
+├─/etc /dev/mapper/root[/@/.snapshots/1/snapshot/etc]
+│                                         btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=265,subvol=/@/.snapshots/1
+├─/root
+│      /dev/mapper/root[/@/root]          btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=260,subvol=/@/root
+├─/var /dev/mapper/root[/@/var]           btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=257,subvol=/@/var
+└─/boot
+       /dev/sda1                          vfat   rw,relatime,fmask=0022,dmask=0077,codepage=437,iocharset=iso8859-1,shor
+TARGET SOURCE                                   FSTYPE OPTIONS
+/etc   /dev/mapper/root[/@/.snapshots/1/snapshot/etc]
+                                                btrfs  rw,relatime,seclabel,space_cache=v2,subvolid=265,subvol=/@/.snaps
+TARGET SOURCE  FSTYPE OPTIONS
+/boot  /dev/sda1
+               vfat   rw,relatime,fmask=0022,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=rem
+ls: cannot access '/boot/writable': No such file or directory
+ID 256 gen 19 top level 5 path @
+ID 257 gen 304 top level 256 path @/var
+ID 258 gen 149 top level 256 path @/usr/local
+ID 259 gen 149 top level 256 path @/srv
+ID 260 gen 149 top level 256 path @/root
+ID 261 gen 149 top level 256 path @/opt
+ID 262 gen 304 top level 256 path @/home
+ID 263 gen 150 top level 256 path @/.snapshots
+ID 264 gen 147 top level 263 path @/.snapshots/1/snapshot
+ID 265 gen 304 top level 264 path etc
+Overall:
+    Device size:		  62.98GiB
+    Device allocated:		  19.02GiB
+    Device unallocated:		  43.96GiB
+    Device missing:		     0.00B
+    Device slack:		   3.50KiB
+    Used:			  15.22GiB
+    Free (estimated):		  46.29GiB	(min: 24.31GiB)
+    Free (statfs, df):		  46.29GiB
+    Data ratio:			      1.00
+    Metadata ratio:		      2.00
+    Global reserve:		  25.41MiB	(used: 0.00B)
+
+===== snapper =====
+ # │ Type   │ Pre # │ Date                            │ User │ Used Space │ Cleanup │ Description           │ Userdata
+───┼────────┼───────┼─────────────────────────────────┼──────┼────────────┼─────────┼───────────────────────┼─────────
+0  │ single │       │                                 │ root │            │         │ current               │
+1* │ single │       │ Fri 04 Dec 2026 03:08:08 PM CET │ root │  11.25 GiB │         │ first root filesystem │
+NUMBER_LIMIT="2-10"
+NUMBER_LIMIT_IMPORTANT="4-10"
+TIMELINE_CREATE="no"
+
+===== SELinux =====
+Enforcing
+SELinux status:                 enabled
+SELinuxfs mount:                /sys/fs/selinux
+SELinux root directory:         /etc/selinux
+Loaded policy name:             targeted
+Current mode:                   enforcing
+Mode from config file:          enforcing
+Policy MLS status:              enabled
+Policy deny_unknown status:     allowed
+denials in this boot: 0
+--- files without a proper label (first 20)
+/var/lib/nfs/rpc_pipefs
+/var/log/plymouth-debug.log
+/var/tmp/zypp.tmp
+
+===== repositories =====
+Refreshing service 'openSUSE'.
+# | Alias                      | Name              | Enabled | GPG Check | Refresh | Keep | Priority | Type   | URI                                                                                        | Service
+--+----------------------------+-------------------+---------+-----------+---------+------+----------+--------+--------------------------------------------------------------------------------------------+---------
+1 | openSUSE:repo-non-oss      | repo-non-oss      | Yes     | ( p) Yes  | Yes     | -    |   99     | N/A    | http://cdn.opensuse.org/tumbleweed/repo/non-oss                                            | openSUSE
+2 | openSUSE:repo-openh264     | repo-openh264     | Yes     | ( p) Yes  | Yes     | -    |   99     | N/A    | https://codecs.opensuse.org/openh264/openSUSE_Tumbleweed                                   | openSUSE
+3 | openSUSE:repo-oss          | repo-oss          | Yes     | ( p) Yes  | Yes     | -    |   99     | N/A    | http://cdn.opensuse.org/tumbleweed/repo/oss                                                | openSUSE
+4 | openSUSE:repo-oss-debug    | repo-oss-debug    | No      | ----      | ----    | -    |   99     | N/A    | http://cdn.opensuse.org/debug/tumbleweed/repo/oss                                          | openSUSE
+5 | openSUSE:repo-oss-source   | repo-oss-source   | No      | ----      | ----    | -    |   99     | N/A    | http://cdn.opensuse.org/source/tumbleweed/repo/oss                                         | openSUSE
+6 | openSUSE:update-tumbleweed | update-tumbleweed | Yes     | ( p) Yes  | Yes     | -    |   99     | N/A    | http://cdn.opensuse.org/update/tumbleweed                                                  | openSUSE
+7 | repo-tcbl                  | repo-tcbl         | Yes     | (r ) Yes  | Yes     | -    |   90     | rpm-md | https://download.opensuse.org/repositories/home:/technicomp:/benchtop/openSUSE_Tumbleweed/ | 
+--- /etc/zypp/repos.d/openSUSE:repo-non-oss.repo
+# Repository 'openSUSE:repo-non-oss' is maintained by the 'openSUSE' service.
+# Manual changes may be overwritten by a service refresh.
+# See also 'man zypper', section 'Services'.
+[openSUSE:repo-non-oss]
+name=repo-non-oss
+enabled=1
+autorefresh=1
+baseurl=http://cdn.opensuse.org/tumbleweed/repo/non-oss
+gpgkey=http://cdn.opensuse.org/tumbleweed/repo/non-oss/repodata/repomd.xml.key
+service=openSUSE
+--- /etc/zypp/repos.d/openSUSE:repo-openh264.repo
+# Repository 'openSUSE:repo-openh264' is maintained by the 'openSUSE' service.
+# Manual changes may be overwritten by a service refresh.
+# See also 'man zypper', section 'Services'.
+[openSUSE:repo-openh264]
+name=repo-openh264
+enabled=1
+autorefresh=1
+baseurl=https://codecs.opensuse.org/openh264/openSUSE_Tumbleweed
+gpgkey=https://codecs.opensuse.org/openh264/openSUSE_Tumbleweed/repodata/repomd.xml.key
+service=openSUSE
+--- /etc/zypp/repos.d/openSUSE:repo-oss-debug.repo
+# Repository 'openSUSE:repo-oss-debug' is maintained by the 'openSUSE' service.
+# Manual changes may be overwritten by a service refresh.
+# See also 'man zypper', section 'Services'.
+[openSUSE:repo-oss-debug]
+name=repo-oss-debug
+enabled=0
+autorefresh=1
+baseurl=http://cdn.opensuse.org/debug/tumbleweed/repo/oss
+gpgkey=http://cdn.opensuse.org/debug/tumbleweed/repo/oss/repodata/repomd.xml.key
+service=openSUSE
+--- /etc/zypp/repos.d/openSUSE:repo-oss.repo
+# Repository 'openSUSE:repo-oss' is maintained by the 'openSUSE' service.
+# Manual changes may be overwritten by a service refresh.
+# See also 'man zypper', section 'Services'.
+[openSUSE:repo-oss]
+name=repo-oss
+enabled=1
+autorefresh=1
+baseurl=http://cdn.opensuse.org/tumbleweed/repo/oss
+gpgkey=http://cdn.opensuse.org/tumbleweed/repo/oss/repodata/repomd.xml.key
+service=openSUSE
+--- /etc/zypp/repos.d/openSUSE:repo-oss-source.repo
+# Repository 'openSUSE:repo-oss-source' is maintained by the 'openSUSE' service.
+# Manual changes may be overwritten by a service refresh.
+# See also 'man zypper', section 'Services'.
+[openSUSE:repo-oss-source]
+name=repo-oss-source
+enabled=0
+autorefresh=1
+baseurl=http://cdn.opensuse.org/source/tumbleweed/repo/oss
+gpgkey=http://cdn.opensuse.org/source/tumbleweed/repo/oss/repodata/repomd.xml.key
+service=openSUSE
+--- /etc/zypp/repos.d/openSUSE:update-tumbleweed.repo
+# Repository 'openSUSE:update-tumbleweed' is maintained by the 'openSUSE' service.
+# Manual changes may be overwritten by a service refresh.
+# See also 'man zypper', section 'Services'.
+[openSUSE:update-tumbleweed]
+name=update-tumbleweed
+enabled=1
+autorefresh=1
+baseurl=http://cdn.opensuse.org/update/tumbleweed
+gpgkey=http://cdn.opensuse.org/update/tumbleweed/repodata/repomd.xml.key
+service=openSUSE
+--- /etc/zypp/repos.d/repo-tcbl.repo
+[repo-tcbl]
+enabled=1
+autorefresh=1
+baseurl=https://download.opensuse.org/repositories/home:/technicomp:/benchtop/openSUSE_Tumbleweed/
+priority=90
+
+===== packages =====
+tc-benchtop-settings-0.1.0-45.1.noarch
+tc-benchtop-settings-rpm-0.1.0-45.1.noarch
+patterns-tc-benchtop-base-5.0-37.1.x86_64
+tc-benchtop-branding-0.1.0-4.1.noarch
+distribution-logos-tc-benchtop-0.1.0-4.1.noarch
+kexec-tools-2.0.32+git15.g677dd2f-1.4.x86_64
+htop-3.5.3-1.1.x86_64
+firewalld-2.5.2-1.1.noarch
+package cockpit is not installed
+package cockpit-firewalld is not installed
+avahi-0.8-45.2.x86_64
+nss-mdns-0.15.1-2.5.x86_64
+sdbootutil-1+git20261111.77a75dc-1.1.x86_64
+systemd-262.2-2.1.x86_64
+selinux-autorelabel-4.0+git31-1.1.x86_64
+package grub2 is not installed
+package grub2-branding-openSUSE is not installed
+rocm-llvm-static-22-14.1.x86_64
+cmake-full-4.5.1-1.1.x86_64
+--- htop launcher (expected: none)
+ls: cannot access '/usr/share/applications/htop.desktop': No such file or directory
+/usr/share/applications/htop.desktop:/usr/share/applications/nvtop.desktop:/usr/share/applications/atop.desktop:/usr/share/applications/amdgpu_top-tui.desktop:/usr/share/applications/amdgpu_top.desktop:/usr/share/applications/drracket.desktop:/usr/share/applications/slideshow.desktop
+--- what requires rocm-llvm-static and cmake-full
+rocm-device-libs-22-14.1.x86_64
+patterns-tc-benchtop-base-5.0-37.1.x86_64
+
+===== what uses Avahi =====
+avahi-0.8-45.2.x86_64
+avahi-utils-0.8-45.2.x86_64
+cups-2.4.20-4.1.x86_64
+cups-client-2.4.20-4.1.x86_64
+geoclue2-2.8.2-1.2.x86_64
+gvfs-backends-1.62.0-2.1.x86_64
+ipp-usb-0.9.34-1.3.x86_64
+libavahi-client3-0.8-45.2.x86_64
+libavahi-core7-0.8-45.2.x86_64
+libavahi-glib1-0.8-45.2.x86_64
+libcups2-2.4.20-4.1.x86_64
+libgnustep-base1_31-1.31.1-2.7.x86_64
+libpcp3-6.3.8-5.1.x86_64
+nss-mdns-0.15.1-2.5.x86_64
+patterns-tc-benchtop-base-5.0-37.1.x86_64
+pipewire-modules-0_3-1.6.12-1.1.x86_64
+pipewire-pulseaudio-1.6.12-1.1.x86_64
+samba-client-libs-4.25.1+git.476.bfc358351cb-1.1.x86_64
+sane-airscan-0.99.38-1.1.x86_64
+sane-backends-1.4.0-1.1.x86_64
+tinysparql-3.12.0-1.2.x86_64
+
+===== mDNS =====
+[?1h=Global: yes
+Link 2 (enp0s1): yes
+[?1l>Dec 04 16:16:54 localhost avahi-daemon[1095]: *** WARNING: Detected another IPv4 mDNS stack running on this host. This makes mDNS unreliable and is thus not recommended. ***
+Dec 04 16:16:54 localhost avahi-daemon[1095]: *** WARNING: Detected another IPv6 mDNS stack running on this host. This makes mDNS unreliable and is thus not recommended. ***
+Dec 04 16:16:54 localhost avahi-daemon[1095]: System host name is set to 'localhost'. This is not a suitable mDNS host name, looking for alternatives.
+Dec 04 16:16:55 localhost avahi-daemon[1095]: Server startup complete. Host name is linux.local. Local service cookie is 443127824.
+Dec 04 16:17:04 localhost.localdomain avahi-daemon[1095]: Host name conflict, retrying with linux-2
+Dec 04 16:17:05 localhost.localdomain avahi-daemon[1095]: Host name conflict, retrying with linux-3
+Dec 04 16:17:07 localhost.localdomain avahi-daemon[1095]: Server startup complete. Host name is linux-3.local. Local service cookie is 443127824.
+UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*    users:(("avahi-daemon",pid=1095,fd=11))
+UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*    users:(("systemd-resolve",pid=1035,fd=17))
+UNCONN 0      0            0.0.0.0:5355      0.0.0.0:*    users:(("systemd-resolve",pid=1035,fd=13))
+UNCONN 0      0               [::]:5353         [::]:*    users:(("systemd-resolve",pid=1035,fd=18))
+UNCONN 0      0               [::]:5353         [::]:*    users:(("avahi-daemon",pid=1095,fd=12))
+UNCONN 0      0               [::]:5355         [::]:*    users:(("systemd-resolve",pid=1035,fd=15))
+/etc/nsswitch.conf:hosts: files mdns_minimal [NOTFOUND=return] dns
+/usr/etc/nsswitch.conf:hosts:  	files dns
+
+===== firewall =====
+active
+public
+docker
+  interfaces: docker0
+public (default)
+  interfaces: enp0s1
+public (default, active)
+  target: default
+  ingress-priority: 0
+  egress-priority: 0
+  icmp-block-inversion: no
+  interfaces: enp0s1
+  sources: 
+  services: dhcpv6-client ssh
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+/etc/firewalld/zones:
+total 0
+
+/usr/lib/firewalld/policies:
+total 24
+-rw-r--r--. 1 root root 1019 Nov  3 12:08 allow-host-ipv6.xml
+-rw-r--r--. 1 root root  401 Nov  3 12:08 gateway-dmz-to-HOST.xml
+-rw-r--r--. 1 root root  608 Nov  3 12:08 gateway-lan-to-HOST.xml
+-rw-r--r--. 1 root root  557 Nov  3 12:08 gateway-lan-to-work.xml
+-rw-r--r--. 1 root root  700 Nov  3 12:08 gateway-lan-to-world.xml
+-rw-r--r--. 1 root root  527 Nov  3 12:08 gateway-world-to-HOST.xml
+
+===== services =====
+sshd: enabled / active
+cockpit.socket: not-found / inactive
+avahi-daemon: enabled / active
+firewalld: enabled / active
+NetworkManager: enabled / active
+systemd-resolved: enabled / active
+degraded
+  UNIT              LOAD   ACTIVE SUB    DESCRIPTION                        
+● tuned-ppd.service loaded failed failed PPD-to-TuneD API Translation Daemon
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+Unit measure-pcr-validator.service could not be found.
+
+===== user, root, time zone, console =====
+uid=1000(tester) gid=1000(tester) groups=1000(tester),495(wheel)
+root L 2026-12-04 -1 -1 -1 -1
+               Local time: Fri 2026-12-04 19:10:18 CET
+           Universal time: Fri 2026-12-04 18:10:18 UTC
+                 RTC time: Fri 2026-12-04 18:10:18
+                Time zone: Europe/Berlin (CET, +0100)
+# Written by systemd-localed(8) or systemd-firstboot(1), read by systemd-localed
+# and systemd-vconsole-setup(8). Use localectl(1) to update this file.
+KEYMAP=us
+XKBLAYOUT=us
+XKBMODEL=pc105+inet
+XKBOPTIONS=terminate:ctrl_alt_bksp
+
+FONT=eurlatgr.psfu
+
+ls: cannot access '/etc/environment.d': No such file or directory
+
+===== start-up time and errors of this boot =====
+Startup finished in 3.164s (kernel) + 1min 23.900s (initrd) + 53.961s (userspace) = 2min 21.027s 
+graphical.target reached after 53.267s in userspace.
+Dec 04 16:16:34 localhost (udev-worker)[960]: dm-0: /usr/lib/udev/rules.d/90-tcbl-iosched.rules:8 ATTR{queue/scheduler}="bfq": Could not chase sysfs attribute "/sys/devices/virtual/block/dm-0/queue/scheduler", ignoring: No such file or directory
+Dec 04 16:16:39 localhost bootctl[1018]: Random seed file '/boot/loader/random-seed' is world accessible, which is a security hole!
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_poison
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_aer_uncorrectable_error
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_aer_correctable_error
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_overflow
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_generic_event
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_general_media
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_dram
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:memory_module
+Dec 04 16:16:52 localhost rasdaemon[1102]: Can't get traces from cxl:cxl_memory_sparing
+Dec 04 16:18:17 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:18:17 localhost.localdomain spice-vdagent[2314]: wayland: compositor does not advertise ext_data_control_manager_v1
+Dec 04 16:18:18 localhost.localdomain spice-vdagentd[3063]: No QXL devices found, not generating xorg.conf
+Dec 04 16:18:18 localhost.localdomain spice-vdagentd[3063]: No QXL devices found, not generating xorg.conf
+Dec 04 16:18:18 localhost.localdomain spice-vdagentd[3063]: No QXL devices found, not generating xorg.conf
+Dec 04 16:18:24 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:19:13 localhost.localdomain gdm-password][3193]: gkr-pam: unable to locate daemon control file
+Dec 04 16:20:03 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:20:08 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:20:16 localhost.localdomain polkit-agent-helper-1[4206]: pam_unix(polkit-1:auth): conversation failed
+Dec 04 16:20:16 localhost.localdomain polkit-agent-helper-1[4206]: pam_unix(polkit-1:auth): auth could not identify password for [root]
+Dec 04 16:20:17 localhost.localdomain spice-vdagent[3793]: wayland: compositor does not advertise ext_data_control_manager_v1
+Dec 04 16:20:18 localhost.localdomain spice-vdagentd[3063]: No QXL devices found, not generating xorg.conf
+Dec 04 16:20:18 localhost.localdomain spice-vdagentd[3063]: No QXL devices found, not generating xorg.conf
+Dec 04 16:20:18 localhost.localdomain spice-vdagentd[3063]: No QXL devices found, not generating xorg.conf
+Dec 04 16:20:23 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:30:13 localhost.localdomain gdm-password][5325]: gkr-pam: the password for the login keyring was invalid.
+Dec 04 19:08:14 localhost.localdomain sshd-session[6613]: error: PAM: Authentication failure for tester from 192.168.64.1
+Dec 04 19:08:32 localhost.localdomain sshd-session[6648]: error: PAM: Authentication failure for tester from 192.168.64.1

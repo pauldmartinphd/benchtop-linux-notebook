@@ -1,0 +1,364 @@
+[sudo] password for tester: 
+
+===== tuned and tuned-ppd =====
+tuned-2.28.0-1.1.noarch
+tuned-ppd-2.28.0-1.1.noarch
+package power-profiles-daemon is not installed
+disabled
+disabled
+● tuned.service - Dynamic System Tuning Daemon
+     Loaded: loaded (/usr/lib/systemd/system/tuned.service; disabled; preset: disabled)
+     Active: active (running) since Fri 2026-12-04 16:18:15 CET; 5h 11min ago
+ Invocation: 54158ca738834aa5bf03be6f6a97e555
+       Docs: man:tuned(8)
+             man:tuned.conf(5)
+             man:tuned-adm(8)
+   Main PID: 2646 (tuned)
+      Tasks: 4 (limit: 9446)
+        CPU: 1min 37.675s
+     CGroup: /system.slice/tuned.service
+             └─2646 /usr/bin/python3 -Es /usr/sbin/tuned -l -P
+
+Dec 04 16:18:09 localhost.localdomain systemd[1]: Starting Dynamic System Tuning Daemon...
+Dec 04 16:18:15 localhost.localdomain systemd[1]: Started Dynamic System Tuning Daemon.
+
+× tuned-ppd.service - PPD-to-TuneD API Translation Daemon
+     Loaded: loaded (/usr/lib/systemd/system/tuned-ppd.service; disabled; preset: disabled)
+     Active: failed (Result: exit-code) since Fri 2026-12-04 16:20:23 CET; 5h 9min ago
+ Invocation: ed0f1e601bc44a6980c3873cfbadabc1
+   Main PID: 4441 (code=exited, status=1/FAILURE)
+        CPU: 1.746s
+
+Dec 04 16:20:23 localhost.localdomain tuned-ppd[4441]:     StreamHandler.__init__(self, self._open())
+Dec 04 16:20:23 localhost.localdomain tuned-ppd[4441]:                                  ~~~~~~~~~~^^
+Dec 04 16:20:23 localhost.localdomain tuned-ppd[4441]:   File "/usr/lib64/python3.13/logging/__init__.py", line 1248, in _open
+Dec 04 16:20:23 localhost.localdomain tuned-ppd[4441]:     return open_func(self.baseFilename, self.mode,
+Dec 04 16:20:23 localhost.localdomain tuned-ppd[4441]:                      encoding=self.encoding, errors=self.errors)
+Dec 04 16:20:23 localhost.localdomain tuned-ppd[4441]: PermissionError: [Errno 13] Permission denied: '/var/log/tuned/tuned-ppd.log'
+Dec 04 16:20:23 localhost.localdomain systemd[1]: tuned-ppd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 04 16:20:23 localhost.localdomain systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 04 16:20:23 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:20:23 localhost.localdomain systemd[1]: tuned-ppd.service: Consumed 1.746s CPU time over 1.904s wall clock time.
+Dec 04 16:18:09 localhost.localdomain systemd[1]: Starting Dynamic System Tuning Daemon...
+Dec 04 16:18:15 localhost.localdomain systemd[1]: Started Dynamic System Tuning Daemon.
+Dec 04 16:18:15 localhost.localdomain systemd[1]: Starting PPD-to-TuneD API Translation Daemon...
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]: Traceback (most recent call last):
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/sbin/tuned-ppd", line 38, in <module>
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     log.switch_to_file(args.log)
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/lib/python3.13/site-packages/tuned/logs.py", line 110, in switch_to_file
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     self._setup_file_handler(filename, maxBytes, backupCount)
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/lib/python3.13/site-packages/tuned/logs.py", line 138, in _setup_file_handler
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     cls._file_handler = logging.handlers.RotatingFileHandler(
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:             filename, maxBytes = int(maxBytes), backupCount = int(backupCount))
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/lib64/python3.13/logging/handlers.py", line 161, in __init__
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     BaseRotatingHandler.__init__(self, filename, mode, encoding=encoding,
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  delay=delay, errors=errors)
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/lib64/python3.13/logging/handlers.py", line 64, in __init__
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     logging.FileHandler.__init__(self, filename, mode=mode,
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  encoding=encoding, delay=delay,
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  errors=errors)
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  ^^^^^^^^^^^^^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/lib64/python3.13/logging/__init__.py", line 1219, in __init__
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     StreamHandler.__init__(self, self._open())
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                                  ~~~~~~~~~~^^
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:   File "/usr/lib64/python3.13/logging/__init__.py", line 1248, in _open
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:     return open_func(self.baseFilename, self.mode,
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]:                      encoding=self.encoding, errors=self.errors)
+Dec 04 16:18:17 localhost.localdomain tuned-ppd[3003]: PermissionError: [Errno 13] Permission denied: '/var/log/tuned/tuned-ppd.log'
+Dec 04 16:18:17 localhost.localdomain systemd[1]: tuned-ppd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 04 16:18:17 localhost.localdomain systemd[1]: tuned-ppd.service: Failed with result 'exit-code'.
+Dec 04 16:18:17 localhost.localdomain systemd[1]: Failed to start PPD-to-TuneD API Translation Daemon.
+Dec 04 16:18:17 localhost.localdomain systemd[1]: tuned-ppd.service: Consumed 1.762s CPU time over 2.362s wall clock time.
+Dec 04 16:18:22 localhost.localdomain systemd[1]: Starting PPD-to-TuneD API Translation Daemon...
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]: Traceback (most recent call last):
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:   File "/usr/sbin/tuned-ppd", line 38, in <module>
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     log.switch_to_file(args.log)
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:   File "/usr/lib/python3.13/site-packages/tuned/logs.py", line 110, in switch_to_file
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     self._setup_file_handler(filename, maxBytes, backupCount)
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:   File "/usr/lib/python3.13/site-packages/tuned/logs.py", line 138, in _setup_file_handler
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     cls._file_handler = logging.handlers.RotatingFileHandler(
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:             filename, maxBytes = int(maxBytes), backupCount = int(backupCount))
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:   File "/usr/lib64/python3.13/logging/handlers.py", line 161, in __init__
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     BaseRotatingHandler.__init__(self, filename, mode, encoding=encoding,
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:                                  delay=delay, errors=errors)
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:   File "/usr/lib64/python3.13/logging/handlers.py", line 64, in __init__
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     logging.FileHandler.__init__(self, filename, mode=mode,
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 04 16:18:24 localhost.localdomain tuned-ppd[3139]:                                  encoding=encoding, delay=delay,
+Current active profile: virtual-guest
+[main]
+# The default PPD profile
+default=balanced
+battery_detection=true
+sysfs_acpi_monitor=true
+
+[profiles]
+# PPD = TuneD
+power-saver=powersave
+balanced=balanced
+performance=throughput-performance
+
+[battery]
+# PPD = TuneD
+balanced=balanced-battery
+ls: cannot access '/sys/firmware/acpi/platform_profile*': No such file or directory
+/sys/class/power_supply:
+qemu
+
+===== LUKS key slots (key derivation) =====
+	tpm2-hash-pcrs:   
+	tpm2-pcr-bank:    n/a
+	tpm2-pubkey:
+	            (null)
+	tpm2-pubkey-ref:  (null)
+	tpm2-pubkey-pcrs: 
+	tpm2-primary-alg: ecc
+	tpm2-pin:         false
+	tpm2-pcrlock:     true
+	tpm2-argon2id:    false
+	tpm2-salt:        false
+	tpm2-srk:         true
+	tpm2-pcrlock-nv:  true
+	tpm2-policy-hash:
+	            50 42 75 c2 a4 2e d7 54 87 24 27 ac d0 d7 e6 85
+	            76 40 26 bc 73 a9 d1 c6 2c f9 94 e1 ae 65 dd 6a
+	tpm2-blob:  00 9e 00 20 65 cc b6 c0 a4 c1 db 30 d2 69 46 9d
+	            65 0b e0 cb 80 e7 14 27 be 1b 49 c8 39 ed d2 bc
+	            7d ff 3c 41 00 10 b5 47 0f 9c 8a a7 d0 10 c5 cd
+	            5f 2d 22 26 36 fa 2a 2e 48 d7 c0 e2 77 84 9f 3d
+	            44 27 59 20 08 e0 83 a4 58 2e 4a 2d 6c cb 6a 7d
+	            2a 7c 50 40 e6 11 48 77 c3 3d cf c9 fb 71 3a 5f
+	            7b 97 21 22 d9 c2 ec f0 15 61 7f fb 83 16 0a 96
+	            6e 7a d2 cb 9c 45 cd 0b 83 7a 35 b9 23 b0 b7 6f
+	            00 f5 a1 65 d3 44 40 c0 1b 13 05 ea 72 99 02 b7
+	            27 83 d9 f6 78 60 92 eb b3 0b 9b e3 5d bc d3 13
+	            00 4e 00 08 00 0b 00 00 04 12 00 20 50 42 75 c2
+	            a4 2e d7 54 87 24 27 ac d0 d7 e6 85 76 40 26 bc
+	            73 a9 d1 c6 2c f9 94 e1 ae 65 dd 6a 00 10 00 20
+	            81 11 12 d9 9f 53 14 2d b7 3d ab bb 74 d2 29 61
+	            1a 3c 5a c4 d7 bd 82 2c 5f 6e 17 38 73 4d 59 24
+	Keyslot:    1
+Digests:
+  0: pbkdf2
+	Hash:       sha512
+	Iterations: 31568
+	Salt:       
+7c 
+a4 
+f2 
+77 
+06 
+eb 
+57 
+7a 
+3d 
+1d 
+72 
+be 
+0b 
+3f 
+a3 
+3b 
+	            
+d4 
+fe 
+d4 
+d8 
+bd 
+6d 
+d6 
+91 
+ce 
+9f 
+95 
+e0 
+7d 
+e1 
+d1 
+d1 
+	Digest:     
+8c 
+4a 
+b1 
+ac 
+47 
+f5 
+fe 
+c8 
+d3 
+b5 
+6c 
+ac 
+cc 
+16 
+cc 
+24 
+	            
+d9 
+0c 
+78 
+b1 
+68 
+51 
+8e 
+39 
+28 
+35 
+02 
+97 
+da 
+2e 
+92 
+24 
+	            
+3a 
+c4 
+c7 
+d6 
+64 
+83 
+6c 
+34 
+95 
+dd 
+d2 
+f1 
+a6 
+36 
+31 
+ff 
+	            
+4e 
+be 
+53 
+ed 
+39 
+cc 
+e2 
+8e 
+73 
+fd 
+07 
+52 
+2f 
+16 
+86 
+76 
+Command successful.
+  0: luks2
+	Priority:   normal
+	PBKDF:      pbkdf2
+	Iterations: 509016
+  1: luks2
+	Priority:   normal
+	PBKDF:      pbkdf2
+	Iterations: 1000
+
+===== how the installer formatted the disk =====
+ls: cannot access '/var/log/YaST2': No such file or directory
+/var/log/agama-installation
+
+===== repository file from the package =====
+total 28
+-rw-r--r--. 1 root root 399 Dec  4 15:59 openSUSE:repo-non-oss.repo
+-rw-r--r--. 1 root root 420 Dec  4 15:59 openSUSE:repo-openh264.repo
+-rw-r--r--. 1 root root 409 Dec  4 15:59 openSUSE:repo-oss-debug.repo
+-rw-r--r--. 1 root root 379 Dec  4 15:59 openSUSE:repo-oss.repo
+-rw-r--r--. 1 root root 414 Dec  4 15:59 openSUSE:repo-oss-source.repo
+-rw-r--r--. 1 root root 402 Dec  4 15:59 openSUSE:update-tumbleweed.repo
+-rw-r--r--. 1 root root 147 Dec  4 16:02 repo-tcbl.repo
+.M.......  g /etc/dconf/db/gdm
+S.5....T.  c /etc/zypp/repos.d/repo-tcbl.repo
+
+===== discard, as installed =====
+NAME     DISC-ALN DISC-GRAN DISC-MAX DISC-ZERO
+sda             0      512B       2G         0
+├─sda1          0      512B       2G         0
+└─sda2          0      512B       2G         0
+  └─root        0        0B       0B         0
+sr0             0        0B       0B         0
+zram0           0        4K       2T         0
+root UUID=ff54fa5f-2269-4de0-8387-7ba2bcf6ad57 none x-initrd.attach,tpm2-device=auto,tpm2-measure-pcr=yes
+/dev/mapper/root is active and is in use.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 [bits]
+  key location: keyring
+  device:  /dev/sda2
+  sector size:  512 [bytes]
+  offset:  32768 [512-byte units] (16777216 [bytes])
+  size:    132085727 [512-byte units] (67627892224 [bytes])
+  mode:    read/write
+System
+  ESP:             /boot
+  Secure Boot:     enabled in the firmware
+  Shim:            installed
+  Transactional:   yes
+  TPM2:            yes
+
+Boot loader
+  Type:            systemd-boot
+  In the ESP:      up to date (262.2)
+  Shim:            up to date (16.1-202606170714)
+  Booted entry:    opensuse-tumbleweed-7.3.6-2-default-1.conf
+  Next boot:       opensuse-tumbleweed-7.3.6-2-default-1.conf
+
+Devices
+  /dev/sda2 (root)
+    Unlocks with:  password, tpm2
+
+TPM2 policy
+  Backend:         pcrlock
+  Requested PCRs:  4,7,9
+  Bound PCRs:
+     PCR 7: 2 value(s), 6 before the PolicyOR limit, current value matches
+     PCR 9: 2 value(s), 6 before the PolicyOR limit, current value matches
+  Requested but not bound:
+    PCR 4: no component matches the event log
+
+PCR 15
+  Enabled:         yes
+  This boot:       measured as predicted
+
+Recovery PIN (only whether it can be reached, never its value)
+  Reachable:       no
+
+Last update-predictions
+  Result:          success (exit 0)
+  Finished:        Fri 2026-12-04 16:17:23 CET
+
+Run 'sdbootutil status --full' for the full report
+
+===== smart card and polkit at login =====
+Dec 04 16:20:11 localhost.localdomain systemd[1]: Created slice Slice /system/polkit-agent-helper.
+Dec 04 16:20:16 localhost.localdomain polkit-agent-helper-1[4206]: pam_unix(polkit-1:auth): conversation failed
+Dec 04 16:20:16 localhost.localdomain polkit-agent-helper-1[4206]: polkit-agent-helper-1: pam_authenticate failed: Authentication token manipulation error
+Dec 04 16:20:16 localhost.localdomain polkit-agent-helper-1[4206]: pam_unix(polkit-1:auth): auth could not identify password for [root]
+Dec 04 16:20:16 localhost.localdomain systemd[1]: polkit-agent-helper@0-8260-2013_4653-60578.service: Deactivated successfully.
+Dec 04 16:20:18 localhost.localdomain pcscd[1436]: 00000000 ../src/auth.c:166:IsClientAuthorized() Process 2242 (user: 60578) is NOT authorized for action: access_pcsc
+Dec 04 16:20:18 localhost.localdomain pcscd[1436]: 00097606 ../src/winscard_svc.c:361:ContextThread() Rejected unauthorized PC/SC client
+Dec 04 16:20:17 localhost.localdomain polkitd[1100]: Operator of unix-session:c1 FAILED to authenticate to gain authorization for action org.debian.pcsc-lite.access_pcsc for unix-process:unknown [<unknown>] (owned by unix-user:gdm-greeter)
+
+===== firmware boot order =====
+BootCurrent: 0004
+Timeout: 0 seconds
+BootOrder: 0001,0004,0002,0000,0003
+Boot0000* UiApp	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(462caa21-7614-4503-836e-8ab6f4662331)
+Boot0001* UEFI QEMU DVD-ROM QM00001 	PciRoot(0x0)/Pci(0x1f,0x2)/Sata(0,65535,0){auto_created_boot_option}
+Boot0002* UEFI QEMU HARDDISK QM00003 	PciRoot(0x0)/Pci(0x1f,0x2)/Sata(1,65535,0){auto_created_boot_option}
+Boot0003* EFI Internal Shell	FvVol(7cb8bdc9-f8eb-4f34-aaea-3ee4af6516a1)/FvFile(7c04a583-9e3e-4f1c-ad65-e05268d0b4d1)
+Boot0004* Technicomp Boot Manager (systemd-boot)	HD(1,GPT,2c2330ee-0dde-43e7-b310-42b8db34cadc,0x800,0x200000)/File(\EFI\systemd\shim.efi)

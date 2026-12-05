@@ -1,0 +1,54 @@
+[sudo] password for tester: 
+
+===== is /var/log/tuned a ghost entry of the package (g = not created by rpm) =====
+g /run/tuned
+g /var/log/tuned
+
+===== labels that differ from the policy, whole system =====
+8
+/var/log/plymouth-debug.log from system_u:object_r:unlabeled_t:s0 to system_u:object_r:plymouthd_var_log_t:s0
+/var/log/tuned from system_u:object_r:var_log_t:s0 to system_u:object_r:tuned_log_t:s0
+/home/tester/.local/bin not reset as customized by admin to system_u:object_r:home_bin_t:s0
+/dev/tty7 not reset as customized by admin to unconfined_u:object_r:user_tty_device_t:s0
+/run/user/60578/keyring from unconfined_u:object_r:user_tmp_t:s0 to unconfined_u:object_r:gkeyringd_tmp_t:s0
+/run/user/60578/keyring/control from unconfined_u:object_r:user_tmp_t:s0 to unconfined_u:object_r:gkeyringd_tmp_t:s0
+/run/credentials/systemd-cryptsetup@root.service from system_u:object_r:tmpfs_t:s0 to system_u:object_r:var_run_t:s0
+/run/systemd/io.systemd.ManagedOOM from system_u:object_r:init_var_run_t:s0 to system_u:object_r:systemd_oomd_var_run_t:s0
+
+===== how the installer formatted the disk =====
+2026-12-04 15:07:54 <1> agama(1612) [libstorage] SystemCmd.cc(SystemCmd):147 constructor SystemCmd(</sbin/cryptsetup --batch-mode --type luks2 --tries 1 --key-file… - -- luksFormat /dev/sda2>)
+2026-12-04 15:07:54 <1> agama(1612) [libstorage] SystemCmd.cc(execute):453 SystemCmd Executing:"/sbin/cryptsetup --batch-mode --type luks2 --tries 1 --key-file… - -- luksFormat /dev/sda2"
+2026-12-04 15:07:58 <1> agama(1612) [libstorage] SystemCmd.cc(execute):460 stopwatch 4.321211s for "/sbin/cryptsetup --batch-mode --type luks2 --tries 1 --key-file… - -- luksFormat /dev/sda2"
+54:        encryption:
+55:          type: LUKS2
+Dec  4 14:51:10 <5> agama-web-server[1591]: agama-software/src/service.rs:259: Wanted software state: SoftwareState { product: "openSUSE", repositories: [Repository { alias: "agama-0", name: "agama-0", url: "https://download.opensuse.org/tumbleweed/repo/oss/",
+Dec  4 14:52:19 <5> agama-web-server[1591]: lib.cxx(resolvable_select):369: Selecting resolvable: sdbootutil
+Dec  4 14:52:20 <6> agama-web-server[1591]: SATResolver.cc(solverAddJobsFromPool):879: [zypp::solver] Install U_Th_(38290)sdbootutil-1+git20261111.77a75dc-1.1.x86_64(agama-0)
+Dec  4 14:52:21 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv] job: install sdbootutil-1+git20261111.77a75dc-1.1.x86_64
+Dec  4 14:52:21 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv]     sdbootutil-1+git20261111.77a75dc-1.1.x86_64 [38290] (w1)
+Dec  4 14:52:22 <6> agama-web-server[1591]: SATResolver.cc(solverAddJobsFromPool):879: [zypp::solver] Install U_Th_rs(38290)sdbootutil-1+git20261111.77a75dc-1.1.x86_64(agama-0)
+Dec  4 14:52:23 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv] job: install sdbootutil-1+git20261111.77a75dc-1.1.x86_64
+Dec  4 14:52:23 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv]     sdbootutil-1+git20261111.77a75dc-1.1.x86_64 [38290] (w1)
+Dec  4 14:52:45 <5> agama-web-server[1591]: agama-software/src/service.rs:243: computing state from "TCBL" and ServiceState { config: Config { product: Some(ProductConfig { id: Some("TCBL"), mode: None, registration_code: None, registration_email: None, regist
+Dec  4 14:52:45 <5> agama-web-server[1591]: agama-software/src/service.rs:259: Wanted software state: SoftwareState { product: "openSUSE", repositories: [Repository { alias: "agama-0", name: "agama-0", url: "https://download.opensuse.org/tumbleweed/repo/oss/",
+Dec  4 14:53:00 <5> agama-web-server[1591]: lib.cxx(resolvable_select):369: Selecting resolvable: sdbootutil
+Dec  4 14:53:00 <6> agama-web-server[1591]: SATResolver.cc(solverAddJobsFromPool):879: [zypp::solver] Install U_Th_(91556)sdbootutil-1+git20261111.77a75dc-1.1.x86_64(agama-0)
+Dec  4 14:53:01 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv] job: install sdbootutil-1+git20261111.77a75dc-1.1.x86_64
+Dec  4 14:53:01 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv]     sdbootutil-1+git20261111.77a75dc-1.1.x86_64 [91556] (w1)
+Dec  4 14:53:01 <6> agama-web-server[1591]: SATResolver.cc(solverAddJobsFromPool):879: [zypp::solver] Install U_Th_rs(91556)sdbootutil-1+git20261111.77a75dc-1.1.x86_64(agama-0)
+Dec  4 14:53:02 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv] job: install sdbootutil-1+git20261111.77a75dc-1.1.x86_64
+Dec  4 14:53:02 <6> agama-web-server[1591]: PoolImpl.cc(logSat):135: [libsolv]     sdbootutil-1+git20261111.77a75dc-1.1.x86_64 [91556] (w1)
+Dec  4 15:04:49 <5> agama-web-server[1591]: agama-software/src/service.rs:243: computing state from "TCBL" and ServiceState { config: Config { product: Some(ProductConfig { id: Some("TCBL"), mode: None, registration_code: None, registration_email: None, regist
+Dec  4 15:04:49 <5> agama-web-server[1591]: agama-software/src/service.rs:259: Wanted software state: SoftwareState { product: "openSUSE", repositories: [Repository { alias: "agama-0", name: "agama-0", url: "https://download.opensuse.org/tumbleweed/repo/oss/",
+Dec  4 15:04:55 <5> agama-web-server[1591]: lib.cxx(resolvable_select):369: Selecting resolvable: sdbootutil
+
+===== TEST: a tmpfiles.d line for /var/log/tuned =====
+tmpfiles exit: 0
+drwxr-xr-x. 1 root root system_u:object_r:tuned_log_t:s0 18 Dec  4 16:18 /var/log/tuned
+start exit: 0
+active
+total 16
+-rw-r--r--. 1 root root system_u:object_r:tuned_log_t:s0 8351 Dec  4 21:48 tuned.log
+-rw-r--r--. 1 root root system_u:object_r:tuned_log_t:s0  201 Dec  4 21:48 tuned-ppd.log
+v s "balanced"
+degraded

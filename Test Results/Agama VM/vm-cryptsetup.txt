@@ -1,0 +1,12 @@
+
+Default compiled-in key and passphrase parameters:
+	Maximum keyfile size: 8192kB, Maximum interactive passphrase length 512 (characters)
+Default PBKDF for LUKS1: pbkdf2, iteration time: 2000 (ms)
+Default PBKDF for LUKS2: pbkdf2
+	Iteration time: 2000, Memory required: 0kB, Parallel threads: 0
+
+Default compiled-in device cipher parameters:
+	loop-AES: aes, Key 256 bits
+	plain: aes-xts-plain64, Key: 512 bits, Password hashing: sha512
+	LUKS: aes-xts-plain64, Key: 256 bits, LUKS header hashing: sha512, RNG: /dev/urandom
+	LUKS: Default keysize with XTS mode (two internal keys) will be doubled.

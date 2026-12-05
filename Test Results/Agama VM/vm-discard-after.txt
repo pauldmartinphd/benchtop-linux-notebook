@@ -1,0 +1,8 @@
+NAME     DISC-ALN DISC-GRAN DISC-MAX DISC-ZERO
+sda             0      512B       2G         0
+├─sda1          0      512B       2G         0
+└─sda2          0      512B       2G         0
+  └─root        0      512B       2G         0
+sr0             0        0B       0B         0
+zram0           0        4K       2T         0
+ro,relatime,seclabel,discard=async,space_cache=v2,subvolid=264,subvol=/@/.snapshots/1/snapshot

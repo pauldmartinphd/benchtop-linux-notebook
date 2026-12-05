@@ -1,0 +1,103 @@
+[sudo] password for tester: 
+
+===== discard after the crypttab change and the restart =====
+NAME     DISC-ALN DISC-GRAN DISC-MAX DISC-ZERO
+sda             0      512B       2G         0
+├─sda1          0      512B       2G         0
+└─sda2          0      512B       2G         0
+  └─root        0      512B       2G         0
+sr0             0        0B       0B         0
+zram0           0        4K       2T         0
+ro,relatime,seclabel,discard=async,space_cache=v2,subvolid=264,subvol=/@/.snapshots/1/snapshot
+  device:  /dev/sda2
+  flags:   discards 
+Dec 04 21:34:00 localhost kernel: Command line: initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-3e83fbc557894eae93850b74e9e8f80c17817de3 root=/dev/mapper/root splash=silent mitigations=auto quiet security=selinux quiet loglevel=2 splash 
+Dec 04 21:34:00 localhost kernel: Kernel command line: initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-3e83fbc557894eae93850b74e9e8f80c17817de3 root=/dev/mapper/root splash=silent mitigations=auto quiet security=selinux quiet loglevel=2 
+Dec 04 21:34:02 localhost dracut-cmdline[257]: Using kernel command line parameters:  rd.driver.pre=btrfs rd.luks.uuid=luks-ff54fa5f-2269-4de0-8387-7ba2bcf6ad57 rd.driver.pre=overlay root=UUID=f8c6499b-9975-40b2-a176-41ec5ea837da rootfstype
+Dec 04 21:34:11 localhost plymouthd[422]: 00:00:19.274 ply-utils.c:959:ply_get_kernel_command_line                   : Kernel command line is: 'initrd=\opensuse-tumbleweed\7.3.6-2-default\initrd-3e83fbc557894eae93850b74e9e8f80c17817de3 root
+Dec 04 21:34:14 localhost systemd-cryptsetup[522]: Automatically discovered security TPM2 token unlocks volume.
+Dec 04 21:34:19 localhost systemd[1]: measure-pcr-validator.service: Deactivated successfully.
+Dec 04 21:35:10 localhost.localdomain sh[1120]: WARNING: Volume key cannot be extracted. Dropping PCR 15
+Dec 04 21:35:10 localhost.localdomain sh[1120]: WARNING: File measure-pcr-prediction should be updated
+Dec 04 21:35:10 localhost.localdomain sh[1120]: WARNING: Call sdbootutil update-predictions --measure-pcr
+TPM2 policy
+  Backend:         pcrlock
+  Requested PCRs:  4,7,9
+  Bound PCRs:
+     PCR 7: 2 value(s), 6 before the PolicyOR limit, current value matches
+     PCR 9: 2 value(s), 6 before the PolicyOR limit, current value matches
+  Requested but not bound:
+    PCR 4: no component matches the event log
+
+PCR 15
+  Enabled:         yes
+  This boot:       measured as predicted
+
+Recovery PIN (only whether it can be reached, never its value)
+
+===== why tuned-ppd cannot write its log =====
+# /usr/lib/systemd/system/tuned-ppd.service
+[Unit]
+Description=PPD-to-TuneD API Translation Daemon
+Requires=tuned.service
+After=tuned.service
+Before=multi-user.target display-manager.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.UPower.PowerProfiles
+BusName=net.hadess.PowerProfiles
+ExecStart=/usr/sbin/tuned-ppd -l
+
+[Install]
+WantedBy=graphical.target
+drwxr-xr-x. 1 root root system_u:object_r:var_log_t:s0     18 Dec  4 16:18 /var/log/tuned
+-rw-r--r--. 1 root root system_u:object_r:tuned_log_t:s0 5343 Dec  4 21:36 /var/log/tuned/tuned.log
+system_u:system_r:tuned_t:s0       2516 ?        00:00:03 tuned
+active
+23
+      8   { sys_rawio } for  comm="bootctl" capability=17  scontext=system_u:system_r:sdbootutil_t:s0 tcontext=system_u:system_r:sdbootutil_t:s0 tclass=capability permissive=1
+      7   { write } for  comm="tuned-ppd" name="tuned" dev="dm-0" scontext=system_u:system_r:tuned_ppd_t:s0 tcontext=system_u:object_r:var_log_t:s0 tclass=dir permissive=0
+      3   { write } for  comm="hwclock" name="etc" dev="dm-0" scontext=system_u:system_r:hwclock_t:s0 tcontext=system_u:object_r:etc_t:s0 tclass=dir permissive=0
+      2   { sys_rawio } for  comm="systemd-pcrlock" capability=17  scontext=system_u:system_r:systemd_pcrlock_t:s0 tcontext=system_u:system_r:systemd_pcrlock_t:s0 tclass=capability permissive=1
+      1   { read } for  comm="lsblk" name="utab" dev="tmpfs" scontext=system_u:system_r:sdbootutil_t:s0 tcontext=system_u:object_r:mount_var_run_t:s0 tclass=file permissive=1
+      1   { open } for  comm="lsblk" path="/run/mount/utab" dev="tmpfs" scontext=system_u:system_r:sdbootutil_t:s0 tcontext=system_u:object_r:mount_var_run_t:s0 tclass=file permissive=1
+      1   { getattr } for  comm="lsblk" path="/run/mount/utab" dev="tmpfs" scontext=system_u:system_r:sdbootutil_t:s0 tcontext=system_u:object_r:mount_var_run_t:s0 tclass=file permissive=1
+
+===== how the installer formatted the disk =====
+total 10748
+drwx------. 1 root root       22 Dec  4 16:11 .
+drwxr-xr-x. 1 root root      338 Dec  4 16:18 ..
+-rw-------. 1 root root 11003392 Dec  4 16:11 logs.tar.gz
+/usr/bin/zgrep: option not supported
+
+===== location and time zone =====
+geoclue2-2.8.2-1.2.x86_64
+gnome-initial-setup-51.1-1.1.x86_64
+[agent]
+[ip]
+enable=true
+[network-nmea]
+enable=true
+[3g]
+enable=true
+[cdma]
+enable=true
+[modem-gps]
+enable=true
+[wifi]
+enable=true
+[compass]
+enable=true
+[static-source]
+enable=true
+[gnome-datetime-panel]
+[gnome-color-panel]
+[org.gnome.Shell]
+[io.elementary.desktop.agent-geoclue2]
+[sm.puri.Phosh]
+[epiphany]
+[firefox]
+[lipstick]
+false
+false
