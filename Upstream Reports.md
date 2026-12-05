@@ -7,7 +7,7 @@ Source references are to the versions read on November 2, 2026: systemd `main`, 
 ## 2. systemd: mkfs.btrfs discards again after `--empty=force` has discarded the whole disk
 
 - Where: <https://github.com/systemd/systemd/issues> (bug report form; component systemd-repart).
-- Status: the code path is confirmed in `main`; that it causes the pause is likely, not proven. TCBL's installer already passes `--nodiscard` to mkfs.btrfs; the install test that would show whether the pause is gone is still pending. Before filing: fill in the systemd version from the installer (`systemctl --version`), and add the result of the install test.
+- Status: the code path is confirmed in `main`; that it causes the pause is likely, not proven. TCBL's installer already passes `--nodiscard` to mkfs.btrfs; the install test that would show whether the pause is gone is still pending. Before filing: fill in the systemd version from the installer (`systemctl --version`), and add the result of the install test. Dropped December 5, 2026: tik is retired and TCBL no longer installs with systemd-repart, so that test will not be run; not filed.
 
 Title:
 

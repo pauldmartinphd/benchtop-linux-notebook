@@ -1,32 +1,30 @@
 # Technicomp Benchtop Linux — Build Configuration
 
-The openSUSE Build Service uses KIWI to build Benchtop’s immutable GNOME workstation image from a tested Tumbleweed snapshot. It retrieves the package sources from GitHub through scmsync and builds the image once it can resolve the full package set. Installed systems receive updates through transactional-update.
+The openSUSE Build Service builds Benchtop’s packages and its installation medium from a tested Tumbleweed snapshot. It retrieves the package sources from GitHub through scmsync. The medium is Agama’s installer with a TCBL product; it installs the immutable GNOME workstation over the network, from Tumbleweed’s and TCBL’s repositories. Installed systems receive updates through transactional-update. Until December 5, 2026 the Build Service built a self-installing KIWI image instead, with tik as its installer; both are retired (below, "Installer").
 
 ## Base distribution
 
-The build uses openSUSE Tumbleweed through the repository `openSUSE:Factory/snapshot`. That repository is the openQA-tested Tumbleweed snapshot, and it provides every package as a real, built binary. A kiwi image build requires real binaries, which is the reason Tumbleweed is used rather than Slowroll.
+The build uses openSUSE Tumbleweed through the repository `openSUSE:Factory/snapshot`. That repository is the openQA-tested Tumbleweed snapshot, and it provides every package as a real, built binary. A kiwi image build, which the installation medium is, requires real binaries, which is the reason Tumbleweed is used rather than Slowroll.
 
-Slowroll was evaluated first and rejected as a build base. On the Build Service, Slowroll's packages are provided through download-on-demand repositories (`openSUSE:Tumbleweed/slowroll` and `openSUSE:Tumbleweed/slowroll-next`), and image builds cannot install download-on-demand binaries. openSUSE produces its own Slowroll installation image only by first copying the required binaries into a staging project. Building against `openSUSE:Factory/snapshot` avoids that entirely, and it is the same base openSUSE's Aeon image uses, from which this image is derived.
+Slowroll was evaluated first and rejected as a build base. On the Build Service, Slowroll's packages are provided through download-on-demand repositories (`openSUSE:Tumbleweed/slowroll` and `openSUSE:Tumbleweed/slowroll-next`), and image builds cannot install download-on-demand binaries. openSUSE produces its own Slowroll installation image only by first copying the required binaries into a staging project. Building against `openSUSE:Factory/snapshot` avoids that entirely, and it is the same base openSUSE's Aeon image uses, from which TCBL's package set is derived.
 
 ## Source repositories
 
 The build is composed of public repositories under github.com/TechnicompLabs. Most map to a single Build Service package; benchtop-scheduler and benchtop-themes hold one package per subdirectory (scmsync with `?subdir=`).
 
-- `benchtop-settings` builds `tc-benchtop-settings`, a configuration package whose files are installed directly from `Source0` onward, without a tarball. It also adds the TCBL package repository (`repo-tcbl`, at priority 90, above the openSUSE repositories) and ships the repository's signing key, which the image build imports. It also carries udev rules and programs copied unchanged from other projects for hardware support, which `upstream.list` records and `scripts/check-upstream` compares with upstream before every push, from a pre-push hook (see the repository's `UPSTREAM.md`), and the `brew` command that installs Homebrew for each user on first use.
-- `benchtop-patterns` builds `patterns-tc-benchtop`, which produces the metapackages `patterns-tc-benchtop-base`, `patterns-tc-benchtop-admin` and `patterns-tc-benchtop-languages`. The image depends on the base metapackage. The other two are optional sets, which the installer offers and installs during the installation, or which can be installed later: remote administration and servers (Cockpit, the Samba and NFS servers, container image and infrastructure tools, database clients), and programming languages.
+- `benchtop-settings` builds `tc-benchtop-settings`, a configuration package whose files are installed directly from `Source0` onward, without a tarball. It also adds the TCBL package repository (`repo-tcbl`, at priority 90, above the openSUSE repositories) and ships the repository's signing key. It also carries udev rules and programs copied unchanged from other projects for hardware support, which `upstream.list` records and `scripts/check-upstream` compares with upstream before every push, from a pre-push hook (see the repository's `UPSTREAM.md`), and the `brew` command that installs Homebrew for each user on first use.
+- `benchtop-patterns` builds `patterns-tc-benchtop`, which produces the metapackages `patterns-tc-benchtop-base`, `patterns-tc-benchtop-admin` and `patterns-tc-benchtop-languages`. Agama's product file makes the base metapackage mandatory. The other two are optional sets, which the installer offers, or which can be installed later: remote administration and servers (Cockpit, the Samba and NFS servers, container image and infrastructure tools, database clients), and programming languages.
 - `benchtop-branding` builds `tc-benchtop-branding`, the wallpaper, and `distribution-logos-tc-benchtop`, the Technicomp logos, which take the place of openSUSE's `distribution-logos-openSUSE-Tumbleweed` so that openSUSE's boot splash, login screen and icons show them. Since December 4 also `grub2-branding-tc-benchtop`, the boot menu theme of the installer medium (below, "Move to Agama").
-- `benchtop-installer` builds `tik-config-benchtop`, the configuration and modules of tik, the image's installer, as `tik-config-Aeon` is Aeon's. It requires tik's own modules where TCBL uses them unchanged, since November 2 including both encryption modules. Moved October 30 from the image's `config.sh` and `root/`, files unchanged, since tik remains the installer alongside Agama for a long time.
+- `benchtop-installer` builds `agama-products-tcbl`, the TCBL product definition and settings profile for Agama, and `tc-benchtop-build-key`, the OBS project's public key for the installer. It also holds the source of the installer image, `agama-installer`: a link to openSUSE:Factory's package with one patch, which is not connected through scmsync but committed to OBS by hand (home:technicomp:benchtop:installer). Until December 5 it built `tik-config-benchtop`, tik's configuration and modules.
 - `benchtop-scheduler` builds `system76-scheduler`, from a pinned upstream commit (2.0.2 and later fixes; sources and vendored crates made by `update-sources.sh`), and `gnome-shell-extension-benchtop-focus-priority`, Benchtop Focus Priority, TCBL's fork of Ossian Winter's s76-scheduler extension, which reports the focused window to the scheduler. Added November 5; tc-benchtop-settings enables both, and the base pattern requires them.
 - `benchtop-themes` builds third-party themes and fonts from their GitHub upstreams: `adw-gtk3-theme`, `yaru-theme` (in place of openSUSE's 24.04.0), `kvantum-theme-libadwaita`, `kvantum-theme-yaru-colors`, `ubuntu-sans-fonts`, `ubuntu-sans-mono-fonts`, `sarasa-gothic-fonts` (November 17), and `gnome-shell-extension-benchtop-theme-switcher`, TCBL's fork of Mukul Joshi's light/dark switcher. The sources are remote assets (`#!RemoteAsset` before a `Source:` URL) that OBS downloads and checks; a daily GitHub Actions job moves each package to its upstream's newest release or commit. Added November 5. See [Theming](UX%20and%20Desktop/Theming.md).
-- `benchtop-image` builds `tc-benchtop-image`, the kiwi image description. It is an oem, btrfs read-only-snapshot layout derived from Aeon.
+- `benchtop-image` held `tc-benchtop-image`, the kiwi description of the self-installing image (an oem, btrfs read-only-snapshot layout derived from Aeon). Retired December 5, 2026.
 
 Each package is connected to its repository by an scmsync entry in its `_meta`:
 
 ```
 <scmsync>https://github.com/TechnicompLabs/<repo>#main</scmsync>
 ```
-
-The image description uses `<source path="obsrepositories:/">` for its repository, so the packages come entirely from the repository paths configured in the project metadata. The base is therefore controlled by the project metadata, and `config.kiwi` contains no repository URLs.
 
 ## Build Service project structure
 
@@ -35,26 +33,24 @@ home:technicomp:benchtop            # repository openSUSE_Tumbleweed -> path ope
   tc-benchtop-settings
   patterns-tc-benchtop
   tc-benchtop-branding
-home:technicomp:benchtop:images     # Type: kiwi; repository openSUSE_Tumbleweed
-  tc-benchtop-image                 #   paths: home:technicomp:benchtop/openSUSE_Tumbleweed, openSUSE:Factory/snapshot
+  agama-products-tcbl
+  tc-benchtop-build-key
+  000release-packages               #   link to openSUSE:Factory, one patch
+  ...                               #   the scheduler, themes and fonts, and branches of openSUSE packages
+home:technicomp:benchtop:installer  # Type: kiwi; repository images
+  agama-installer                   #   link to openSUSE:Factory, flavor TCBL
+                                    #   paths: home:technicomp:benchtop/openSUSE_Tumbleweed, openSUSE:Factory/snapshot
 ```
 
-The image resides in its own subproject because a kiwi build requires `Type: kiwi` in the project configuration, and applying that setting to the base project would interfere with the ordinary RPM builds there.
+The installer image resides in its own subproject because a kiwi build requires `Type: kiwi` in the project configuration, and applying that setting to the base project would interfere with the ordinary RPM builds there.
 
 ## Provider preferences
 
-Several capabilities that the package set requires can be satisfied by more than one package. The Build Service reports these as "have choice" and does not choose on its own. They are resolved in the project configuration of `home:technicomp:benchtop:images`:
+A capability that a build requires can be satisfied by more than one package. The Build Service reports this as "have choice" and does not choose on its own. A `Prefer` line in the project configuration resolves it, or the package names the provider itself.
 
-```
-Prefer: helm
-Prefer: plymouth-branding-openSUSE
-Prefer: openSUSE-release-appliance
-Prefer: tik-config-benchtop
-```
-
-`helm` (Helm 4) is preferred over `helm3`, the Helm 3 series, which also provides `helm`. `plymouth-branding-openSUSE` selects the openSUSE boot-splash branding. `openSUSE-release-appliance` selects the appliance release flavor; it is an interim choice, and the system's name comes from repo-tcbl's `openSUSE-release` (a link to openSUSE's with NAME and PRETTY_NAME changed). `tik-config-benchtop` selects TCBL's installer configuration (repository benchtop-installer) among the packages that provide `tik-config`.
-
-The logos need no preference line, although openSUSE:Factory's own configuration prefers `distribution-logos-openSUSE-Tumbleweed`: the pattern requires `tc-benchtop-branding`, which requires `distribution-logos-tc-benchtop` by name, and the Build Service resolves such single-provider requirements before it makes any choice, so the `distribution-logos` capability is already provided when a choice would arise.
+- home:technicomp:benchtop:installer has `Prefer: openSUSE-release-ftp`, for the installer image.
+- `tc-benchtop-branding` has `BuildRequires: grub2-common`, because `grub2-branding-openSUSE`, whose fonts its boot menu theme copies, can be satisfied by `grub2` or `grub2-common` (December 4).
+- The retired image's project had four such lines: `helm` (over `helm3`), `plymouth-branding-openSUSE`, `openSUSE-release-appliance` and `tik-config-benchtop`. An installation needs none of them: zypper chooses among providers on its own, where the Build Service does not.
 
 ## Automatic rebuilds
 
@@ -91,10 +87,12 @@ rebuild_on_push:
 ## Common commands
 
 ```
-osc results home:technicomp:benchtop:images                                    # image status
-osc buildinfo home:technicomp:benchtop:images tc-benchtop-image openSUSE_Tumbleweed x86_64 \
-  2>&1 | grep -iE "nothing provides|unresolvable|have choice"                   # unmet dependencies or provider choices
-osc getbinaries home:technicomp:benchtop:images tc-benchtop-image openSUSE_Tumbleweed x86_64   # download the built image
+osc results home:technicomp:benchtop                                           # package status
+osc results home:technicomp:benchtop:installer                                 # installer image status
+osc buildinfo -M TCBL home:technicomp:benchtop:installer agama-installer images x86_64 \
+  2>&1 | grep -iE "nothing provides|unresolvable|have choice"                   # unmet dependencies or provider choices (-M form not tried)
+osc rbl <project> <package>:<flavor> <repository> x86_64                        # the build log
+osc commit --noservice                                                          # commit a link package from the Mac (osc there lacks the source services)
 osc service remoterun home:technicomp:benchtop <package>                        # force scmsync to retrieve source again
 osc rebuild <project> <package>                                                 # force a rebuild
 osc cat <project> <package> <file>                                             # display the source the Build Service holds
@@ -102,27 +100,27 @@ osc cat <project> <package> <file>                                             #
 
 ## Notes on build behaviour
 
-The image resolves against a single tested Tumbleweed snapshot, so the whole package set is internally consistent at build time. The update cadence is determined by which snapshot the build targets; it currently follows the latest tested Tumbleweed snapshot and can be slowed by pinning to a fixed snapshot.
+TCBL's packages and the installer medium build against a single tested Tumbleweed snapshot. An installation takes its packages from Tumbleweed's and TCBL's published repositories at the time it runs, so each system is assembled then, where the retired image carried one set that had been built together.
 
-When a package requires a capability that several packages provide, the build fails with "have choice" until a `Prefer` line selects one. This is expected, and is not a missing-package error.
+When a build requires a capability that several packages provide, it is unresolvable with "have choice" until a `Prefer` line or the package itself selects one. This is expected, and is not a missing-package error.
 
 ## Current state
 
-The image resolves cleanly against `openSUSE:Factory/snapshot` and builds. Remaining work, in rough order: a `tc-benchtop-release` package to give the system its own identity in place of `openSUSE-release-appliance`; a custom kernel; and implementing the GNOME old stable (n−1) policy. Pinning the whole Tumbleweed snapshot was noted as an interim option, but it also holds back the rest of the package set; it does not by itself implement a separately maintained GNOME branch.
+The packages and the installer medium build, and an Agama installation has passed in an emulated machine (December 4 and 5; below, "Move to Agama"). It has not been tried on hardware: silversurfer is still a tik installation. Remaining work, in rough order: the installation on silversurfer; a custom kernel; the GNOME old stable (n−1) policy; new packages. A `tc-benchtop-release` package, to give the system its own identity in place of the patched `openSUSE-release`, was planned earlier and is not decided. Pinning the whole Tumbleweed snapshot was noted as an interim option, but it also holds back the rest of the package set; it does not by itself implement a separately maintained GNOME branch.
 
 ### Patterns
 
 #TODO — Evaluate the package groupings in the patterns
 
-- Now: benchtop-patterns builds three metapackages. The base pattern, which the image requires, has 468 `Requires`; admin (remote administration and servers) has 24, and languages 70. Everything added since October went into base, including system76-scheduler and Benchtop Focus Priority, the themes (adw-gtk3, the Yaru set, Kvantum for Qt 6 and Qt 5, KvLibadwaita, KvYaru-Colors) and the Ubuntu Sans fonts.
-- To decide: what stays in base, what becomes an optional pattern, and which optional patterns the installer offers (tik's package-set modules now, Agama's `user_patterns` after the move).
+- Now: benchtop-patterns builds three metapackages. The base pattern, which the product file makes mandatory, has 468 `Requires`; admin (remote administration and servers) has 24, and languages 70. Everything added since October went into base, including system76-scheduler and Benchtop Focus Priority, the themes (adw-gtk3, the Yaru set, Kvantum for Qt 6 and Qt 5, KvLibadwaita, KvYaru-Colors) and the Ubuntu Sans fonts.
+- To decide: what stays in base, what becomes an optional pattern, and which optional patterns the installer offers (Agama's `user_patterns`; admin and languages now).
 
 ### Build monitoring
 
 #TODO — A daily check of the OBS build results
 
 - The image was unresolvable from October 31 to November 5 (malcontent deleted from Factory) and nobody was told: OBS sends no notice when a package or image becomes unresolvable or fails.
-- Possible form: a scheduled GitHub Actions job that reads the public build results of home:technicomp:benchtop and home:technicomp:benchtop:images (`https://build.opensuse.org/public/build/<project>/_result`, which needs no credentials) and fails, so that GitHub notifies, when anything is `unresolvable`, `failed` or `broken`. Where it lives and how it notifies are not decided.
+- Possible form: a scheduled GitHub Actions job that reads the public build results of home:technicomp:benchtop and home:technicomp:benchtop:installer (`https://build.opensuse.org/public/build/<project>/_result`, which needs no credentials) and fails, so that GitHub notifies, when anything is `unresolvable`, `failed` or `broken`. Where it lives and how it notifies are not decided.
 
 ### Custom kernel
 
@@ -143,48 +141,40 @@ The main reason for a TCBL kernel is hardware: driver support, and the [linux-su
 
 - Upstream route, preferred if it lands (November 8, 2026): Matthew Garrett's patch set lets a locked-down kernel hibernate, so openSUSE's own kernel, lockdown included, could hibernate and the custom-kernel route below would not be needed for this. The kernel signs the hibernation image with a key it creates in the TPM and keeps from user space. To stop an older kernel from reaching that key, the boot stub extends PCR 5 with a marker before the firmware caps PCR 5 at ExitBootServices, and the key's creation is proved by a TPM-signed audit of the session. Reported in LWN, "Locking down hibernation for the winter" (Daroc Alden, November 6, 2026). Status: first version, reviewed; a second version is needed. Track it into mainline and then into Tumbleweed's kernel.
 - It needs firmware that caps PCR 5; James Bottomley noted that his 2019 Dell XPS 13 does not. To check on silversurfer: whether the firmware's event log has the ExitBootServices events in PCR 5 (`sudo tpm2_eventlog /sys/kernel/security/tpm0/binary_bios_measurements`).
-- Consequence for TCBL, inferred and not tested: tik seals to PCR 5 (below), but sdbootutil's pcrlock policy drops PCR 5 ("PCRs 5 dropped from the policy (component mapping)", seen on silversurfer on November 15, 2026), so the marker may not matter for disks enrolled by sdbootutil. Check which PCRs the policy covers when the patch reaches Tumbleweed.
+- Consequence for TCBL, inferred and not tested: sdbootutil's pcrlock policy, which an Agama installation has from the start, does not cover PCR 5 (on silversurfer, installed by tik, it was dropped: "PCRs 5 dropped from the policy (component mapping)", November 15, 2026), so the marker may not matter for disks enrolled by sdbootutil. Check which PCRs the policy covers when the patch reaches Tumbleweed.
 - The swap file and resume items below apply either way.
 - openSUSE's kernels lock themselves down whenever they boot with Secure Boot (a SUSE patch, `CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT`), and a locked-down kernel refuses to hibernate. Upstream has no such trigger. Build the TCBL kernel without it, and sign it with TCBL's own key, enrolled once per machine through MOK.
 - Module and kexec signatures stay enforced without lockdown. With Secure Boot on, the upstream IMA architecture policy (`CONFIG_IMA_ARCH_POLICY`, already on in openSUSE's config) requires signed modules and kexec images and refuses the older `kexec_load` call, which cannot be signature-checked. `CONFIG_STRICT_DEVMEM` and `CONFIG_IO_STRICT_DEVMEM` are on as well. The rest of what lockdown blocks, such as MSR writes, direct I/O port and PCI access, ACPI table overrides and full debugfs access, is allowed unless the setting below turns lockdown on.
 - Setting toggle: hibernation (no lockdown, the default) or lockdown. The setting raises lockdown early in the initrd by writing `integrity` to `/sys/kernel/security/lockdown`, with no kernel command line flag. It has to run before systemd looks for a hibernation image, so that a locked-down boot never resumes one. Root can turn the setting off for the next boot, so unlike openSUSE's automatic lockdown it protects only the running kernel.
 - Hibernation swap: a swap file sized to RAM, in its own Btrfs subvolume on the encrypted root (`btrfs filesystem mkswapfile`; a subvolume that holds a swap file cannot be snapshotted). zram stays the everyday swap at the higher priority; systemd ignores zram when it picks the swap to hibernate to.
 - Resume: systemd stores the swap file's location in the `HibernateLocation` EFI variable and resumes from it in the initrd once the TPM has unlocked the disk, so no `resume=` flag is needed.
-- TPM: tik's `post/15-encrypt` seals the disk key to PCRs 4, 5, 7 and 9; sdbootutil's own pcrlock policy, which re-enrollment and `update-predictions` write, drops PCR 5, and PCR 9 when it cannot predict it (silversurfer, November 15, 2026); and shim records in PCR 7 the certificate that verified each image it checks. A kernel signed with TCBL's key instead of openSUSE's changes PCR 7, so the seal has to be updated when a system switches kernels. Check whether sdbootutil's prediction handles that; if not, that boot asks for the recovery key.
+- TPM: an Agama installation enrolls the disk through sdbootutil, whose pcrlock policy requests PCRs 4, 7 and 9 (the VM, December 5; PCR 4 was not bound there); and shim records in PCR 7 the certificate that verified each image it checks. A kernel signed with TCBL's key instead of openSUSE's changes PCR 7, so the seal has to be updated when a system switches kernels. Check whether sdbootutil's prediction handles that; if not, that boot asks for the disk password (on a tik installation, the recovery key).
 - Test on hardware that hibernation still succeeds when zram is well filled. See ZRAM Hibernate in [Memory Management](Performance/Memory%20Management.md#zram-hibernate).
 
 #TODO — IOMMU defaults
 
-- Keep upstream's `CONFIG_INTEL_IOMMU_DEFAULT_ON=y`, which openSUSE's config turns off, and then drop `intel_iommu=on` from the kernel command line in `config.sh`.
+- Keep upstream's `CONFIG_INTEL_IOMMU_DEFAULT_ON=y`, which openSUSE's config turns off, and then drop `intel_iommu=on` from the kernel command line (`90-tcbl.conf` in tc-benchtop-settings).
 - Keep openSUSE's `CONFIG_IOMMU_DEFAULT_PASSTHROUGH=y` (upstream's x86 default is `CONFIG_IOMMU_DEFAULT_DMA_LAZY`). This is what `iommu=pt` sets: devices inside the machine get unrestricted DMA, and devices behind ports the firmware marks as external (Thunderbolt, USB4) are always translated.
 
 #TODO — USB device emulation (dummy_hcd)
 
-- `raw-gadget` (`CONFIG_USB_RAW_GADGET`) lets userspace emulate arbitrary USB devices. openSUSE builds it as a module, and it is already in the image (kernel-default), along with the configfs and legacy gadget modules (`g_hid`, `g_ether`, `g_mass_storage`, the `usb_f_*` functions, `gadgetfs`, `libcomposite`). There is no separate kernel-default-extra in Tumbleweed; kernel-default carries them.
-- What is missing is a controller to bind to. A desktop or laptop has host ports, not a USB Device Controller, so raw-gadget and the configfs gadgets have nothing to attach to. The physical UDCs in the image (`dwc3`, `musb_hdrc`, `pch_udc`) only matter where the board firmware exposes a peripheral or OTG controller, which is uncommon on x86.
+- `raw-gadget` (`CONFIG_USB_RAW_GADGET`) lets userspace emulate arbitrary USB devices. openSUSE builds it as a module, and it is already installed (kernel-default), along with the configfs and legacy gadget modules (`g_hid`, `g_ether`, `g_mass_storage`, the `usb_f_*` functions, `gadgetfs`, `libcomposite`). There is no separate kernel-default-extra in Tumbleweed; kernel-default carries them.
+- What is missing is a controller to bind to. A desktop or laptop has host ports, not a USB Device Controller, so raw-gadget and the configfs gadgets have nothing to attach to. The physical UDCs in kernel-default (`dwc3`, `musb_hdrc`, `pch_udc`) only matter where the board firmware exposes a peripheral or OTG controller, which is uncommon on x86.
 - `dummy_hcd` (`CONFIG_USB_DUMMY_HCD`) is the virtual controller that removes the hardware requirement: it emulates a host and a device controller in software on the same machine, so a gadget can be emulated and used locally. openSUSE does not build it at any level, so the custom kernel adds it as `CONFIG_USB_DUMMY_HCD=m`.
 - Permissions and on-demand loading of `/dev/raw-gadget` are in [Drivers and Firmware](System%20Core/Drivers%20and%20Firmware.md#usb-device-emulation-raw-gadget).
 
 #TODO — Firmware flashing (flashrom)
 
 - `flashrom` is in the base set. It works now with external USB programmers; the internal programmer, the board's own SPI flash, is blocked by two kernel defaults.
-- Kernel lockdown: openSUSE raises integrity lockdown under Secure Boot (`CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT`, see Hibernation above), which blocks `/dev/mem`, `/dev/port` and `ioperm`/`iopl`. The internal programmer needs those, so on the current image flashrom cannot reach the onboard flash. Building the kernel without that trigger, which hibernation needs anyway, restores the access; `CONFIG_DEVMEM` and `CONFIG_DEVPORT` are already on.
+- Kernel lockdown: openSUSE raises integrity lockdown under Secure Boot (`CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT`, see Hibernation above), which blocks `/dev/mem`, `/dev/port` and `ioperm`/`iopl`. The internal programmer needs those, so on the current system flashrom cannot reach the onboard flash. Building the kernel without that trigger, which hibernation needs anyway, restores the access; `CONFIG_DEVMEM` and `CONFIG_DEVPORT` are already on.
 - The spi-intel driver: `CONFIG_SPI_INTEL_PCI=m` binds the PCH flash controller at `00:1f.5` and routes flashrom through the kernel MTD device, which drops flash-descriptor regions, protected-range handling and write-protection control; with `CONFIG_IO_STRICT_DEVMEM=y` its MMIO is also closed to `/dev/mem`. Keep the module from auto-binding (a modprobe blacklist, in [Drivers and Firmware](System%20Core/Drivers%20and%20Firmware.md#firmware-flashing-flashrom)), or unbind it before flashing.
 - `CONFIG_STRICT_DEVMEM=y` is on, but it still allows device (non-RAM) memory through `/dev/mem`, so it is not itself the blocker and the old `iomem=relaxed` workaround is not needed.
 
 ### Installer
 
-The image is its own installer. tik, Aeon's installer, copies the built image to the target disk with systemd-repart, encrypts the root as it writes it, and enrolls the TPM and a recovery key. TCBL tik modules offer the optional package sets (admin, languages) during the installation and ask for the host name. Storage is limited to one whole disk.
+The installer is Agama, on TCBL's own medium: Agama's installer image with a TCBL product and a settings profile (benchtop-installer). It installs over the network from Tumbleweed's and TCBL's repositories, required packages only; offers the optional package sets (admin, languages); encrypts the disk with a password and, when chosen, the TPM, with no recovery key; creates the administrator's account and leaves root disabled. Storage is one read-only Btrfs root for the whole disk. What TCBL sets and what the installations in a VM showed is under "Move to Agama" below.
 
-TCBL changes to the installation, in `tik-config-benchtop` (until October 30 in `config.sh`):
-
-- Discard. systemd-repart's generated fstab puts a plain `discard` on every Btrfs entry, which is synchronous discard ([systemd issue 38829](https://github.com/systemd/systemd/issues/38829)); on the first installed test system it made the desktop stall, with services timing out and crashing. Each `MountPoint=` in `repart.d/50-root.conf` ends in `discard=async`, which Btrfs applies after repart's `discard`, as the issue suggests. With `--empty=force`, repart discards the whole disk and still has mkfs.btrfs discard the new root again (its discard-only-once check, systemd 260, counts only per-partition discards); the copy step sets `SYSTEMD_REPART_MKFS_OPTIONS_BTRFS=--nodiscard`, which is systemd-repart's documented way to pass options to mkfs.btrfs. Aeon uses the same tik, the same `50-root.conf` and the same systemd, so its installs probably get the same fstab; not confirmed on an Aeon system.
-- Progress. A window follows tik's log for the whole installation, and the copy shows a percentage, the amount copied and the time taken, from the bytes mkfs.btrfs has read against the copy's size, which `config.sh` measures when the image is built. Upstream showed only "Deploying OS Image" for the whole copy.
-- The live session. Its zypper and man caches and its journal are not copied (`ExcludeFiles=`), and its log files are removed from the installed system; accounts made with "Create User" and their homes are kept.
-- SELinux. The copy carries the USB's labels, including what the live session created, and the optional sets are installed with the USB's policy loaded. The installer creates `/etc/selinux/.autorelabel`, so openSUSE's selinux-autorelabel (required by microos-tools) relabels the root snapshot, `/etc` and `/var` in the initrd at the first boot and the other file systems before `local-fs.target`. On the first installed test system, `/var/log/tuned` had the wrong type and tuned-ppd could not start.
-- Copies of upstream code. TCBL replaces two tik functions with changed copies (`dump_image_repart_self`, for discard and progress, and `cleanup`, so that a failed or cancelled installation returns to the login screen instead of powering off) and ships a changed copy of Aeon's `repart.d` layout. The package's `%check` compares the upstream originals with checksums of the versions the copies are based on and stops the build when one changes; OBS rebuilds the package when tik or `systemd-repart-branding-Aeon` changes. Since November 2 the encryption modules are tik's own; TCBL's one change to them, `reboot-on-error no`, was dropped.
-- Disk password. With the TPM in use, `post/16-tcbl-passphrase` asks after tik's encryption step whether the user wants a disk password of their own as well, which opens the disk at the same prompt as the recovery key (for example when the TPM refuses after a firmware or Secure Boot change). It is added with `cryptsetup luksAddKey` and tik's temporary key, as tik adds its own passphrase when there is no TPM. Added November 5; tested with stand-ins for tik's dialogs, not yet in an installation.
-- Dropped November 2: the `wipefs` and `udevadm settle` that ran before the copy (added September 22, when the copy failed on a disk that already had partitions). systemd-repart in `main` now rereads the partition table after wiping the disk, to avoid `EBUSY` later; that change is after v262, and Tumbleweed has 261.4. Until it reaches Tumbleweed, an installation onto a disk that already has partitions may fail with "Device or resource busy"; if it does, restore the two lines.
+Until December 5, 2026 the image was its own installer: tik, Aeon's installer, copied the built image to the target disk with systemd-repart, encrypted the root as it wrote it, and enrolled the TPM and a recovery key, and the same USB stick was a live system. Retired that day (Paul), after the Agama installations in the VM and before one on hardware. The tik configuration and TCBL's modules are in benchtop-installer's history before `728fd24`, the image description in benchtop-image, and the notes on them in this file's history before that day. Not carried over, and accepted: installation without a network, the live system, the recovery key, and the disk password of the user's own beside the TPM (Agama always sets a password).
 
 #TODO — Move to Agama
 
@@ -276,7 +266,8 @@ TCBL changes to the installation, in `tik-config-benchtop` (until October 30 in 
         - The console greeting is `/usr/lib/issue.d/10-openSUSE.issue` of TCBL's `openSUSE-release`: the spec builds the text from openSUSE's product name and codename, and TCBL's patch changed only os-release. Decided December 5 (Paul): the patch covers the greeting too, in `issue.d` and `issue.net` (`_obs-meta/000release-packages/tcbl-os-release.diff`, tested against Factory's spec of that day; on OBS as revision 3 of the package, build result still to see).
         - Labels: 28 differences in all, 25 of them the repository data under `/var/cache/zypp`, one the Plymouth debug log, two customized on purpose; no denial names `unlabeled_t`.
         - GeoClue's journal has only its starts and stops, so which location service answered is still not known.
-  13. Then silversurfer; then retire tik-config-benchtop, the oem image and the tik notes.
+  13. Retired December 5 (Paul), ahead of silversurfer's installation: `tik-config-benchtop` (removed from benchtop-installer, `728fd24`), the oem image (benchtop-image, `8ed2c20`: a notice in its README, its OBS workflow removed) and the tik notes in this file. On OBS, to be done by hand: delete the package `tik-config-benchtop` and the project home:technicomp:benchtop:images, and set the description of home:technicomp:benchtop (`_obs-meta/benchtop.meta.xml`). Comments in tc-benchtop-settings (`f8fa65d`) and patterns-tc-benchtop (`a97221d`) that named the image build now name the installation. Left in the base pattern for a decision: `ignition-dracut` and `combustion`, which served the image. The websites still describe the tik image.
+  14. Then silversurfer.
 - Decided October 28: TCBL will eventually move to Agama. tik stays until Agama is Tumbleweed's installer and has multi-device Btrfs (superseded November 28, above); the points below are what the move has to solve.
 - Agama, SUSE's installer for SLES 16 and Leap 16, was considered on October 25 and not adopted for now. A TCBL product definition would list the optional patterns as `user_patterns`, which Agama shows as checkboxes on its software page, in place of the TCBL tik modules. It also offers LVM, reuse of existing MD RAID, LUKS2 with TPM unlocking, unattended installation from a JSON profile, and installation from a browser on another machine.
 - Against it, for now: Agama installs packages from repositories instead of copying the tested image, so each system is assembled at install time, and an offline install needs a package repository on the media. `config.sh` runs only in the KIWI image build, so its system configuration (os-release branding, snapper, services, keys, kernel command line) would have to move into packages or Agama post-install scripts. TCBL would maintain a branched Agama live image and its own product definition across Agama releases, whose formats have changed. No immutable desktop ships with Agama: Kalpa has a product definition, but its maintainer does not support installing it that way, and Aeon uses tik. Agama is not yet Tumbleweed's installer; Agama 25 (October 2026) gives no date.
@@ -303,7 +294,7 @@ TCBL changes to the installation, in `tik-config-benchtop` (until October 30 in 
 
 #TODO — ZFS in repo-tcbl
 
-- Build `zfs` in home:technicomp:benchtop, linked from the `filesystems` project as nmap is from openSUSE:Factory:NonFree, so that the KMP is built against the kernel the image ships (and kernel-lts once it replaces kernel-default) rather than whatever the `filesystems` repository last built against.
+- Build `zfs` in home:technicomp:benchtop, linked from the `filesystems` project as nmap is from openSUSE:Factory:NonFree, so that the KMP is built against the kernel TCBL installs (and kernel-lts once it replaces kernel-default) rather than whatever the `filesystems` repository last built against.
 - Secure Boot: OBS signs the module with the home:technicomp key, so each machine enrolls that certificate once through MOK, the TCBL counterpart of `zfs-ueficert`. The custom kernel needs TCBL's key enrolled anyway, so one enrollment can cover both.
 - Kernel support: OpenZFS supports a range of kernel versions, and a kernel newer than it supports leaves the KMP unbuildable. Building in the same project shows that before anything is published, and the LTS kernel makes it rare.
 - Which pattern carries it: an optional set offered in the installer, so it is installed only where wanted.
@@ -316,15 +307,13 @@ TCBL changes to the installation, in `tik-config-benchtop` (until October 30 in 
 
 #TODO — Maybe: a recovery-key check in the installer
 
-- This records an idea, not a decision. In TPM mode tik generates a recovery key and shows it once. A TCBL post-module could have part of it typed back before continuing, so the dialog cannot be dismissed without recording the key. The passphrase part of this idea was built on November 5 (Disk password, under Installer).
-- tik also makes the recovery key the TPM policy's recovery PIN: it puts the key in root's keyring as `sdbootutil`, which sdbootutil, finding no other source, uses as the recovery PIN of the pcrlock NV index ("taken from the recovery key so that there is a single secret to keep"). After a PCR change, `sdbootutil update-predictions --ask-recovery-pin` with the recovery key typed at the PIN prompt re-authorizes the policy. Read in tik 1.5.1 and sdbootutil's source, not yet confirmed on a machine. sdbootutil calls that keyring name deprecated (report 6 in Upstream Reports, not filed).
+- This records an idea, not a decision. It was written for tik, which generated a recovery key in TPM mode and showed it once; the idea was to have part of it typed back before continuing. Agama creates no recovery key: the disk gets a password and, when chosen, the TPM.
+- Open for Agama installations: the VM shows no recovery PIN that sdbootutil can reach (December 5), and on silversurfer a missing PIN kept `update-predictions` from re-authorizing the policy (December 4). How the policy is re-authorized after a PCR change that was not predicted, and whether TCBL should add a recovery key after installation, is to be found out (see the firmware TODO above). On a tik installation such as silversurfer the recovery key is also the recovery PIN (read in tik 1.5.1 and sdbootutil's source, not confirmed on a machine).
 - On an installed system: `sdbootutil enroll --method=password --ask-pw` adds a passphrase, and `sdbootutil unenroll --method=recovery-key` followed by `sdbootutil enroll --method=recovery-key` replaces the recovery key. sdbootutil unlocks through the TPM to authorize both.
 
 #TODO — File the upstream reports in [Upstream Reports](Upstream%20Reports.md)
 
-- systemd: mkfs.btrfs discarding again after `--empty=force` has discarded the whole disk; only if the install test shows the pause.
 - openSUSE chrony: filed as bsc#1291205 (November 21). When fixed in Tumbleweed, reconsider TCBL's `90-tcbl-rtc.conf`.
 - sdbootutil: filed as issue 483 with pull request 484 (November 21).
 - Possibly: the suspend at logout on the dock (logind or GDM), after the dock suspend test.
-- Not filed, with reasons, at the end of Upstream Reports: yast2-samba-server, the three tik reports, Kvantum and patterns-aeon (decided November 20).
-- Track, without a TCBL report: [systemd issue 38829](https://github.com/systemd/systemd/issues/38829) (repart's fstab `discard`) and pull request 38192, a work in progress. When it is fixed in Tumbleweed's systemd, reconsider the `discard=async` in `50-root.conf`. Aeon (same `50-root.conf`): left to Aeon; no report.
+- Not filed, with reasons, at the end of Upstream Reports: yast2-samba-server, the three tik reports, Kvantum and patterns-aeon (decided November 20). Dropped December 5 with tik: the systemd-repart report (mkfs.btrfs discarding again after `--empty=force`) and the tracking of [systemd issue 38829](https://github.com/systemd/systemd/issues/38829), since TCBL no longer installs with systemd-repart.

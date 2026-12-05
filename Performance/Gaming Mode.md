@@ -40,7 +40,7 @@ Epic's Easy Anti-Cheat v2 for Linux, which Fortnite on Linux will use, has the r
 | Requirement | TCBL |
 |---|---|
 | Secure Boot on | Supported |
-| TPM 2.0 present | Depends on the machine; tik uses it when present |
+| TPM 2.0 present | Depends on the machine; used for the disk when chosen in the installer |
 | IOMMU enabled in the firmware | A firmware setting on each machine |
 | BPF LSM loaded | openSUSE builds it in and lists `bpf` in `CONFIG_LSM`. TCBL's `security=selinux` is believed not to turn it off; not checked on an installed system |
 | kexec disabled | openSUSE builds kexec in (`CONFIG_KEXEC=y`); under Secure Boot only signed images load. Whether Epic counts that as disabled is not known. `kernel.kexec_load_disabled=1` turns it off until the next boot |

@@ -86,7 +86,7 @@ zswap is a compressed cache in front of a swap device: pages on their way to swa
 
 openSUSE's kernel builds zswap in, switched off (`CONFIG_ZSWAP=y`, `CONFIG_ZSWAP_DEFAULT_ON` not set, lzo by default, proactive writeback of cold pages off). It can be switched on at run time through `/sys/module/zswap/parameters/`, so without the kernel command line.
 
-zswap needs a swap device on disk. On TCBL that means a swap file in its own Btrfs subvolume, since Btrfs only swaps to a file that is not copy-on-write, not compressed and not in a snapshotted subvolume. That is a change to the disk layout (tik's `repart.d` and the Agama product), and the same swap file the hibernation TODO below needs. `vm.swappiness = 180` assumes zram and would have to be revisited.
+zswap needs a swap device on disk. On TCBL that means a swap file in its own Btrfs subvolume, since Btrfs only swaps to a file that is not copy-on-write, not compressed and not in a snapshotted subvolume. That is a change to the disk layout (the Agama product), and the same swap file the hibernation TODO below needs. `vm.swappiness = 180` assumes zram and would have to be revisited.
 
 #TODO — Evaluate zswap with a disk swap file together with hibernation: memory use under load, writes to the SSD, and how it compares with zram alone and with zram plus a swap file.
 
