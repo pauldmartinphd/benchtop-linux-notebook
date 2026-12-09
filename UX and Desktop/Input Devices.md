@@ -14,6 +14,22 @@ The collected PastryKit/iOS discussions describe decay factors of 0.9 and 0.95 p
 * https://stackoverflow.com/questions/38619717/need-help-dissecting-and-recreating-the-perfect-scroll-easing-based-on-pastrykit
 * https://medium.com/homullus/recreating-native-ios-scroll-and-momentum-2906d0d711ad
 
+### Touchpad feel like a MacBook's
+
+Considered December 8, 2026, and not taken: [maccurves](https://github.com/NayamAmarshe/maccurves), which patches libinput and replaces the system's `libinput.so.10`.
+
+- What the patch does (read, not tried; about 950 lines against libinput 1.32.0): a pointer acceleration built on Apple's trackpad acceleration table in place of libinput's adaptive profile, for every touchpad; a gain on two-finger scrolling that rises with finger speed, and a momentum glide of its own after the fingers lift; palm rules for Apple touchpads. It is switched off only through environment variables, and one global file scales scrolling.
+- Why not: TCBL would have to build libinput under openSUSE's name and carry the patch; it changes the default of every touchpad on every machine; its glide sits below the toolkits, which do their own (the project's README gives different scroll scales for Chromium and Firefox for the one global value); it has three commits and no release. The repository says AGPL-3.0, while the patch has no license header and says it ports Apple's IOHIDFamily code and carries Apple's acceleration table, so what may be redistributed is not clear.
+
+#TODO — Maybe: a touchpad curve through GNOME's custom acceleration profile
+
+- This records an idea, not a decision. GNOME 51 hands libinput a custom pointer acceleration curve (mutter and gsettings-desktop-schemas, September 2026; no page in GNOME Settings). From a third-party example for GNOME 51, not yet checked on TCBL: `org.gnome.desktop.peripherals.touchpad accel-profile custom`, with the curve in `custom-accel-config` (`pointer-step` and `pointer-speeds`). Tumbleweed has GNOME 51 (the VM of December 4).
+- libinput's custom profile is a list of output speeds at evenly spaced input speeds, in device units per millisecond, without libinput's normalization by resolution. So one curve does not suit every touchpad, and a default for all TCBL machines cannot come from it; it is a setting for one machine or user. The same example reports that scrolling runs unscaled under the custom profile, which it corrects with a libinput plugin.
+- libinput's Lua plugins work on the kernel's events before libinput reads them; they cannot change acceleration or scroll distances, and libinput's documentation calls them a niche tool for single hardware problems, with an API kept stable only as far as possible. The example says GNOME 51 loads them from `/etc/libinput/plugins` when the session starts.
+- Momentum after a scroll stays with the toolkits; neither route reaches it. See the question at the top of this section.
+- With GNOME old stable (n−1), the custom profile is absent until GNOME 51 is the old stable release.
+- To check on silversurfer, reading only: `gsettings range org.gnome.desktop.peripherals.touchpad accel-profile` and `gsettings describe org.gnome.desktop.peripherals.touchpad custom-accel-config`.
+
 ## Keyboard Shortcuts
 
 ### Idea: Modal Keys
