@@ -40,6 +40,6 @@ These are design explorations. The original list also proposed ZFS root with a l
 
 ## References and research questions
 
-Bluefin is a reference for providing upstream tools and keeping application workflows portable across distributions. Benchtop uses GNOME Software rather than adopting Bluefin’s Bazaar choice. See its [introduction](https://docs.projectbluefin.io/introduction), [developer environment](https://docs.projectbluefin.io/bluefin-dx), and [command-line tools](https://docs.projectbluefin.io/command-line).
+Bluefin is a reference for providing upstream tools and keeping application workflows portable across distributions. Benchtop uses GNOME Software rather than adopting Bluefin’s Bazaar choice. See its [introduction](https://docs.projectbluefin.io/introduction), [developer environment](https://docs.projectbluefin.io/bluefin-dx), and [command-line tools](https://docs.projectbluefin.io/command-line). What Benchtop could take from it is in the [Bluefin review](../Reference/Bluefin%20Review.md) of December 2026.
 
 How quickly do upstream security fixes reach users of rolling distributions and distributions that backport fixes? A related question is whether users get library updates sooner through pip or npm than through their distribution.
