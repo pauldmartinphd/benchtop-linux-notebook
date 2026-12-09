@@ -125,13 +125,13 @@ Needs text filters:
 
 ### Okular
 
-* Needs to be able to reorder, merge, and delete PDF pages
+* Needs to arrange PDF pages as Preview on macOS does: reorder, add, and remove pages, and copy and paste them, also between documents
 * Need to be able to change font on in-line comments
-* Need to be able to import and attach signature to files
+* Need to be able to take or import a signature, including a text signature, and insert it into PDF documents
 
 ### Gwenview
 
-* Need to be able to select OCRed text in images
+* Need to be able to select and copy OCRed text in images. An important feature for the future. A community implementation was posted to r/kde in December 2026 ([I made intuitive OCR powered text selection](https://www.reddit.com/r/kde/comments/1yfzdp0/i_made_intuitive_ocr_powered_text_selection/)); Benchtop does not adopt that code. It is noted as evidence of the feature, which is wanted in Gwenview itself.
 
 ## KDE Apps
 
