@@ -124,6 +124,10 @@ Second check, silversurfer, December 12 (snapshot 20261202, OpenSSL 4.1.0).  Dec
 * GnuPG 2.5.24: a new key is ed25519 with cv25519; as `pqc`, brainpoolP384r1 with a Kyber-768 and brainpoolP256 subkey.  `/etc/gnupg` has no `gpg.conf`.
 * Cockpit and CUPS have made no certificate (both directories empty; neither has been used over TLS on this machine).  libssh is 0.11.5.
 
+Decided December 12 (Paul): no policy module; openSUSE's group order stays.
+
+Upstream, read December 12 in two news reports (linuxiac.com, gbhackers.com), not in OpenSSH's own repository: a commit of December 3, 2026 makes ECDSA P-384 the key `ssh-keygen` creates when no type is given and raises the ECDSA default from 256 to 384 bits; a second commit puts the ML-DSA-44 and Ed25519 hybrid first in the signature preference.  Neither is in a release.  The reports say nothing about the keys `ssh-keygen -A` creates or about the RSA default of 3072 bits.  For GnuPG no plan to change the default for new keys was found; a question about it on gnupg-users in April 2026 has no answer on the page read.
+
 Earlier notes, of November 21, when this was an idea: prompted by Rocky Linux 10.3 (November 2026), which added ML-KEM key exchange to IKEv2 (libreswan), hybrid ML-KEM key exchange in SSH's FIPS mode, post-quantum OpenPGP verification, and a NO-HMAC-SHA1 crypto-policies subpolicy ([9to5Linux](https://9to5linux.com/rocky-linux-10-3-released-with-more-post-quantum-cryptography-improvements)).
 
 * In Tumbleweed (checked November 21, 2026): crypto-policies and crypto-policies-scripts 20250714, OpenSSL 3.5.3, OpenSSH 10.6p2, GnuTLS 3.8.13, NSS 3.132, and liboqs 0.16.0 with oqs-provider 0.11.0 (the Open Quantum Safe OpenSSL provider).  TCBL changes none of their defaults.
