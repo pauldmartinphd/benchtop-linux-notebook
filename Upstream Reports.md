@@ -151,52 +151,6 @@ I tried that line in /etc/tmpfiles.d: the directory got tuned_log_t and tuned-pp
 Same denial on the forum in September: https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986
 ~~~
 
-## 11. openSUSE crypto-policies: the package is behind upstream; the ML-DSA host key is never offered
-
-- Where: <https://bugzilla.opensuse.org>, product openSUSE Tumbleweed. Component: Security is a guess; take the one Bugzilla offers for crypto-policies if it differs.
-- Status: ready to file, December 12, 2026; not filed. Every statement in the body was read on silversurfer (`sshd -T`, the back-end files, the host key files) or in upstream's repository (gitlab.com/redhat-crypto/fedora-crypto-policies, 39 commits from cd6043a to b109f59). Not done: a login with an ML-DSA key, and a search of Bugzilla itself (a web search found no such report; Bugzilla lists likely duplicates while the title is typed). bsc#1253025 was the same kind of gap for the key exchanges, in 2025.
-
-Title:
-
-~~~
-crypto-policies: DEFAULT has no ssh-mldsa44-ed25519, so sshd never offers its ML-DSA host key
-~~~
-
-Body:
-
-~~~
-Tumbleweed 20261202
-crypto-policies-20250714.cd6043a-7.1
-openssh-server-10.6p2-1.1
-
-ssh-keygen -A creates an ML-DSA host key and sshd loads it:
-
-  # sshd -T | grep -i '^hostkey '
-  HostKey /etc/ssh/ssh_host_rsa_key
-  HostKey /etc/ssh/ssh_host_ecdsa_key
-  HostKey /etc/ssh/ssh_host_ed25519_key
-  HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
-
-But HostKeyAlgorithms comes from the crypto policy, and DEFAULT does not have
-ssh-mldsa44-ed25519, so the key is never offered. PubkeyAcceptedAlgorithms
-lacks it too, on the server and on the client:
-
-  grep mldsa /etc/crypto-policies/back-ends/openssh*.config
-
-prints nothing.
-
-Upstream has added it:
-  b952499 openssh: add mldsa44-ed25519 signature algorithm (2026-07-10)
-  e8bf08b openssh: remove @openssh.com off ssh-mldsa44-ed25519 (2026-11-16)
-  1dc9aeb openssh: enable MLDSA for LEGACY/FUTURE/DEFAULT (2026-12-04)
-  61a9d51 LEGACY/DEFAULT/FUTURE: enable and prioritize MLDSA44-ED25519 (2026-12-04)
-
-The package is 39 commits behind upstream. Could it be updated?
-
-Upstream also added post-quantum key exchanges to the libssh back-end
-(f3f5fa4, 9655e8f). I have not checked them against libssh 0.11.5.
-~~~
-
 ## Not filed (decided November 20, 2026)
 
 - 1. yast2-samba-server, `Supplements: samba`: YaST is being retired, and TCBL is not affected (its base pattern conflicts with `yast2`).
