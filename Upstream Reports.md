@@ -151,6 +151,44 @@ I tried that line in /etc/tmpfiles.d: the directory got tuned_log_t and tuned-pp
 Same denial on the forum in September: https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986
 ~~~
 
+## 11. openSUSE crypto-policies: the package is behind upstream; the ML-DSA host key is never offered
+
+- Where: <https://bugzilla.opensuse.org>, product openSUSE Tumbleweed, component Security.
+- Status: draft of December 12, 2026, not filed. Seen on silversurfer (crypto-policies 20250714.cd6043a-7.1, openssh 10.6p2). Upstream checked the same day in its repository (gitlab.com/redhat-crypto/fedora-crypto-policies): 39 commits after cd6043a, among them the ones named below. Before filing: add the Tumbleweed snapshot; search Bugzilla for an existing report (bsc#1253025 was the same kind of gap for the key exchanges, in 2025); confirm that libssh 0.11.5 has the exchanges before keeping the libssh paragraph.
+
+Title:
+
+~~~
+crypto-policies: DEFAULT leaves out ssh-mldsa44-ed25519, so sshd never offers the ML-DSA host key it creates
+~~~
+
+Body:
+
+~~~
+crypto-policies-20250714.cd6043a-7.1, openssh-10.6p2-1.1
+
+sshd creates /etc/ssh/ssh_host_mldsa44_ed25519_key and "sshd -T" lists it under
+HostKey. But HostKeyAlgorithms and PubkeyAcceptedAlgorithms come from
+/etc/crypto-policies/back-ends/opensshserver.config, and neither has
+ssh-mldsa44-ed25519. So the key is never offered, and a user's ML-DSA key is
+refused. The client side (openssh.config) has the same PubkeyAcceptedAlgorithms.
+
+  sshd -T | grep -i -E '^hostkey '
+  sshd -T | grep -i hostkeyalgorithms
+  ssh -Q key | grep mldsa
+
+Upstream has it:
+  b952499 openssh: add mldsa44-ed25519 signature algorithm (2026-07-10)
+  e8bf08b openssh: remove @openssh.com off ssh-mldsa44-ed25519 (2026-11-16)
+  1dc9aeb openssh: enable MLDSA for LEGACY/FUTURE/DEFAULT (2026-12-04)
+  61a9d51 LEGACY/DEFAULT/FUTURE: enable and prioritize MLDSA44-ED25519 (2026-12-04)
+
+The libssh back-end is in the same state: libssh.config has no post-quantum
+key exchange. Upstream added them in f3f5fa4 (2026-01-13) and 9655e8f.
+
+Could the package be updated to a current upstream snapshot?
+~~~
+
 ## Not filed (decided November 20, 2026)
 
 - 1. yast2-samba-server, `Supplements: samba`: YaST is being retired, and TCBL is not affected (its base pattern conflicts with `yast2`).
