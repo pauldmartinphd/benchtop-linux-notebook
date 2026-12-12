@@ -63,7 +63,30 @@ For a GUI: `firewall-config` (GTK) or Cockpit's firewall panel.
 
 #TODO — Crypto policy and post-quantum cryptography (PQC)
 
-This records an idea, not a decision.  Decide TCBL's system crypto policy and how far to go with post-quantum algorithms.  Prompted by Rocky Linux 10.3 (November 2026), which added ML-KEM key exchange to IKEv2 (libreswan), hybrid ML-KEM key exchange in SSH's FIPS mode, post-quantum OpenPGP verification, and a NO-HMAC-SHA1 crypto-policies subpolicy ([9to5Linux](https://9to5linux.com/rocky-linux-10-3-released-with-more-post-quantum-cryptography-improvements)).
+Decided December 12, 2026 (Paul), as a direction; the settings themselves are not chosen yet:
+
+* TCBL's defaults move to post-quantum algorithms as far as they can.
+* 256-bit elliptic curves are dropped as defaults.
+* 2048-bit RSA is deprecated; where RSA is used, 4096 bits is the default.
+* These are strongly preferred defaults, not bans: nothing is removed where removing it would break the use altogether.
+* What TCBL accepts from other parties is decided after measuring on a TCBL machine which of the servers it depends on would be refused.
+* WireGuard and Tailscale, which use Curve25519 alone, stay for now and are recorded as not post-quantum.
+
+What happened in December 2026, from news reports and analyses; none of the original statements was read here:
+
+* December 2: the NSA told operators of national security systems to speed up the move to post-quantum cryptography.  Its advisory, as reported, asks them to look for elliptic curves other than P-384 and P-521 and for EdDSA, says to use P-384, names RSA of 3,072 bits or P-384 as the base for roots, and asks for hybrid key exchange.  A joint statement of the White House cyber office, the NSA and CISA says the discoveries behind it are not an immediate and widespread threat; eight technology companies issued a statement of their own.
+* December 3 and after: Chrome will stop trusting certification authority keys on P-256 on March 15, 2027 (roots and intermediates; a site's own P-256 key is not the trigger).  Firefox and Edge name the same date, Apple forbids authorities to sign with P-256 keys from January 15, 2027, and Windows removes P-256 roots on February 23, 2027.  The browsers keep the hybrid X25519MLKEM768 for key exchange.  One analysis of the certificate logs counts 27.5% of November's certificates as issued by an authority with a P-256 key.
+* No break of P-256 has been published.  What is public: Mozilla speaks of a substantial advance in classical cryptanalysis of at least one widely used public-key system, without naming it, and lists P-256, Curve25519 and RSA-2048 as the weaker choices and P-384 and RSA-4096 as not believed to be at immediate risk; a cryptographer infers from the advisory's wording that all 256-bit curves are weaker than thought; a report at second hand says P-256 is broken, without details.  Whether Curve25519 is affected as P-256 is, is not known.
+* November 30: papers describe a quantum algorithm for the lattice problems under ML-KEM and ML-DSA that is far from practical.  A reason to keep hybrids, with a strong classical half, and not to use post-quantum algorithms alone.
+
+What follows for TCBL, before any measurement:
+
+* Can be preferred by configuration: the order of TLS key exchange groups and signature algorithms and the smallest RSA size, through crypto-policies, which takes policy modules of a distribution's own; hybrids with P-384 ahead of those with X25519, and both ahead of any classical exchange.  The keys a TCBL machine creates for itself: SSH host keys (openSUSE creates RSA, ECDSA P-256 and Ed25519), GnuPG's default for new keys, OpenSSL's default size for new RSA keys, and the certificates that Cockpit and CUPS make for themselves.  Which of these has a setting, and which would need a script, is to find out.
+* Cannot be changed by TCBL: Secure Boot (the firmware's and openSUSE's RSA-2048 signatures); the TPM, whose storage key under systemd is on P-256 (`tpm2-primary-alg: ecc` in the disk's header); openSUSE's and OBS's package signing (TCBL's own repository key is RSA-4096; signatures with post-quantum keys need RPM 6 and OpenPGP v6, which Fedora proposes for Fedora 48); the certificates of the servers TCBL talks to; WireGuard's and Tailscale's Curve25519; Bluetooth pairing, WPA3 and passkeys, which use P-256 by their specifications; and Flatpak applications, the browser among them, which bring their own libraries and follow their own makers.
+* Seen from the Mac on December 12: github.com presents a chain with a P-256 intermediate, so it is among the sites that have to change by March.
+* The measurement: `pqc-check.sh` (in `_silversurfer`, reading only), which lists the active policy and its back-ends, what OpenSSL, OpenSSH and GnuTLS offer and prefer, the host and user key types, what is negotiated with the servers TCBL depends on and the keys in their chains, GnuPG's and rpm's keys, the Secure Boot keys, and the disk's and the TPM's algorithms.  Not run yet.
+
+Earlier notes, of November 21, when this was an idea: prompted by Rocky Linux 10.3 (November 2026), which added ML-KEM key exchange to IKEv2 (libreswan), hybrid ML-KEM key exchange in SSH's FIPS mode, post-quantum OpenPGP verification, and a NO-HMAC-SHA1 crypto-policies subpolicy ([9to5Linux](https://9to5linux.com/rocky-linux-10-3-released-with-more-post-quantum-cryptography-improvements)).
 
 * In Tumbleweed (checked November 21, 2026): crypto-policies and crypto-policies-scripts 20250714, OpenSSL 3.5.3, OpenSSH 10.6p2, GnuTLS 3.8.13, NSS 3.132, and liboqs 0.16.0 with oqs-provider 0.11.0 (the Open Quantum Safe OpenSSL provider).  TCBL changes none of their defaults.
 * To verify on silversurfer, not assumed: which policy is active (`update-crypto-policies --show`); whether OpenSSH negotiates `mlkem768x25519-sha256` by default (`ssh -Q kex`, `ssh -v`); which TLS groups OpenSSL 3.5 offers by default (`openssl list -tls-groups`); and whether GnuTLS and NSS offer hybrid ML-KEM.
