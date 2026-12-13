@@ -92,6 +92,7 @@ Paul's own Flatpak applications are listed separately in [Personal Flatpak Set](
 * [Bustle](https://apps.gnome.org/Bustle/) — D-Bus Visualization
 * [Meld](https://meldmerge.org/) — visual diff and merge for files, folders and version control (GNOME; on Flathub as org.gnome.meld)
 * An open-source alternative to DataGrip, JetBrains' database IDE, which is not open source. Candidates to evaluate: DBeaver Community, Beekeeper Studio Community Edition. VERIFY their licenses and Flathub packages
+    * To try: TableCraft — https://github.com/tranphucbol/table-craft — a database IDE after DataGrip's model for PostgreSQL, MySQL, SQLite, and Redis. MIT license, Electron, an AppImage for Linux on x86-64; no Flatpak or distribution package named on its page.
 
 ## Security
 
