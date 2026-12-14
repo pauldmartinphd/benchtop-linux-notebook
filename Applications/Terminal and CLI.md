@@ -6,6 +6,7 @@ Research on interesting terminal and command-line applications. Some may one day
 
 * Current: Zsh
 * Future: Nushell (Structured Data)
+* To consider: Atuin (https://atuin.sh/) — shell history kept in a SQLite database, with full-text search and optional end-to-end encrypted sync between machines. Works with Zsh and Nushell
 
 ## Text Editor
 
