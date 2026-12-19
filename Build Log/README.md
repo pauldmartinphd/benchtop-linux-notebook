@@ -72,4 +72,4 @@ There is no daily record before the notes were imported. This background comes f
 | [2026-12-08](2026-12-08.md) | maccurves considered and not taken; GNOME 51's custom acceleration profile as an idea |
 | [2026-12-09](2026-12-09.md) | wanted features: OCR text selection in Gwenview; page arranging and signatures in Okular; applications that stop responding, as a requirement; Bluefin reviewed for what Benchtop could take up |
 | [2026-12-12](2026-12-12.md) | cryptographic defaults: post-quantum first, no 256-bit curves, RSA 4096, as preferred defaults; the P-256 news of December; a check script |
-| [2026-12-19](2026-12-19.md) | SSH at the login screen; the login screen to follow the user's settings, upstream; silversurfer does not suspend at the login screen on AC power |
+| [2026-12-19](2026-12-19.md) | SSH at the login screen; the login screen to follow the user's settings, upstream |
