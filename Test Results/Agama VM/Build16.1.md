@@ -1,10 +1,10 @@
 # Build16.1 on December 4 and 5, 2026
 
-[Notebook](../../README.md) · [Agama](../../Installation/README.md) · [Scripts and output](README.md) · [Build15.8](Build15.8.md)
+[Notebook](../../README.md) · [Agama](../../System%20Design/Installation/README.md) · [Scripts and output](README.md) · [Build15.8](Build15.8.md)
 
 I installed Build16.1 over the previous installation on the same virtual disk. The installation took about 62 minutes. The TPM unlocked the disk at the first boot and again after I restarted the VM. I verified discard through LUKS and the correction to the label on the tuned log directory.
 
-Agama showed UTC as the default. After login GNOME selected the local time zone as configured. The [second set of checks](vm2-check2.txt) helped distinguish the installation defaults from the changes I made to collect the results over SSH.
+Agama showed UTC as the default. After login GNOME selected the local time zone as configured. The [second set of checks](../Raw%20Data/Agama%20VM/vm2-check2.txt) helped distinguish the installation defaults from the changes I made to collect the results over SSH.
 
 ## Installation and first boot
 
@@ -18,7 +18,7 @@ The login screen showed December 5 at 1:15 a.m. UTC. About a minute after login 
 
 ## Restart and disk unlock
 
-I restarted the VM on December 5 and ran [`vm2-check.sh`](vm2-check.sh) over SSH. The [results](vm2-check.txt) confirmed a second TPM unlock. PCR 15 measured as predicted. PCRs 7 and 9 had two values each. Neither boot left any failed units in `systemctl --failed`.
+I restarted the VM on December 5 and ran [`vm2-check.sh`](vm2-check.sh) over SSH. The [results](../Raw%20Data/Agama%20VM/vm2-check.txt) confirmed a second TPM unlock. PCR 15 measured as predicted. PCRs 7 and 9 had two values each. Neither boot left any failed units in `systemctl --failed`.
 
 As on [Build15.8](Build15.8.md#tpm-policy), the policy requested PCR 4 and then omitted it. I found “no component matches the event log” and “PCRs 4 dropped from the policy”. The firmware still listed an entry ahead of the one used to boot. On the first installation that entry had been the DVD drive.
 
@@ -53,7 +53,7 @@ At login I saw three instances of “Failed to start Application launched by gno
 
 ## Follow-up checks
 
-I used [`vm2-check2.sh`](vm2-check2.sh) to identify the processes and review the [complete output](vm2-check2.txt).
+I used [`vm2-check2.sh`](vm2-check2.sh) to identify the processes and review the [complete output](../Raw%20Data/Agama%20VM/vm2-check2.txt).
 
 **Authorization.** The openSUSE rule offered root and, for a member of an administrator group, the user. The base pattern required `sudo-policy-wheel-auth-self`, which supplied `51-wheel.rules`. The first user belonged to wheel. Process 1912 was the greeter’s gnome-shell requesting `org.debian.pcsc-lite.access_pcsc` as its session ended, the same sequence I had seen on silversurfer. I did not exercise an administrator prompt in the user’s session.
 

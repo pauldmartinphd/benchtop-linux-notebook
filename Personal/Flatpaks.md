@@ -1,6 +1,6 @@
 # My Flatpaks and extensions on Galactus
 
-[Notebook](../README.md) · [My Linux notes](README.md) · [Applications](../Applications/README.md)
+[Notebook](../README.md) · [My Linux notes](README.md) · [Applications](../System%20Design/Applications/README.md)
 
 I collected this inventory with `flatpak list` on August 15, 2025, while I was configuring the openSUSE Aeon prototype by hand. I left out runtimes, graphics drivers and themes. I use the IDs below to find the same applications when I set up another machine.
 
@@ -100,7 +100,7 @@ I collected this inventory with `flatpak list` on August 15, 2025, while I was c
 
 ## GNOME extensions
 
-I also installed these extensions on Galactus in August 2025. I kept the identifiers because some extensions have similar names. I record the [current extension choices](../UX%20and%20Desktop/GNOME%20Extensions.md) separately.
+I also installed these extensions on Galactus in August 2025. I kept the identifiers because some extensions have similar names. I record the [current extension choices](../System%20Design/UX%20and%20Desktop/GNOME%20Extensions.md) separately.
 
 * Bluetooth Quick Connect (bluetooth-quick-connect@bjarosze.gmail.com)
 * Dim Background Windows (dim-background-windows@stephane-13.github.com)

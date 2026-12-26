@@ -14,7 +14,7 @@ The PCIe tunnel came up, but the hotplug driver missed devices behind it. I reco
 echo 1 | sudo tee /sys/bus/pci/rescan
 ```
 
-I also had an immediate rescan on a `change` event in `/etc/udev/rules.d/98-thunderbolt-rescan.rules`. I added that rule on November 8. The [packaged rule](../System%20Core/Drivers%20and%20Firmware.md#thunderbolt-dock-enumeration) uses a different name and waits half a second after authorization.
+I also had an immediate rescan on a `change` event in `/etc/udev/rules.d/98-thunderbolt-rescan.rules`. I added that rule on November 8. The [packaged rule](../System%20Design/System%20Core/Drivers%20and%20Firmware.md#thunderbolt-dock-enumeration) uses a different name and waits half a second after authorization.
 
 On [November 15](../Build%20Log/2026-11-15.md) I found `thunderbolt.ko` in the November 10 initrd. `pci-rescan.service` ran at 17:42:13 during boot and at 17:53:06 when I connected the dock. The devices appeared and I found no SELinux denials. My earlier rule was still on disk and in the initrd, so I could not tell which rule had caused the devices to appear.
 
@@ -39,4 +39,4 @@ I [recorded the freeze](../Build%20Log/2026-11-17.md) on November 17 and [read t
 
 When I opened the lid I could see the login screen. Neither the keyboard nor the touchpad worked. I held the power button to shut the machine down. I found no pstore record.
 
-The journal puts the rescan after the first disconnect. It does not tell me why the dock disappeared or whether the second hang occurred entering or leaving suspend. I recorded the [implication for lid handling](../System%20Core/Power%20Management.md#closing-the-lid-while-docked) separately.
+The journal puts the rescan after the first disconnect. It does not tell me why the dock disappeared or whether the second hang occurred entering or leaving suspend. I recorded the [implication for lid handling](../System%20Design/System%20Core/Power%20Management.md#closing-the-lid-while-docked) separately.

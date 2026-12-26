@@ -1,6 +1,6 @@
 # Build15.8 on December 4, 2026
 
-[Notebook](../../README.md) · [Agama](../../Installation/README.md) · [Scripts and output](README.md) · [Build16.1](Build16.1.md)
+[Notebook](../../README.md) · [Agama](../../System%20Design/Installation/README.md) · [Scripts and output](README.md) · [Build16.1](Build16.1.md)
 
 I completed the installation in about 65 minutes under emulation. The installed system booted with Secure Boot enabled and the TPM unlocked the encrypted disk. I used this installation to check which settings took effect and to try two changes before I rebuilt the installer.
 
@@ -35,7 +35,7 @@ I also saw `rocm-llvm-static` and `cmake-full` installed with the base pattern. 
 
 ## Checks on the installed system
 
-I ran [`vm-diag.sh`](vm-diag.sh) over SSH and compared the [output](vm-diag.txt) with the installer settings.
+I ran [`vm-diag.sh`](vm-diag.sh) over SSH and compared the [output](../Raw%20Data/Agama%20VM/vm-diag.txt) with the installer settings.
 
 | Component | What I found |
 |---|---|
@@ -57,9 +57,9 @@ SELinux was enforcing. I initially found no denials in the journal. The audit lo
 
 The virtual disk supported discard. Agama wrote a crypttab entry without `discard`, the LUKS device reported no support and Btrfs mounted without `discard=async`. I found no crypttab options in Agama’s storage schema or writer. The kernel option `rd.luks.options=` did not apply to a device already in crypttab.
 
-I [added the option by hand](vm-discard-test.sh) and ran `sdbootutil mkinitrd`. [After a restart](vm-discard-after.txt) the LUKS device passed discards, Btrfs selected `discard=async` automatically and the TPM still unlocked the disk.
+I [added the option by hand](vm-discard-test.sh) and ran `sdbootutil mkinitrd`. [After a restart](../Raw%20Data/Agama%20VM/vm-discard-after.txt) the LUKS device passed discards, Btrfs selected `discard=async` automatically and the TPM still unlocked the disk.
 
-Changing crypttab after enrollment introduced another problem. The initrd rebuild warned that updating the PCR 15 prediction required the disk password. After reboot, `sdbootutil status` reported that PCR 15 had measured as predicted, but [`sdbootutil-update-predictions.service` failed](vm-failed.txt). I had seen no such warning on the first boot. I ran `sdbootutil update-predictions --measure-pcr` and supplied the password. No failed unit remained. That check alone could not establish what would happen on the next boot.
+Changing crypttab after enrollment introduced another problem. The initrd rebuild warned that updating the PCR 15 prediction required the disk password. After reboot, `sdbootutil status` reported that PCR 15 had measured as predicted, but [`sdbootutil-update-predictions.service` failed](../Raw%20Data/Agama%20VM/vm-failed.txt). I had seen no such warning on the first boot. I ran `sdbootutil update-predictions --measure-pcr` and supplied the password. No failed unit remained. That check alone could not establish what would happen on the next boot.
 
 I moved the change into a `postPartitioning` script in `/autoinst.json` in benchtop-installer. It had to run after Agama wrote crypttab and before the initrd build and TPM enrollment. If crypttab did not exist yet, the script would do nothing. I used `lsblk -D` to [check the timing on Build16.1](Build16.1.md#discard-power-profiles-and-time-zone).
 
@@ -75,7 +75,7 @@ The directory `/var/log/tuned` had the parent’s label, `var_log_t`, although `
 
 I checked the expected label with `restorecon -n`. A [September Tumbleweed report](https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986) described the same denial and a successful relabel. It did not identify a bug report. My scan with `restorecon -Rn /` found eight differences, including the tuned directory, `plymouth-debug.log` and runtime files under `/run`.
 
-I [tested a tmpfiles.d entry](vm-tuned-test.sh) for the directory. It restored `tuned_log_t`, and tuned-ppd [started and returned the balanced profile](vm-tuned-test.txt). I added `90-tcbl-tuned-log.conf` to tc-benchtop-settings. I still needed to compare the result with silversurfer. The remaining failed unit on the VM was the PCR prediction service described above.
+I [tested a tmpfiles.d entry](vm-tuned-test.sh) for the directory. It restored `tuned_log_t`, and tuned-ppd [started and returned the balanced profile](../Raw%20Data/Agama%20VM/vm-tuned-test.txt). I added `90-tcbl-tuned-log.conf` to tc-benchtop-settings. I still needed to compare the result with silversurfer. The remaining failed unit on the VM was the PCR prediction service described above.
 
 ### I/O scheduler
 
@@ -93,7 +93,7 @@ At every boot, `bootctl` warned that `/boot/loader/random-seed` was world access
 
 I found PBKDF2 in both LUKS2 slots. The password in slot 0 used 509,016 iterations. The TPM in slot 1 used the 1,000 iterations set by systemd-cryptenroll.
 
-The installer logged `cryptsetup --batch-mode --type luks2 --tries 1 --key-file - -- luksFormat /dev/sda2`. It passed no `--pbkdf` option. On the VM [`cryptsetup --help`](vm-cryptsetup.txt) reported “Default PBKDF for LUKS2: pbkdf2”.
+The installer logged `cryptsetup --batch-mode --type luks2 --tries 1 --key-file - -- luksFormat /dev/sda2`. It passed no `--pbkdf` option. On the VM [`cryptsetup --help`](../Raw%20Data/Agama%20VM/vm-cryptsetup.txt) reported “Default PBKDF for LUKS2: pbkdf2”.
 
 Agama’s interface supplied no function and I found an explicit selection in the code only for GRUB 2. The older proposal settings read `pbkd_function`, but the code that prepared the interface configuration did not. I kept `pbkd_function: argon2id` in `tcbl.yaml` for a future Agama release and [checked the result again with Build16.1](Build16.1.md#restart-and-disk-unlock).
 

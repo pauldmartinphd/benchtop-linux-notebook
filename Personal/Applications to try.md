@@ -1,8 +1,8 @@
 # Applications to try
 
-[Notebook](../README.md) · [My Linux notes](README.md) · [Applications](../Applications/README.md)
+[Notebook](../README.md) · [My Linux notes](README.md) · [Applications](../System%20Design/Applications/README.md)
 
-I use this list for applications I want to try on my own machines. I keep my [installed software](Flatpaks.md) and the [Benchtop application candidates](../Applications/Application%20List.md) separately.
+I use this list for applications I want to try on my own machines. I keep my [installed software](Flatpaks.md) and the [Benchtop application candidates](../System%20Design/Applications/Application%20List.md) separately.
 
 ## Desktop applications
 
@@ -14,7 +14,7 @@ I use this list for applications I want to try on my own machines. I keep my [in
 
 ## Terminal applications
 
-I keep the longer [command-line list](../Applications/Terminal%20and%20CLI.md) by function. It includes tools I might eventually package and others I would install only for myself. The [mail clients and other terminal applications](../Applications/Terminal%20and%20CLI.md#terminal-productivity-apps) and [database interfaces](../Applications/Terminal%20and%20CLI.md#database-tui) are two groups I can evaluate independently.
+I keep the longer [command-line list](../System%20Design/Applications/Terminal%20and%20CLI.md) by function. It includes tools I might eventually package and others I would install only for myself. The [mail clients and other terminal applications](../System%20Design/Applications/Terminal%20and%20CLI.md#terminal-productivity-apps) and [database interfaces](../System%20Design/Applications/Terminal%20and%20CLI.md#database-tui) are two groups I can evaluate independently.
 
 ## Other leads
 
