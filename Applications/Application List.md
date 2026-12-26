@@ -1,8 +1,10 @@
 # Application candidates
 
-Working selections and applications to evaluate for Benchtop. This is not a manifest of installed packages. Feature requests below describe the behavior wanted from an application, not necessarily a feature it already has.
+[Notebook](../README.md) · [Applications](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
 
-Paul's own Flatpak applications are listed separately in [Personal Flatpak Set](Personal%20Flatpak%20Set.md). That list is not a Benchtop selection. Terminal applications under research are in [Terminal and CLI](Terminal%20and%20CLI.md).
+I organize these programs by the work I want to do with them. For example, I want to arrange pages and insert a signature in a PDF. I record that requirement separately from what I have verified in a particular version of Okular.
+
+I keep the [software I used on my own workstation](../Personal/Flatpaks.md), the [terminal programs I am considering](Terminal%20and%20CLI.md) and the [RPM patterns](../Build%20Configuration.md#patterns) in separate lists.
 
 ## Web
 
@@ -105,15 +107,16 @@ Paul's own Flatpak applications are listed separately in [Personal Flatpak Set](
 
 * Screenshot/Snip Tool — Printscr
     * Printscr brings up the overlay selection
-    * Shift+Printscr takes a screenshot of your entire desktop
+    * Shift+Printscr takes a screenshot of the entire desktop
 
-## Advanced Apps (QT)
+## Advanced applications (Qt)
 
 ### Dolphin
 
 File-manager candidate.
 
 ### Kate
+
 Needs text filters:
 
 * Add/Remove Line Numbers, Prefix/Suffix Lines, Sort Lines
@@ -141,6 +144,7 @@ Needs text filters:
 * KDE Itinerary
 
 ## Maui Apps
+
 Evaluate the [Maui](https://mauikit.org/) applications for the tablet interface:
 
 * Index — File manager
@@ -154,6 +158,7 @@ Evaluate the [Maui](https://mauikit.org/) applications for the tablet interface:
 Check their desktop and touch behavior on the supported hardware before selecting them.
 
 ## X-Apps (Linux Mint)
+
 X-Apps (https://github.com/linuxmint) are GTK apps from the Linux Mint project designed to be desktop-agnostic:
 
 * Xed — Text editor (fork of gedit/pluma)
@@ -164,7 +169,7 @@ X-Apps (https://github.com/linuxmint) are GTK apps from the Linux Mint project d
 
 Compare their behavior with the selected GNOME and KDE applications before adding another application for the same task.
 
-## Unsorted
+## Additional candidates
 
 * Thunderbird
 * GDM Settings
@@ -188,14 +193,14 @@ Compare their behavior with the selected GNOME and KDE applications before addin
 * LM Studio
 * Obsidian
 
-## Equivalents Needed
+## Alternatives to applications I use on other systems
 
 * OmniFocus → Planify (https://github.com/alainm23/planify) — GTK4/libadwaita task manager with Todoist sync
 * OmniGraffle → Dia (basic), yEd (free but not open source), or draw.io / diagrams.net (Electron app / web-based). For a native option, consider Minder (https://github.com/phase1geo/Minder) for mind maps, or simply use Inkscape for more complex diagrams.
 
 ## App installation
 
-Use GNOME Software for Flatpak and the planned AppImage backend, including AppImageHub discovery. AppImages install in `~/Applications/` with generated `.desktop` entries. Bazaar is not needed. See [Application management](../System%20Core/Pre-Packaged%20Environment.md#application-management) for the intended behavior.
+I use GNOME Software for Flatpaks. My [proposed AppImage backend](../System%20Core/Pre-Packaged%20Environment.md#application-management) would add AppImageHub discovery, install each file in `~/Applications/` and generate a `.desktop` entry. I decided against adding Bazaar.
 
 The links below are implementation references and earlier candidates, not a list of additional stores to ship:
 

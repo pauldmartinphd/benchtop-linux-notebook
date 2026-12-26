@@ -1,4 +1,8 @@
-# Input Devices
+# Input devices
+
+[Notebook](../README.md) · [Desktop and input](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I want pointer motion and scrolling to be consistent when I switch applications. For a touchpad I need to distinguish the acceleration curve from the momentum applied after a gesture.
 
 ## Touchpad / Kinetic Scrolling
 
@@ -14,21 +18,28 @@ The collected PastryKit/iOS discussions describe decay factors of 0.9 and 0.95 p
 * https://stackoverflow.com/questions/38619717/need-help-dissecting-and-recreating-the-perfect-scroll-easing-based-on-pastrykit
 * https://medium.com/homullus/recreating-native-ios-scroll-and-momentum-2906d0d711ad
 
-### Touchpad feel like a MacBook's
+### MacBook touchpad acceleration
 
-Considered December 8, 2026, and not taken: [maccurves](https://github.com/NayamAmarshe/maccurves), which patches libinput and replaces the system's `libinput.so.10`.
+On [December 8](../Build%20Log/2026-12-08.md) I reviewed [maccurves](https://github.com/NayamAmarshe/maccurves), a patch of about 950 lines against libinput 1.32.0. I read the patch without installing it. It replaces `libinput.so.10` and applies Apple’s trackpad acceleration table to every touchpad. It adds two-finger scrolling gain based on finger speed, momentum after lift-off and palm detection rules for Apple touchpads. Environment variables disable the changes and one global file scales scrolling.
 
-- What the patch does (read, not tried; about 950 lines against libinput 1.32.0): a pointer acceleration built on Apple's trackpad acceleration table in place of libinput's adaptive profile, for every touchpad; a gain on two-finger scrolling that rises with finger speed, and a momentum glide of its own after the fingers lift; palm rules for Apple touchpads. It is switched off only through environment variables, and one global file scales scrolling.
-- Why not: TCBL would have to build libinput under openSUSE's name and carry the patch; it changes the default of every touchpad on every machine; its glide sits below the toolkits, which do their own (the project's README gives different scroll scales for Chromium and Firefox for the one global value); it has three commits and no release. The repository says AGPL-3.0, while the patch has no license header and says it ports Apple's IOHIDFamily code and carries Apple's acceleration table, so what may be redistributed is not clear.
+I decided against carrying the patch. I would have to rebuild libinput under openSUSE’s package name and change the default for every touchpad. Its momentum calculation would run below the toolkits’ own handling of momentum. The project recommended different values of the same global setting for Chromium and Firefox.
 
-#TODO — Maybe: a touchpad curve through GNOME's custom acceleration profile
+I found three commits and no release. The repository specified AGPL-3.0. The patch lacked its own license header and identified Apple’s IOHIDFamily code and acceleration table as sources. I had not established which parts I could redistribute.
 
-- This records an idea, not a decision. GNOME 51 hands libinput a custom pointer acceleration curve (mutter and gsettings-desktop-schemas, September 2026; no page in GNOME Settings). From a third-party example for GNOME 51, not yet checked on TCBL: `org.gnome.desktop.peripherals.touchpad accel-profile custom`, with the curve in `custom-accel-config` (`pointer-step` and `pointer-speeds`). Tumbleweed has GNOME 51 (the VM of December 4).
-- libinput's custom profile is a list of output speeds at evenly spaced input speeds, in device units per millisecond, without libinput's normalization by resolution. So one curve does not suit every touchpad, and a default for all TCBL machines cannot come from it; it is a setting for one machine or user. The same example reports that scrolling runs unscaled under the custom profile, which it corrects with a libinput plugin.
-- libinput's Lua plugins work on the kernel's events before libinput reads them; they cannot change acceleration or scroll distances, and libinput's documentation calls them a niche tool for single hardware problems, with an API kept stable only as far as possible. The example says GNOME 51 loads them from `/etc/libinput/plugins` when the session starts.
-- Momentum after a scroll stays with the toolkits; neither route reaches it. See the question at the top of this section.
-- With GNOME old stable (n−1), the custom profile is absent until GNOME 51 is the old stable release.
-- To check on silversurfer, reading only: `gsettings range org.gnome.desktop.peripherals.touchpad accel-profile` and `gsettings describe org.gnome.desktop.peripherals.touchpad custom-accel-config`.
+### Proposed GNOME acceleration curve
+
+GNOME 51 added a custom acceleration profile in Mutter and gsettings-desktop-schemas in September 2026. I found no corresponding page in Settings. My December 4 Tumbleweed VM ran GNOME 51. If I switch Benchtop to the preceding GNOME release, I will need to wait until that release includes this feature.
+
+A third-party example set `org.gnome.desktop.peripherals.touchpad accel-profile custom` and used `pointer-step` and `pointer-speeds` in `custom-accel-config`. I have yet to test it. The profile gives output speeds at evenly spaced input speeds in device units per millisecond, without normalization for resolution. I would have to calibrate it for each touchpad.
+
+The example reported unscaled scrolling and loaded a Lua plugin from `/etc/libinput/plugins` when the GNOME session started. I need to check that claim. The libinput documentation describes plugins as device-specific corrections to kernel events before libinput processes them. It lists limits on API stability and on changing acceleration or scroll distances. The toolkits still handle momentum.
+
+On silversurfer I can inspect the available settings without changing them.
+
+```sh
+gsettings range org.gnome.desktop.peripherals.touchpad accel-profile
+gsettings describe org.gnome.desktop.peripherals.touchpad custom-accel-config
+```
 
 ## Keyboard Shortcuts
 
@@ -61,7 +72,7 @@ On GNOME, Control is the application command key (select all, find, new, print, 
 
 The macOS arrangement in every app would need a remapper below the toolkits (keyd or xremap, for example) that moves application commands to Super and turns Control-letter into navigation keys (Home, End, the arrows, Delete, BackSpace, and Shift-End then Delete for Control-K), except in terminals and Emacs. Toshy and Kinto.sh do this to give Linux a macOS layout. The costs: Super is GNOME Shell's key, and the Window key in Modal Keys above; skipping terminals needs the remapper to know the focused app, which on GNOME under Wayland probably means a Shell extension (not verified); and there is still no kill buffer, so Control-K would overwrite the clipboard.
 
-#TODO — Decide what Control means: application commands (Modal Keys above, and GNOME's default) or text editing, with application commands on Super (macOS). The two ideas conflict on Control and on Super.
+I still need to decide whether to use Control for application commands, as in GNOME and the modal scheme above, or reserve it for text editing and move application commands to Super, as on macOS. Both schemes assign functions to the same keys.
 
 * GTK 3 Emacs key theme: https://gitlab.gnome.org/GNOME/gtk/-/blob/gtk-3-24/gtk/gtk-keys.css.emacs
 * GTK 4 migration, key bindings: https://docs.gtk.org/gtk4/migrating-3to4.html
@@ -76,12 +87,26 @@ The macOS arrangement in every app would need a remapper below the toolkits (key
 * Space shows Command Palette (on desktop for GUI or in modal-CLI apps)
 * Mode displayed on screen
 
-## Gaming Mouse Configuration
+## Mouse configuration
+
+I use the following service for supported devices. The [November 15 log](../Build%20Log/2026-11-15.md) identifies `libratbag-tools` as the package providing `ratbagctl list`.
 
     sudo systemctl enable --now ratbagd
-* Solaar — included for managing Logitech mice along with libratbagd
 
-## Game Controllers
+I also included Solaar for managing Logitech mice.
 
-* 8BitDo Ultimate Software Online — 8BitDo's controller configuration tool (button/stick remapping, profiles, firmware updates), historically Windows/Android-only; the "Online" version is announced as browser-based, which would make it usable from Linux (likely via WebHID/WebUSB) without a native app. Evaluate it alongside the controller udev rules in [Gaming Mode](../Performance/Gaming%20Mode.md).
-    * https://www.reddit.com/r/linux/comments/1w0lxdh/8bitdo_announce_ultimate_software_online_to/ — link filed from title/announcement; thread not yet reviewed (Reddit blocks automated fetch). VERIFY whether it needs Chromium/WebHID and whether firmware flashing works from Linux.
+### Razer mice
+
+**TODO** — Support Razer mice through libratbag on any Linux system without requiring an additional kernel module.
+
+I want to be able to set the DPI steps and other mouse settings with ratbagctl or Piper. On [December 21](../Personal/Razer%20mouse.md) I found no Razer driver in the version of libratbag I checked.
+
+I looked at `razer_send_control_msg` in `driver/razercommon.c` in OpenRazer (commit `d2ef627`, December 6, 2026). OpenRazer uses the out-of-tree modules `razermouse`, `razerkbd`, `razerkraken` and `razeraccessory`. It sends each setting as a HID SET_REPORT feature report over a USB control transfer. Userspace can send feature reports through hidraw. I would like to implement that interface in a libratbag driver and submit it upstream.
+
+OpenRazer uses GPL-2.0-or-later and libratbag uses MIT. I would work from the protocol and implement the driver independently. I have yet to implement or test a driver.
+
+## Game controllers
+
+I saved the [announcement of 8BitDo Ultimate Software Online](https://www.reddit.com/r/linux/comments/1w0lxdh/8bitdo_announce_ultimate_software_online_to/) from the title. I could not read the discussion. The earlier configuration tool supported Windows and Android for button and stick mapping, profiles and firmware updates.
+
+I want to check whether the browser version works on Linux, whether it requires Chromium with WebHID or WebUSB, and whether it can update firmware. I will need to compare its device access requirements with the controller rules in [Gaming Mode](../Performance/Gaming%20Mode.md).

@@ -1,75 +1,100 @@
-# Build Log
+# Build log
 
-One file per day of work on Technicomp Benchtop Linux, named by date.
+I group the build records by the day I did the work. For the current design, see the [subsystem index](../README.md#system-design). The entries below follow the work in order, including experiments I later abandoned. Each opens with a summary followed by the record for that day.
 
-Days through October 6 are reconstructed from the commit histories of the build repositories and this notebook (including the notes as committed), OBS package revisions, and the design notes and audit kept in the notes vault's outputs folder. They record what changed and when, and the reasoning where those sources give it. From October 12 the entries also draw on the working-session record, so they include findings, decisions and reversals. Times are US Eastern.
+[September](#september-2026) · [October](#october-2026) · [November](#november-2026) · [December](#december-2026) · [Agama tests](../Test%20Results/Agama%20VM/README.md)
 
-Commit hashes refer to these repositories: [benchtop-settings](https://github.com/TechnicompLabs/benchtop-settings), [benchtop-patterns](https://github.com/TechnicompLabs/benchtop-patterns), [benchtop-image](https://github.com/TechnicompLabs/benchtop-image), [benchtop-branding](https://github.com/TechnicompLabs/benchtop-branding) and [benchtop-linux-notebook](https://github.com/pauldmartinphd/benchtop-linux-notebook). OBS packages without a git repository (OpenRGB, nmap, health-checker) are cited by revision.
+I reconstructed the entries through October 6 from commit histories, OBS revisions, design notes and the audit in my notes vault. From October 12 onward I also had the working-session record. Times are US Eastern. I give the date of the work where it differs from the commit date.
+
+I use the repository names in the [package source index](../Build%20Configuration.md#source-repositories) and [this notebook](https://github.com/pauldmartinphd/benchtop-linux-notebook) to identify commits. For OpenRGB, nmap and health-checker I recorded the OBS revision.
 
 ## Before September 3
 
-There is no daily record before the notes were imported. This background comes from a design summary in an October 25 export of earlier notes (last updated September 15), and from the status note in the NixOS-Based Distro Build Plan. It is a summary, not a log, and parts of it were superseded later.
+I have no daily records before the September import. I reconstructed this background from an October 25 export of a design summary last updated September 15 and the [NixOS proposal](../NixOS-Based%20Distro%20Build%20Plan.md).
 
-- The project: a Linux distribution under Technicomp Labs, intended for public distribution, with an immutable core from a minimal, well-tested base.
-- Bases evaluated: NixOS Unstable against openSUSE Aeon/MicroOS, judged on the quality of upstream integration testing and the likelihood of package breakage. A concern about MicroOS snapshots (created but not marked bootable after extended inactivity) was recorded as resolved.
-- August 15 decision: "Aeon now, NixOS later". v1 ships as an Aeon derivative, and the NixOS plan becomes the long-term target. The base later became Slowroll (September 4) and then Tumbleweed (September 7), and the reasons for rejecting NixOS were committed on October 21.
-- Kernel: an LTS kernel adopted 3 to 6 months after its LTS designation and updated about once a year.
-- GNOME: n−1 (old stable), updated twice a year.
-- Applications: Flatpak and AppImage for GUI applications. Nix for user packages outside the immutable core was later replaced by Homebrew.
-- Storage: Btrfs, with home on a separate subvolume for snapshots.
+I wanted a publicly available workstation distribution with a small immutable base. I compared NixOS Unstable with openSUSE Aeon and MicroOS, particularly the integration testing and risk of a package change breaking the system. An earlier note described a problem with MicroOS snapshots created after a long period of inactivity. The system created the snapshots but did not mark them bootable. I had recorded that problem as resolved.
+
+The August 15 decision was “Aeon now, NixOS later”. My early plan was to adopt a long-term kernel three to six months after its LTS designation, update it about once a year and follow the preceding GNOME release twice a year. I planned to use Btrfs with a separate home subvolume, Flatpak and AppImage for desktop software and Nix for user packages. I later chose Homebrew and rejected the move to NixOS.
 
 ## Days
 
-| Date | Work |
-|---|---|
-| [2026-09-03](2026-09-03.md) | Design notes imported |
-| [2026-09-04](2026-09-04.md) | Settings package started; OBS push-to-build |
-| [2026-09-07](2026-09-07.md) | Tumbleweed as the base |
-| [2026-09-14](2026-09-14.md) | Pattern and image started |
-| [2026-09-16](2026-09-16.md) | Settings corrected; install-time encryption |
-| [2026-09-18](2026-09-18.md) | THP, Brave policy and tik-config fixes |
-| [2026-09-19](2026-09-19.md) | GDM added |
-| [2026-09-21](2026-09-21.md) | Webhooks fixed; tik runs |
-| [2026-09-22](2026-09-22.md) | Installer modules and branding |
-| [2026-09-23](2026-09-23.md) | Live login flow; systemd-resolved; upstream defaults removed |
-| [2026-09-24](2026-09-24.md) | Repository, update policy, OpenRGB, branding |
-| [2026-09-25](2026-09-25.md) | Manual pages and toolchain |
-| [2026-09-26](2026-09-26.md) | Notes reorganized; languages in the pattern |
-| [2026-09-27](2026-09-27.md) | Pattern in 28 categories; Flathub per user; nmap |
-| [2026-09-29](2026-09-29.md) | Kernel command line moved into configuration files |
-| [2026-10-03](2026-10-03.md) | Hibernation TODO |
-| [2026-10-06](2026-10-06.md) | IOMMU; health-checker rollback without reboot |
-| [2026-10-12](2026-10-12.md) | Pattern split; snapshot gate designed; raw_gadget found in the image |
-| [2026-10-13](2026-10-13.md) | Connect idea; USB emulation and flashrom notes |
-| [2026-10-19](2026-10-19.md) | kmscon considered |
-| [2026-10-21](2026-10-21.md) | Snapshot gate reverted; Tumbleweed repositories added; notebook renamed |
-| [2026-10-22](2026-10-22.md) | JACK documented |
-| [2026-10-25](2026-10-25.md) | Hardware rules from other projects; Homebrew per user; rasdaemon; install test |
-| [2026-10-26](2026-10-26.md) | Synchronous discard and SELinux labels on the installed system |
-| [2026-10-27](2026-10-27.md) | Installer fixes: discard, progress, host name, live-session cleanup, SELinux relabel; GUI launchers of Racket and amdgpu_top hidden |
-| [2026-10-28](2026-10-28.md) | Notebook licensed CC BY-SA 4.0; Agama as the eventual installer; Easy Anti-Cheat requirements; AI launcher and Emacs text keys noted |
-| [2026-10-29](2026-10-29.md) | First-boot checks confirmed; Arch Wiki gaming tweaks considered |
-| [2026-10-30](2026-10-30.md) | System configuration moved from config.sh into packages; tik's files packaged; /tmp limit; YaST pulled in by an update, conflict added |
-| [2026-11-01](2026-11-01.md) | crun beside runc |
-| [2026-11-02](2026-11-02.md) | Brain-and-globe mark; installer copies of upstream reduced and checked at build time; upstream reports drafted |
-| [2026-11-03](2026-11-03.md) | Laptop restarted in suspend and waited at the disk prompt; TPM PCR 7; chrony clock 5 hours ahead |
-| [2026-11-04](2026-11-04.md) | Power at the disk prompt |
-| [2026-11-05](2026-11-05.md) | System76 Scheduler; themes and fonts; Kvantum follows the dark style; image unresolvable (malcontent); disk-prompt power-off; disk password; chrony |
-| [2026-11-06](2026-11-06.md) | Image builds again; image description trimmed, no overlay; Firefox for every user; PCI rescan for Thunderbolt docks |
-| [2026-11-07](2026-11-07.md) | The browser: Firefox ESR Flatpak with the Firefox GNOME theme; Collabora Office as the office suite |
-| [2026-11-08](2026-11-08.md) | Hibernation under lockdown: the upstream route; nano; fingerprint for sudo and administrator prompts |
-| [2026-11-13](2026-11-13.md) | Panic screen QR code: an idea for the TCBL kernel; Waydroid needs binder |
-| [2026-11-14](2026-11-14.md) | Drop to Shell details; Tally to replace Quick Settings Tweaks |
-| [2026-11-15](2026-11-15.md) | PackageKit arrived with an update; updates install only required packages |
-| [2026-11-17](2026-11-17.md) | Sarasa Gothic added; a freeze after logging out on the dock |
-| [2026-11-19](2026-11-19.md) | The dock dropped after a resume, then a hang in the next suspend; TCBL's user services run for the login screen's user |
-| [2026-11-20](2026-11-20.md) | Tumbleweed moves to Agama by the end of 2026 |
-| [2026-11-21](2026-11-21.md) | chrony's `-s` has no Bugzilla report; sdbootutil fix prepared |
-| [2026-11-28](2026-11-28.md) | sdbootutil link removed; status of the other workarounds; online Agama installer; journal access for wheel; silversurfer: session lost at unlock, no login screen after a test |
-| [2026-12-03](2026-12-03.md) | silversurfer repaired from the rescue shell; the rescue instruction corrected |
-| [2026-12-04](2026-12-04.md) | firewall: Tailscale in work, public fully closed; TODOs: choosing the kind of network, a low-memory window, the outbound firewall in GNOME Settings; Avahi the only mDNS responder; first Agama installation in a VM and what its checks found; a GRUB theme for the installer medium; discard through LUKS; the time zone from the location; tuned-ppd (bsc#1293386); second installation, with Build16.1: Technicomp boot menu, discard and automatic time zone work |
-| [2026-12-05](2026-12-05.md) | checks on the second VM installation: discard, tuned-ppd, time zone, firewall and mDNS confirmed; PBKDF2 in spite of the product file's key; the console greeting; tik and the self-installing image retired |
-| [2026-12-08](2026-12-08.md) | maccurves considered and not taken; GNOME 51's custom acceleration profile as an idea |
-| [2026-12-09](2026-12-09.md) | wanted features: OCR text selection in Gwenview; page arranging and signatures in Okular; applications that stop responding, as a requirement; Bluefin reviewed for what Benchtop could take up |
-| [2026-12-12](2026-12-12.md) | cryptographic defaults: post-quantum first, no 256-bit curves, RSA 4096, as preferred defaults; the P-256 news of December; a check script |
-| [2026-12-19](2026-12-19.md) | SSH at the login screen; the login screen to follow the user's settings, upstream |
+I group the daily entries by month. The section links lead to the design as it evolved.
+
+### September 2026
+
+I tried Slowroll and then Tumbleweed, built the first image and began packaging the settings.
+
+| Date | Work | Section |
+|---|---|---|
+| [2026-09-03](2026-09-03.md) | Importing the original design | [Design](../System%20Core/Distro%20Vision.md) |
+| [2026-09-04](2026-09-04.md) | Settings and build automation | [Build](../Build%20Configuration.md) |
+| [2026-09-07](2026-09-07.md) | Choosing Tumbleweed | [Build](../Build%20Configuration.md) |
+| [2026-09-14](2026-09-14.md) | The first image and pattern | [Build](../Build%20Configuration.md) |
+| [2026-09-16](2026-09-16.md) | Encryption during installation | [Installation](../Installation/README.md) |
+| [2026-09-18](2026-09-18.md) | Huge pages, browser policy and tik | [Memory](../Performance/Memory%20Management.md) |
+| [2026-09-19](2026-09-19.md) | Starting the installer through GDM | [Boot services](../System%20Core/Boot%20and%20Init.md) |
+| [2026-09-21](2026-09-21.md) | Webhooks and the graphical target | [Build](../Build%20Configuration.md) |
+| [2026-09-22](2026-09-22.md) | Installer modules and branding | [Installation](../Installation/README.md) |
+| [2026-09-23](2026-09-23.md) | Live login and name resolution | [Networking](../Networking/README.md) |
+| [2026-09-24](2026-09-24.md) | Repository and update policy | [Build](../Build%20Configuration.md) |
+| [2026-09-25](2026-09-25.md) | Development tools and manuals | [Applications](../Applications/README.md) |
+| [2026-09-26](2026-09-26.md) | Organizing the design and language tools | [Design](../System%20Core/Distro%20Vision.md) |
+| [2026-09-27](2026-09-27.md) | Package selection and per-user Flathub | [Applications](../Applications/README.md) |
+| [2026-09-29](2026-09-29.md) | Settings that need no boot parameter | [Kernel](../Kernel/README.md) |
+
+### October 2026
+
+Testing an installed system exposed differences between the image settings and the files left on disk. I began moving configuration out of the image build.
+
+| Date | Work | Section |
+|---|---|---|
+| [2026-10-03](2026-10-03.md) | Hibernation under Secure Boot | [Kernel](../Kernel/README.md) |
+| [2026-10-06](2026-10-06.md) | Selecting a snapshot after a failed boot | [Storage](../Storage/README.md) |
+| [2026-10-12](2026-10-12.md) | Optional patterns and snapshot gating | [Build](../Build%20Configuration.md) |
+| [2026-10-13](2026-10-13.md) | USB emulation and flash programming | [Hardware](../System%20Core/README.md) |
+| [2026-10-19](2026-10-19.md) | Evaluating kmscon | [Boot services](../System%20Core/Boot%20and%20Init.md) |
+| [2026-10-21](2026-10-21.md) | Repository selection and the NixOS decision | [Design](../System%20Core/Distro%20Vision.md) |
+| [2026-10-22](2026-10-22.md) | JACK clients under PipeWire | [Audio](../System%20Core/Audio.md) |
+| [2026-10-25](2026-10-25.md) | Hardware rules and an installation test | [Hardware](../System%20Core/README.md) |
+| [2026-10-26](2026-10-26.md) | Discard and SELinux labels | [Storage](../Storage/README.md) |
+| [2026-10-27](2026-10-27.md) | Changes to the self-installing image | [Installation](../Installation/README.md) |
+| [2026-10-28](2026-10-28.md) | Conditions for moving to Agama | [Installation](../Installation/README.md) |
+| [2026-10-29](2026-10-29.md) | First-boot checks and gaming settings | [Hardware](../System%20Core/README.md) |
+| [2026-10-30](2026-10-30.md) | Moving configuration into RPMs | [Build](../Build%20Configuration.md) |
+
+### November 2026
+
+I compared the installed workstation with new builds, investigated startup and desktop behavior, and built the first Agama medium.
+
+| Date | Work | Section |
+|---|---|---|
+| [2026-11-01](2026-11-01.md) | Container runtimes | [Applications](../Applications/README.md) |
+| [2026-11-02](2026-11-02.md) | Installer maintenance and upstream reports | [Upstream reports](../Upstream%20Reports.md) |
+| [2026-11-03](2026-11-03.md) | A restart during suspend | [Boot services](../System%20Core/Boot%20and%20Init.md) |
+| [2026-11-04](2026-11-04.md) | Battery use at the disk prompt | [Boot services](../System%20Core/Boot%20and%20Init.md) |
+| [2026-11-05](2026-11-05.md) | Focus priority and desktop integration | [Performance](../Performance/README.md) |
+| [2026-11-06](2026-11-06.md) | Restoring the build and detecting docks | [Hardware](../System%20Core/README.md) |
+| [2026-11-07](2026-11-07.md) | Browser and office suite | [Applications](../Applications/README.md) |
+| [2026-11-08](2026-11-08.md) | Hibernation and fingerprint authentication | [Security](../Security/README.md) |
+| [2026-11-13](2026-11-13.md) | Panic display and Waydroid | [Kernel](../Kernel/README.md) |
+| [2026-11-14](2026-11-14.md) | Shell extensions | [Desktop](../UX%20and%20Desktop/README.md) |
+| [2026-11-15](2026-11-15.md) | PackageKit after an update | [Storage](../Storage/README.md) |
+| [2026-11-17](2026-11-17.md) | Fonts and a freeze at logout | [Desktop](../UX%20and%20Desktop/README.md) |
+| [2026-11-19](2026-11-19.md) | Dock behavior after resume | [Hardware](../System%20Core/README.md) |
+| [2026-11-20](2026-11-20.md) | Tumbleweed’s installer plans | [Installation](../Installation/README.md) |
+| [2026-11-21](2026-11-21.md) | Filing the clock and boot entry reports | [Upstream reports](../Upstream%20Reports.md) |
+| [2026-11-28](2026-11-28.md) | Building the network installer | [Installation](../Installation/README.md) |
+
+### December 2026
+
+I installed the system twice under emulation, checked the changes on the second installation and retired the earlier image. I kept the [December 21 mouse settings](../Personal/Razer%20mouse.md) with my own Linux notes.
+
+| Date | Work | Section |
+|---|---|---|
+| [2026-12-03](2026-12-03.md) | Recovering the graphical login | [Boot services](../System%20Core/Boot%20and%20Init.md) |
+| [2026-12-04](2026-12-04.md) | Two successful Agama installations | [Installation tests](../Test%20Results/Agama%20VM/README.md) |
+| [2026-12-05](2026-12-05.md) | Verification and retirement of tik | [Installation tests](../Test%20Results/Agama%20VM/README.md) |
+| [2026-12-08](2026-12-08.md) | Touchpad acceleration | [Input devices](../UX%20and%20Desktop/Input%20Devices.md) |
+| [2026-12-09](2026-12-09.md) | Application stalls and desktop requirements | [Performance](../Performance/README.md) |
+| [2026-12-12](2026-12-12.md) | Reviewing the cryptographic defaults | [Security](../Security/README.md) |
+| [2026-12-19](2026-12-19.md) | SSH and the closed lid at login | [Boot services](../System%20Core/Boot%20and%20Init.md) |

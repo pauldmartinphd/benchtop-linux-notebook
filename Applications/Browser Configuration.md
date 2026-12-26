@@ -1,41 +1,26 @@
-# Browser Configuration
+# Browser configuration
 
-## Brave
+[Notebook](../README.md) · [Applications](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
 
-Not part of TCBL (November 6, 2026); tc-benchtop-settings no longer ships the policy below. For reference: Flathub's Brave (`com.brave.Browser`) does read the host's `/etc/brave/policies`, through `--filesystem=host-etc` and its launcher script.
-
-The selected policy disables Rewards, Wallet, VPN, AI Chat, and Tor, and leaves DNS-over-HTTPS in automatic mode:
-
-```json
-{
-    "BraveRewardsDisabled": true,
-    "BraveWalletDisabled": true,
-    "BraveVPNDisabled": true,
-    "BraveAIChatEnabled": false,
-    "TorDisabled": true,
-    "DnsOverHttpsMode": "automatic"
-}
-```
-
-Note: BraveVPNDisabled is a boolean policy, so it takes `true`, not `1`
+On [November 6](../Build%20Log/2026-11-06.md) I selected Firefox as the browser I would provide to each user. The package I install and the extended support release I plan to distribute differ in several respects.
 
 ## Firefox (Default Browser)
 
-Decided November 6, 2026: Firefox is TCBL's browser, installed from Flathub for every user (`tcbl-default-applications.service`), because it is what most people expect. With no other browser installed, GNOME uses it as the default without further configuration.
+The `tcbl-default-applications.service` user service installs the rapid release of Firefox from Flathub. With no other browser installed, GNOME selects it by default. This gives users the browser I expect most of them to look for. I have yet to add the GNOME theme. I had already selected [Brave on my laptop](../Personal/Workstation.md#desktop-settings), and installing Firefox left that choice in place.
 
-#TODO — The browser: Firefox ESR as a Flatpak, with the Firefox GNOME theme
+### Proposed ESR Flatpak
 
-Decided November 7, 2026. Until it is done, each user gets Flathub's Firefox (rapid release), unthemed.
+On [November 7](../Build%20Log/2026-11-07.md) I chose Firefox ESR as the target for a Benchtop Flatpak. I recorded the following packaging requirements at the time.
 
 - Firefox ESR, as a Flatpak, for every user (`tcbl-default-applications.service`, once). Mozilla publishes no ESR Flatpak and Flathub has none (Mozilla bug 1779150, unconfirmed), so it has to come from the TCBL Flatpak repository, built from Mozilla's ESR binaries. Firefox ESR stays free; the paid Firefox Enterprise (October 13, 2026) is a management console and support around it.
 - The Firefox GNOME theme (rafaelmardojai/firefox-gnome-theme), installed into each user's profile the way Add Water does it, and kept up to date, without Add Water's application. The theme's release has to match the ESR version (tag v153 for ESR 153), not the newest release that Add Water installs.
 - Yaru: the theme follows Adwaita only, but takes its accent from Firefox's `AccentColor`, which follows the GTK theme, so under Yaru it should get Yaru's accent by itself (the removed Yaru variant changed only the accent). This needs the Yaru GTK 3 Flatpak extensions from the TCBL Flatpak repository; without them the Flatpak falls back to Adwaita's blue. If `AccentColor` does not follow, override the theme's `--gnome-accent-bg` and `--gnome-accent`. To check on the laptop.
-- Preinstalled extensions and preferences: the TODO below.
-- Details in [Theming](../UX%20and%20Desktop/Theming.md) (the Firefox TODO).
 
-#TODO — Firefox: extensions packaged into TCBL's Firefox ESR Flatpak
+I keep the [GTK and Flatpak theme work](../UX%20and%20Desktop/Theming.md) with the desktop settings.
 
-Decided November 7, 2026: the extensions come with TCBL's own Firefox ESR Flatpak (the TODO above), not from each user's profile setup.
+### Extensions for the ESR package
+
+I plan to supply the extensions in the ESR Flatpak so that each new profile starts with the same set.
 
 - uBlock Origin: `uBlock0@raymondhill.net`, GPL-3.0-only, <https://github.com/gorhill/uBlock>
 - Shut Up (comment blocker): `{b6840179-45a1-4a2d-a4ef-e2815c1faa28}`, MIT, <https://github.com/RickyRomero/shut-up-webextension>
@@ -53,8 +38,21 @@ Decided November 7, 2026: the extensions come with TCBL's own Firefox ESR Flatpa
     browser.cache.disk.enable=false
     browser.cache.disk_cache_ssl=false
 
-### Font Selection
-#TODO
+### Font selection and browser cache
 
-### Browser Cache
-#TODO — Investigate optimal cache settings
+I have yet to choose the fonts and compare the cache settings above.
+
+## Brave
+
+I removed the Brave policy from tc-benchtop-settings on November 6. Flathub’s `com.brave.Browser` could read `/etc/brave/policies` through `--filesystem=host-etc` and its launcher. I retained the earlier policy for reference. The value of `BraveVPNDisabled` is a Boolean.
+
+```json
+{
+    "BraveRewardsDisabled": true,
+    "BraveWalletDisabled": true,
+    "BraveVPNDisabled": true,
+    "BraveAIChatEnabled": false,
+    "TorDisabled": true,
+    "DnsOverHttpsMode": "automatic"
+}
+```

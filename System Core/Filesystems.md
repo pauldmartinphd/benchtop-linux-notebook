@@ -1,6 +1,8 @@
-# Filesystems
+# Filesystem support
 
-The active image uses the Btrfs read-only-snapshot layout described in [Build Configuration](../Build%20Configuration.md). ZFS remains the selected direction for arrays, and exFAT for cross-platform removable drives. The hierarchy below is an earlier design exploration, not the current on-disk layout.
+[Notebook](../README.md) · [System services](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I use [Btrfs snapshots](../Storage/README.md) for the base system. I selected exFAT for moving data between operating systems and am evaluating ZFS for arrays. I keep the proposed hierarchy below to explain the original design. The [Agama results](../Test%20Results/Agama%20VM/Build15.8.md) show the layout I installed.
 
 ## Proposed filesystem hierarchy
 
@@ -24,13 +26,15 @@ The active image uses the Btrfs read-only-snapshot layout described in [Build Co
 
 ## Base filesystem
 
-Btrfs is used by the active image. bcachefs and Stratis were earlier candidates; they are retained here as alternatives previously considered, not as additional supported root filesystems. The old `/nix/` mapping belonged to the rejected Nix direction.
+I also considered bcachefs and Stratis. The earlier `/nix/` mapping belonged to the [NixOS proposal](../NixOS-Based%20Distro%20Build%20Plan.md).
 
 ## Removable Drives
-exFAT for all cross-platform removable drives
+
+My preferred format is exFAT when I need to use the same drive on several operating systems.
 
 ## Arrays
-ZFS for all arrays
+
+I would like to support ZFS for arrays. The [packaging plan](../Storage/README.md#proposed-zfs-packages) covers kernel compatibility and the installer limitations.
 
 * https://www.poolsman.com/
 

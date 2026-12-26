@@ -1,6 +1,10 @@
 # Power management
 
-Evaluate tuned and the alternatives below against the selected performance settings. The choice of a power-management service is not settled by listing it here.
+[Notebook](../README.md) · [System services](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I verified that tuned and tuned-ppd ran on [Build16.1](../Test%20Results/Agama%20VM/Build16.1.md). On the [first installation](../Test%20Results/Agama%20VM/Build15.8.md) SELinux prevented tuned-ppd from opening its log. The correction to the label of `/var/log/tuned` allowed the service to start. I have yet to compare the effect of the profiles below on battery life or application latency.
+
+I keep the [behavior at the disk prompt](Boot%20and%20Init.md#the-disk-prompt-and-restarts) separate because the services that normally manage power have not started at that point.
 
 ## tuned
 
@@ -9,6 +13,7 @@ tuned is a system tuning daemon that applies pre-defined or custom tuning profil
 ### Generate a custom profile from powertop recommendations
 
     sudo powertop2tuned --enable custom-desktop
+
 This creates a tuned profile at `/etc/tuned/custom-desktop/tuned.conf` based on powertop's power-saving recommendations. Review and edit the generated profile before deploying — power-saving changes can affect device behavior, especially USB autosuspend.
 
 ### Enable tuned
@@ -28,7 +33,8 @@ This creates a tuned profile at `/etc/tuned/custom-desktop/tuned.conf` based on 
 * Custom: Create a desktop-gaming profile that inherits from `desktop` but adds gaming-specific tweaks (THP, scheduler, etc.)
 
 ### Custom Profile Example
-##### /etc/tuned/desktop-gaming/tuned.conf
+
+#### /etc/tuned/desktop-gaming/tuned.conf
 
     [main]
     include=desktop
@@ -40,6 +46,12 @@ This creates a tuned profile at `/etc/tuned/custom-desktop/tuned.conf` based on 
     [sysctl]
     kernel.split_lock_mitigate=0
     vm.compaction_proactiveness=0
+
+## Closing the lid while docked
+
+On [silversurfer](../Personal/Thunderbolt%20dock.md#logout-with-the-lid-closed) I found that logind initiated suspend one second after I logged out. I examined `manager_count_external_displays()` in `logind-core.c`. The version I read counts an external connector only while the connector is enabled. Between the end of the user’s display session and the start of the greeter, there may be no enabled external display. The user session’s lid inhibitor has also gone away.
+
+That sequence would explain why logind treated the laptop as undocked. I have yet to establish the cause of the disconnect during suspend. The [PCI rescan](Drivers%20and%20Firmware.md#thunderbolt-dock-enumeration) addresses enumeration after authorization. I would test logout with the lid closed independently of a hotplug test.
 
 ## Power Profiles Daemon Options
 

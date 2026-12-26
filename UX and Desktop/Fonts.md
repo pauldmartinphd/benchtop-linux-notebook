@@ -1,8 +1,13 @@
 # Fonts
 
+[Notebook](../README.md) · [Desktop and input](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I selected Noto as the default family in September. I added Ubuntu Sans and Ubuntu Sans Mono in November, followed by Sarasa Gothic. Installing a family on the host and selecting it in every application are separate problems. Flatpaks can use the host fonts without inheriting the host’s fontconfig substitutions. I therefore left the replacement list below unimplemented.
+
 ## Font Rendering Configuration
 
 ### 1. Freetype2 Symlinks
+
 Create symlinks for good-looking rendering defaults:
 
     ln -s /etc/fonts/conf.avail/11-lcdfilter-default.conf /etc/fonts/conf.d
@@ -203,7 +208,7 @@ Source: bohoomil's replacement list from the infinality-bundle documentation (ht
 
 #### Implemented in tc-benchtop-settings
 
-##### /usr/share/fontconfig/conf.avail/59-tcbl-family-prefer.conf (linked into /etc/fonts/conf.d)
+I installed `/usr/share/fontconfig/conf.avail/59-tcbl-family-prefer.conf` and linked it into `/etc/fonts/conf.d`.
 
     <alias>
       <family>sans-serif</family>
@@ -245,6 +250,7 @@ The names below were collected from multiple distributions, including Arch/AUR. 
 * Signika (aur/ttf-signika)
 
 ### 5. Envision Settings
+
 [Reddit](https://www.reddit.com/r/linux/comments/1bh1x80/tweaks_for_the_freetype_font_rendering/) / [GitHub](https://github.com/maximilionus/freetype-envision)
 
 ## Ubuntu and Intel One Mono (November 5, 2026)
@@ -279,6 +285,7 @@ The names below were collected from multiple distributions, including Arch/AUR. 
 The original vision also called for ClearType-style rendering, Microsoft TTF support, and Microsoft-compatible defaults for office documents. These remain evaluation questions alongside the substitution configuration.
 
 ## Infinality Font Rendering
+
 Infinality and Infinality Remix were earlier candidates. Keep their references for comparison, but verify compatibility before using old FreeType patches. The working configuration above uses Fontconfig settings; freetype-envision remains an option to evaluate.
 
 * https://github.com/pdeljanov/infinality-remix/issues/13

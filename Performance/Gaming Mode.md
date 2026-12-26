@@ -1,6 +1,10 @@
 # Gaming Mode
 
-**Status, October 25, 2026:** Resolved. THP is `always` system-wide ([memory management](Memory%20Management.md)), NTSYNC loads at every boot ([drivers and firmware](../System%20Core/Drivers%20and%20Firmware.md)), the pattern installs gamemode and steam-devices (udev rules for Steam controllers and VR hardware), tc-benchtop-settings carries game-devices-udev's controller rules (below), and MangoHud and gamescope come from Flathub. Not implemented: the per-session compaction toggle; the other tools below remain candidates in [future ideas](Future%20Ideas.md).
+[Notebook](../README.md) · [Performance](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I selected `always` for [transparent huge pages](Memory%20Management.md) system-wide and arranged for [NTSYNC](../System%20Core/Drivers%20and%20Firmware.md) to load at boot. The October 25 pattern includes gamemode and steam-devices for Steam controllers and VR hardware. I also included the game-devices-udev rules in tc-benchtop-settings. MangoHud and gamescope come from Flathub.
+
+I have yet to implement the per-session compaction change below. The [other tools](Future%20Ideas.md) remain candidates.
 
 ## Game Mode THP Settings
 
@@ -8,7 +12,7 @@ Transparent huge pages can reduce translation overhead by backing memory with la
 
 Proposal: disable proactive compaction for gaming sessions, restore to defaults when the session ends (some workloads such as databases can be negatively impacted by memory fragmentation). THP itself is already `always`, with `shmem_enabled` at `advise`, in the [memory management](Memory%20Management.md) settings.
 
-Disable when gaming, restore when game ends:
+These are the proposed changes for the duration of a gaming session.
 
     echo 0 | sudo tee /proc/sys/vm/compaction_proactiveness
     echo 0 | sudo tee /sys/kernel/mm/transparent_hugepage/khugepaged/defrag
@@ -49,7 +53,7 @@ Epic's Easy Anti-Cheat v2 for Linux, which Fortnite on Linux will use, has the r
 
 The last two rows are inferences from the requirements as reported, not from Epic's checks.
 
-#TODO — Easy Anti-Cheat: contact Epic as a distribution; check `cat /sys/kernel/security/lsm` on an installed system; decide on `kernel.kexec_load_disabled=1`, on every boot or only in the gaming entry; plan the gaming entry (openSUSE's kernel-default beside the TCBL kernel, with openSUSE-signed modules only) and how it works with ZFS.
+I still need to contact Epic as a distribution maintainer, check `cat /sys/kernel/security/lsm` on an installed system; decide on `kernel.kexec_load_disabled=1`, on every boot or only in the gaming entry; plan the gaming entry (openSUSE's kernel-default beside the TCBL kernel, with openSUSE-signed modules only) and how it works with ZFS.
 
 ## Arch Wiki gaming tweaks (considered, not adopted)
 

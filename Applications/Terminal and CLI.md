@@ -1,6 +1,8 @@
-# Terminal and CLI
+# Terminal and command-line applications
 
-Research on interesting terminal and command-line applications. Some may one day go into a package set of CLI applications for Benchtop, others only into Paul's own environment; nothing here is decided, and inclusion does not make an application part of the base system. Zsh and Neovim are the current choices; Nushell and Helix are possible successors.
+[Notebook](../README.md) · [Applications](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I use Zsh and Neovim as my starting point. I am considering Nushell and Helix as alternatives. I have yet to decide which of the programs below warrant a separate command-line pattern and which I would install in [my own account](../System%20Core/Pre-Packaged%20Environment.md#homebrew-per-user).
 
 ## Shell
 
@@ -40,6 +42,7 @@ Research on interesting terminal and command-line applications. Some may one day
 * ImageMagick
 
 ## Terminal Productivity Apps
+
 1. Browser — spegel
 2. Email — aerc (https://aerc-mail.org/) or neomutt (https://neomutt.org/). To evaluate: TideMail (https://github.com/allisonhere/tidemail), a new client in Go with a split-pane layout, several IMAP accounts in one unified inbox, mouse support, search, snoozing and scheduled sending ([OMG! Ubuntu, December 4, 2026](https://www.omgubuntu.co.uk/2026/12/tidemail-terminal-email-client)). The article names no license and no packages; it installs with a script into `~/.local/bin`.
 3. Calendar — calcurse (https://calcurse.org/) or khal (https://github.com/pimutils/khal)
@@ -51,17 +54,20 @@ Research on interesting terminal and command-line applications. Some may one day
 9. Link Manager — buku (https://github.com/jarun/buku)
 
 ## Office (Terminal)
+
 1. Word Processor — wordgrinder (https://cowlark.com/wordgrinder/)
 2. Spreadsheets — sc-im (https://github.com/andmarti1424/sc-im) — vim-like spreadsheet
 3. PDF — termpdf.py (https://github.com/dsanson/termpdf.py) or pdftotext + less
 
 ## Media (Terminal)
+
 1. Music — cmus (https://cmus.github.io/) or musikcube (https://musikcube.com/)
 2. Images — viu (https://github.com/atanunq/viu) for inline terminal display, chafa for ASCII art
 3. Video — mpv (plays in terminal with `--vo=tct` or sixel support)
 4. Games — (not a terminal priority — use GUI apps)
 
 ## Analysis Tools (Terminal)
+
 1. Text Editor/IDE — neovim (with LSP config) or helix
 2. Debugger — gdb with TUI mode (`gdb -tui`) or cgdb (https://cgdb.github.io/)
 3. Hex Editor — hexyl (https://github.com/sharkdp/hexyl) for viewing, xxd for editing
@@ -92,6 +98,7 @@ Research on interesting terminal and command-line applications. Some may one day
 * Youtube-TUI — https://siriusmart.github.io/youtube-tui/
 
 ## System Configuration TUI
+
 1. Bluetooth — bluetui (https://github.com/pythops/bluetui)
 2. WiFi — nmtui (built into NetworkManager) or impala (https://github.com/pythops/impala)
 3. Systemd — sysz (https://github.com/joehillen/sysz) — fzf-based systemd unit browser
@@ -102,7 +109,7 @@ Research on interesting terminal and command-line applications. Some may one day
 * YouTube playlist to text — https://github.com/Ebrizzzz/Youtube-playlist-to-formatted-text
 * Mosh (mobile shell) — https://mosh.org/
 
-## Shell Configuration ToDo
+## Proposed shell configuration
 
 * Zsh
 * zsh-completion packages

@@ -1,15 +1,14 @@
 # openSUSE integration notes
 
-[Build Configuration](../Build%20Configuration.md) describes the active Tumbleweed/OBS build. This page records integration work and package candidates, including earlier material collected while evaluating Aeon and MicroOS.
+[Notebook](../README.md) · [Build](../Build%20Configuration.md) · [Kernel](../Kernel/README.md) · [Installation](../Installation/README.md)
+
+I keep the [OBS build and package sources](../Build%20Configuration.md) separate from the integration work below. For example, I can package a desktop front end for Waydroid without having the kernel interface it needs to run.
 
 ## Areas needing integration work
 
-* RAID
-* Disk Partitioning
-* ZFS
-* Cryptography
-* Remote Management
-* Automatic Disk Unlock
+* [Disk partitioning, RAID and ZFS](../Storage/README.md#arrays-at-installation)
+* [Cryptographic policy](../Security/Security%20Architecture.md#cryptography-and-encryption) and [automatic disk unlock](../Security/Disk%20unlock.md)
+* [Remote administration](../Networking/Network%20Services.md#firewall-configuration)
 
 ## Kernel support to verify in the image
 
@@ -18,7 +17,9 @@
 * ZFS Module
 * 1000 Hz tick rate (a kernel build setting, not a module)
 
-## OBS Packages
+## OBS packages
+
+I packaged the first two components in November. I retained the other two for evaluation.
 
 * system76-scheduler (packaged November 5, benchtop-scheduler)
 * adw-gtk3 (packaged November 5, benchtop-themes)
@@ -45,15 +46,15 @@ The original list grouped these under Flatpak, but their delivery method is not 
 * Nautilus w/ Sushi
 * GNOME Software — selected application manager; an AppImage backend and AppImageHub integration are planned (see [Application management](../System%20Core/Pre-Packaged%20Environment.md#application-management))
 
-## Zypper: Automatically Remove Orphaned Packages
+## Zypper and unused dependencies
 
-By default, zypper does not remove orphaned dependencies when you remove a package. To enable automatic cleanup:
+I recorded the following zypper setting for testing automatic cleanup of dependencies during package removal.
 
-##### /etc/zypp/zypp.conf
+### /etc/zypp/zypp.conf
 
     solver.cleandepsOnRemove = true
 
-Alternatively, manually clean orphans:
+The first command below lists orphaned packages. The second requests dependency cleanup when I remove a particular package.
 
     sudo zypper packages --orphaned
     sudo zypper remove --clean-deps <package>

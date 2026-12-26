@@ -1,42 +1,61 @@
-# Technicomp Benchtop Linux — design notes
+# Technicomp Benchtop Linux
 
-The November x86-64 alpha uses openSUSE Tumbleweed’s kernel and GNOME desktop. It updates the base system with transactional-update. Users can install Flatpaks through GNOME Software and run the included `brew` command to set up Homebrew in their own accounts.
+I develop [Technicomp Benchtop Linux](https://technicomplabs.io/benchtop/) (TCBL) at [Technicomp Labs](https://technicomplabs.io/). I started the project while studying how long it takes a security fix to reach the users of a Linux distribution. I wanted to keep my development tools current without having to change the kernel and desktop at the same rate.
 
-Benchtop plans to keep Tumbleweed’s development tools while tracking an upstream LTS kernel and the preceding upstream-supported GNOME release (n−1). The proposed AppImageHub backend would install AppImages in `~/Applications/` and create their desktop launchers.
+I use the x86-64 alpha on my own computers. It is an immutable GNOME workstation derived from openSUSE Aeon. I build the packages and installation medium against a tested openSUSE Tumbleweed snapshot. The installed system uses Tumbleweed’s kernel and GNOME packages. I plan to maintain an upstream LTS kernel and the preceding supported GNOME release separately.
 
-[Build Configuration](Build%20Configuration.md) documents the working image and links to its package sources.
+[Installer images](https://download.opensuse.org/repositories/home:/technicomp:/benchtop:/installer/images/iso/) · [Build configuration](Build%20Configuration.md) · [Build log](Build%20Log/README.md) · [Installation tests](Test%20Results/README.md) · [Upstream reports](Upstream%20Reports.md) · [My Linux notes](Personal/README.md)
 
-Start with the [distro vision](System%20Core/Distro%20Vision.md) for the intended workstation, then use the topic notes below. Package lists are working selections and candidates, not an inventory verified against a released image. Configuration snippets describe the intended settings or experiments; the implementation lives in the separate build repositories.
+## System design
+
+| Section | What I document |
+|---|---|
+| [Workstation design](System%20Core/Distro%20Vision.md) | Hardware support, release policy and the choice of Tumbleweed |
+| [Build and packaging](Build%20Configuration.md) | Source repositories, package patterns, Open Build Service (OBS) projects and rebuilds |
+| [Installation](Installation/README.md) | The Agama product and profile, package selection and the transition from tik |
+| [Bootloader and startup](Bootloader/README.md) | GRUB on the installer, systemd-boot on the installed system, the initrd, Plymouth and recovery |
+| [Kernel](Kernel/README.md) | Hardware requirements, runtime settings, proposed kernel changes and hibernation |
+| [Storage and updates](Storage/README.md) | Btrfs snapshots, transactional updates, disk encryption, discard and proposed arrays |
+| [Security](Security/README.md) | Local access, disk unlock, network exposure, cryptographic policy and analysis tools |
+| [Performance](Performance/README.md) | Desktop responsiveness, scheduling, memory pressure, storage, networking and benchmarks |
+| [Hardware and system services](System%20Core/README.md) | Drivers, firmware, docks, power management, audio and the user environment |
+| [Networking](Networking/README.md) | Firewall zones, service discovery, file sharing, printing and scanning |
+| [Desktop and input](UX%20and%20Desktop/README.md) | GNOME, extensions, input devices, tablet mode, fonts and themes |
+| [Applications](Applications/README.md) | What I install for each user, how I distribute it and the programs I am evaluating |
+
+## My Linux notes
+
+I also use this notebook to keep track of how I configured my own machines. I keep [hardware troubleshooting and settings](Personal/README.md), [applications I want to try](Personal/Applications%20to%20try.md) and [ideas for later](Personal/Ideas.md) together. When a problem on my workstation leads to a change in Benchtop, I link the two records. For example, my [dock notes](Personal/Thunderbolt%20dock.md) describe what I observed on silversurfer. The [driver notes](System%20Core/Drivers%20and%20Firmware.md#thunderbolt-dock-enumeration) describe the rule I packaged for Thunderbolt and USB4 devices.
+
+## Installation and updates
+
+I use Agama to install Benchtop from the Tumbleweed and Benchtop repositories over the network. The ISO contains the installer. Two installations from the same ISO can therefore contain different versions of a package. I record the installer build and, where pertinent, the versions I found on the installed system.
+
+I completed [two installations in a virtual machine](Test%20Results/Agama%20VM/README.md) on December 4, 2026. I retired the self-installing image and its tik installer [the following day](Build%20Log/2026-12-05.md). Existing installations still receive package updates. On my laptop, for example, I can test a new settings package without reinstalling the system. Testing what Agama writes to a new disk requires a fresh installation.
+
+I update the base system with `transactional-update`. The changes take effect when I boot the new snapshot. I use GNOME Software for Flatpaks and provide a `brew` command that sets up Homebrew in each user’s account on first use. The [AppImage backend](System%20Core/Pre-Packaged%20Environment.md#appimage-backend-and-appimagehub) is still a proposal.
 
 ## Supported hardware baseline
 
-* CPU: x86-64-v3, 4 cores minimum; 8 cores recommended
-* Memory: 16 GB minimum; 32 GB or more recommended
-* Storage: 256 GB SSD minimum; 1 TB recommended
-* Display: 1920 × 1080 minimum
-* Graphics: hardware acceleration suitable for the supported GNOME/Wayland stack
+| Component | Minimum | Recommended |
+|---|---|---|
+| Processor | x86-64-v3, 4 cores | 8 cores |
+| Memory | 16 GB | 32 GB or more |
+| Storage | 256 GB SSD | 1 TB |
+
+I also require a display resolution of at least 1920 × 1080 and hardware acceleration for GNOME on Wayland.
 
 Older or smaller systems may run Benchtop outside this test baseline.
 
-## Notes by topic
+## Development record
 
-| Topic | Notes |
-|---|---|
-| Build | [Current OBS build](Build%20Configuration.md), [openSUSE integration](OpenSUSE/OpenSUSE%20Configuration.md), [rejected NixOS proposal](NixOS-Based%20Distro%20Build%20Plan.md) |
-| System | [Boot](System%20Core/Boot%20and%20Init.md), [filesystems](System%20Core/Filesystems.md), [drivers and firmware](System%20Core/Drivers%20and%20Firmware.md), [audio](System%20Core/Audio.md), [power](System%20Core/Power%20Management.md), [user environment](System%20Core/Pre-Packaged%20Environment.md) |
-| Desktop | [GNOME behavior](UX%20and%20Desktop/GNOME%20Configuration.md), [extensions](UX%20and%20Desktop/GNOME%20Extensions.md), [tablet mode](UX%20and%20Desktop/GNOME%20Tablet%20Mode.md), [input](UX%20and%20Desktop/Input%20Devices.md), [fonts](UX%20and%20Desktop/Fonts.md), [theming](UX%20and%20Desktop/Theming.md) |
-| Performance | [Kernel](Performance/Kernel%20Tuning.md), [memory](Performance/Memory%20Management.md), [application responsiveness](Performance/Application%20Responsiveness.md), [storage](Performance/Storage%20and%20IO.md), [network](Performance/Network%20Tuning.md), [gaming](Performance/Gaming%20Mode.md), [benchmarking](Performance/Benchmarking.md), [future experiments](Performance/Future%20Ideas.md) |
-| Security | [Architecture](Security/Security%20Architecture.md), [analysis tools](Security/Security%20Tools.md) |
-| Networking | [Network services](Networking/Network%20Services.md), [printing and scanning](Networking/Printing.md), [self-hosted services](Networking/Self-Hosted%20Services.md) |
-| Applications | [Application candidates](Applications/Application%20List.md), [terminal and CLI research](Applications/Terminal%20and%20CLI.md), [browsers](Applications/Browser%20Configuration.md), [Paul's personal Flatpak set](Applications/Personal%20Flatpak%20Set.md) |
-| History | [Build log](Build%20Log/README.md), one file per day; [test results](Test%20Results/Agama%20VM/README.md) of the Agama installations in a virtual machine |
-| Reference | [Upstream reports to file](Upstream%20Reports.md), [research links](Reference/Research%20Links.md), [Bluefin review](Reference/Bluefin%20Review.md), [scratch notes](Scratch.md), [imported source notes](Reference/Imported%20Notes.md) |
+I keep the design and the results together by subsystem. The [build log](Build%20Log/README.md) records what I changed on a particular day, including changes I subsequently reversed. The [reference notes](Reference/README.md) include the earlier design alternatives and the original material I used to prepare these notes.
 
-Repeated source excerpts have been collected in the imported-notes archive so that the topic pages can be read without a second copy of each note. The archive preserves the wording needed to check how the material was combined.
+A configuration example records an implementation or an experiment under consideration. The [package sources](Build%20Configuration.md#source-repositories) and [checks on an installed system](Test%20Results/Agama%20VM/README.md) establish what a particular build actually did.
 
 ## Status and license
 
-These are pre-release working notes. The separate vulnerability-divergence research plan is intentionally excluded while unpublished.
+These are pre-release working notes. I keep my unpublished research plan separate from this notebook.
 
 Copyright © 2026 Paul D. Martin, Ph.D. The notes are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0); the full text is in `LICENSE`. You may quote, share and adapt them, in whole or in part, provided you credit them, link to the license, say what you changed, and release adaptations under the same license. Credit them as:
 

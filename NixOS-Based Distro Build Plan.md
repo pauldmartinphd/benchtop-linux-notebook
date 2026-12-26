@@ -1,8 +1,10 @@
-# NixOS build plan — not adopted
+# NixOS build plan — historical proposal
 
-**Status, September 26, 2026:** Nix/NixOS is no longer part of the Benchtop direction. The active system is based on openSUSE Tumbleweed, with Flatpak and Homebrew for applications and additional tools. This document is retained as the record of an earlier proposal, not a future implementation plan. Its schedules, version claims, recommendations, and verification ledger are historical. In particular, its x86-64-v1 baseline is superseded: the supported baseline is now x86-64-v3 with 4 cores / 8 threads, 16 GB RAM (32 GB or more recommended), a 1 TB SSD, a 1920 × 1080 display, and hardware acceleration suitable for the supported GNOME/Wayland stack. See [Build Configuration](Build%20Configuration.md) for the active build.
+[Notebook](README.md) · [Design](System%20Core/Distro%20Vision.md) · [Build](Build%20Configuration.md) · [References](Reference/README.md)
 
-The [distro vision](System%20Core/Distro%20Vision.md#why-nixos-was-rejected) records the reason for rejecting NixOS: KIWI already meets the declarative image-building need, while compatibility costs for existing administration tools and the unfamiliar configuration language add work that Benchtop does not need.
+I prepared this proposal in July 2026 and subsequently [decided to retain Tumbleweed](System%20Core/Distro%20Vision.md#why-nixos-was-rejected). I have preserved the proposal as written, including the alternatives, proposed milestones and verification ledger. Its x86-64-v1 target and projected schedule belong to that investigation.
+
+See the [supported hardware baseline](README.md#supported-hardware-baseline) and [build configuration](Build%20Configuration.md) for the alpha. The September 26 status note described the earlier KIWI image. The [Agama installer](Installation/README.md) replaced that image in December.
 
 ## Original proposal
 

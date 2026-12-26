@@ -1,8 +1,10 @@
 # Printing (IPP Driverless Only)
 
+[Notebook](../README.md) · [Networking](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
 ## Intended support
 
-Use driverless printing through CUPS, with IPP Everywhere, AirPrint, and Mopria-capable devices as the target. These are related driverless-printing standards built around IPP; they are not interchangeable certifications. Common job formats include PDF, PWG Raster, Apple Raster, and PCLm, depending on the device. Discovery uses DNS-SD/mDNS. See [OpenPrinting’s driverless overview](https://openprinting.github.io/driverless).
+I chose driverless printing through CUPS, with IPP Everywhere, AirPrint, and Mopria-capable devices as the target. These are related driverless-printing standards built around IPP; they are not interchangeable certifications. Common job formats include PDF, PWG Raster, Apple Raster, and PCLm, depending on the device. Discovery uses DNS-SD/mDNS. See [OpenPrinting’s driverless overview](https://openprinting.github.io/driverless).
 
 The proposed stack is CUPS, the required filters, Avahi discovery, and ipp-usb for devices that implement IPP-over-USB. It should cover compatible printers used from Apple, Windows, ChromeOS, and Android environments. A printer’s age or enterprise branding alone does not establish compatibility. Microsoft’s IPP class-driver approach and Mopria are references for the intended interoperability.
 
@@ -10,7 +12,7 @@ The design avoids shipping large vendor-specific driver collections by default. 
 
 ## Package candidates
 
-Resolve the package names against the image’s selected repositories before adding them to the pattern.
+I would check the names against the selected repositories before adding them to a pattern. Discovery also depends on the [mDNS settings on the active network](Network%20Services.md#avahi-mdns--bonjour).
 
 ### Core Printing (CUPS with IPP Everywhere)
 
@@ -18,7 +20,7 @@ Resolve the package names against the image’s selected repositories before add
 * cups-filters
 * cups-filters-ipp
 * cups-filters-ghostscript
-You do not need Gutenprint or PPD collections if you are strictly driverless.
+I excluded Gutenprint and the PPD collections from the driverless configuration.
 
 ### Discovery (AirPrint / Mopria)
 
@@ -31,7 +33,7 @@ Avahi provides Bonjour/mDNS service advertisements and discovery.
 * ipp-usb
 Exposes a local IPP service for compatible USB printers and MFPs. It requires device support for IPP-over-USB; ordinary USB connectivity is not enough. See the [ipp-usb manual](https://github.com/OpenPrinting/ipp-usb/blob/master/ipp-usb.8.md).
 
-## Packages NOT Needed
+## Packages outside the driverless configuration
 
 * No HPLIP
 * No Epson ESC/P-R
@@ -50,6 +52,7 @@ Exposes a local IPP service for compatible USB printers and MFPs. It requires de
 Modern MFPs (multifunction printers) support driverless scanning via two protocols:
 
 ### eSCL (AirScan)
+
 eSCL is Apple's scanning protocol (part of AirPrint). Most modern MFPs support it. On Linux, use the `sane-airscan` backend:
 
     sudo zypper install sane-airscan
@@ -57,6 +60,7 @@ eSCL is Apple's scanning protocol (part of AirPrint). Most modern MFPs support i
 This provides a SANE backend (`airscan`) that auto-discovers eSCL-capable scanners via mDNS. Test discovery and scanning with GNOME Document Scanner (`simple-scan`) or another SANE client on the supported devices.
 
 ### WSD (Web Services for Devices)
+
 WSD is Microsoft's discovery and scanning protocol. Some corporate/enterprise scanners only support WSD and not eSCL. The `sane-airscan` backend also supports WSD scanning.
 
 ### Packages
@@ -69,7 +73,7 @@ WSD is Microsoft's discovery and scanning protocol. Some corporate/enterprise sc
     # Should show something like:
     # device `airscan:e0:HP LaserJet MFP M234dw' is a eSCL HP LaserJet MFP M234dw ip=192.168.1.x
 
-### Packages NOT Needed for Driverless Scanning
+### Packages outside the scanning configuration
 
 * No HPLIP (hp-scan)
 * No iscan (Epson)

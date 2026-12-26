@@ -1,22 +1,22 @@
-# Bluefin Review
+# What I learned from Bluefin
 
-What Bluefin does that Benchtop could take up, read from Bluefin's announcement of December 8, 2026 ("Welcome to the all new Bluefin") and its documentation on December 9, 2026. Bluefin is a reference for Benchtop, not a base ([Distro Vision](../System%20Core/Distro%20Vision.md)).
+[Notebook](../README.md) · [References](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
 
-## What was read, and what was not
+I reviewed Bluefin’s December 8 announcement, “Welcome to the all new Bluefin”, and the project documentation on December 9, 2026. I was particularly interested in how a project tests an update before delivering it to an installed machine. My [Benchtop design](../System%20Core/Distro%20Vision.md) uses a different build and delivery mechanism, but I can still evaluate the test procedure.
+
+## Sources and limits
 
 - Read: the announcement; the documentation's pages on administration, the Control Center, applications and the command line, developer mode, AI, installation, troubleshooting, the sync folder, driver versions, Dakota and Classic; seven blog posts (kernel, LTS and GNOME, Classic and LTS, Homebrew, Flatpak in Brewfiles, reports and changelogs, Dakota Alpha 6); the front pages and READMEs of four repositories (dakota, common, ublue-os/bluefin, chairlift).
-- Not read: the configuration files Bluefin ships (its `system_files` trees and Dakota's build elements), because GitHub refused those directory pages. So this review knows what Bluefin says it does, not its sysctl, udev, dconf or kernel settings line by line.
+I could not retrieve the directory listings for the `system_files` trees and Dakota’s build elements on GitHub. I based this comparison on the documented behavior. I have yet to inspect the individual sysctl, udev, dconf and kernel settings.
 
-## What Bluefin is now
+## Bluefin as of December 9
 
 - The new Bluefin ("Dakota", in beta, release expected in spring 2027) is built from source on GNOME OS with BuildStream and the Freedesktop SDK, and delivered as an image with bootc. Bluefin Classic stays on Fedora Silverblue; an LTS line and a line on Fedora Hummingbird ("Utah") exist beside them.
 - This is a different construction from Benchtop's: one image that is replaced as a whole, where Benchtop installs openSUSE's packages and updates them with transactional-update. What carries over is practice and choice of tools, not code or configuration.
 
-## Worth taking up
+## Changes I am considering
 
-#TODO — Decide which of these to take up
-
-Ordered by what they would do for "everything works". None is decided, and none is designed.
+I ordered these proposals by how much they could reduce the work required to get a new installation running reliably. I have yet to select or design them.
 
 1. Updates that are tested before they reach machines.
    - Bluefin: a testing stream built daily and a stable stream promoted from it weekly; promotion waits for a boot check, and a test suite runs over SSH in a QEMU machine against each image (defaults, locked settings, setup scripts, desktop entries, shell configuration).
@@ -65,7 +65,7 @@ Ordered by what they would do for "everything works". None is decided, and none 
 - Driverless printing and scanning (ipp-usb, sane-airscan), which Bluefin recommends as well.
 - Disk unlocking by TPM, which Bluefin offers as a switch after installation and Benchtop's installer offers at installation.
 
-## Looked at and not for Benchtop
+## Alternatives I decided against
 
 - The image model itself (bootc, BuildStream, GNOME OS): a different distribution.
 - Bazaar and the Flatpark remote: decided earlier; Benchtop uses GNOME Software.

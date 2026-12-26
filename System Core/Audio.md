@@ -1,8 +1,12 @@
-# Audio Subsystem
+# Audio
 
-## Pipewire
+[Notebook](../README.md) · [System services](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
 
-PipeWire is the default audio/video server replacing both PulseAudio and JACK. It handles Bluetooth audio codecs, screen sharing (for Wayland), and pro-audio routing.
+I use PipeWire for desktop audio and for applications that expect a JACK server. This allows me to use the same devices for a meeting and a recording session. The scheduling requirements and the audio processing I want differ between the two uses.
+
+## PipeWire
+
+PipeWire also handles PulseAudio clients, Bluetooth codecs and Wayland screen sharing.
 
 ### JACK (through PipeWire)
 
@@ -14,7 +18,9 @@ Low-latency scheduling uses rtkit with the rtprio and memlock limits below (Real
 
 ### Echo cancellation (November 15, 2026)
 
-tc-benchtop-settings loads PipeWire's echo-cancel module (`/usr/share/pipewire/pipewire.conf.d/90-tcbl-echo-cancel.conf`), with its WebRTC canceller, in monitor mode: an extra microphone, "Echo-Cancel Source", from which whatever plays on the default output is removed. It is not the default; the user chooses it in Settings, Sound. Applications that cancel echo themselves (browsers through WebRTC, most meeting applications) do not need it, and it would alter recordings of music. Upstream's defaults are kept: the microphone and monitor streams are passive, so they open the devices only while something records from the echo-cancelled microphone. Neither PipeWire's own configuration nor openSUSE's loads the module. The module and the canceller are in `pipewire-modules-0_3` and `pipewire-spa-plugins-0_2`, which `pipewire` requires. Not yet tested: that the real microphone stays the default (the module sets no session priority for its source), and that the microphone is not held open while unused.
+I added `/usr/share/pipewire/pipewire.conf.d/90-tcbl-echo-cancel.conf` to tc-benchtop-settings. It loads PipeWire’s echo-cancel module in monitor mode using the WebRTC canceller. The extra microphone, “Echo-Cancel Source”, removes sound playing on the default output. I can select it in Sound settings when the application does not already cancel echo.
+
+I want the physical microphone to remain the default because echo cancellation would alter a music recording. I kept the passive upstream microphone and monitor streams. On [November 28](../Build%20Log/2026-11-28.md) I verified that `wpctl status` listed the source on silversurfer. I still need to verify the default source and confirm that the devices close when the application stops recording. Neither the PipeWire nor the openSUSE configuration I examined loaded this module. PipeWire already requires `pipewire-modules-0_3` and `pipewire-spa-plugins-0_2`, which supply it and the canceller.
 
 ### Bluetooth codecs
 
@@ -37,19 +43,23 @@ Check the active device and stream properties, not just the installed packages. 
 https://wiki.linuxaudio.org/wiki/system_configuration#audio_group
 
 ### Group Limits
+
 User must be member of a group with sufficient rtprio and memlock set (e.g., audio or realtime):
 
     sudo usermod -a -G <group_name> <user_name>
 
 ### RT Priorities
+
 The original audio check could not acquire SCHED_FIFO priority 80. The selected group limits are recorded in [Memory Management](../Performance/Memory%20Management.md); this observation is the reason for configuring them:
 See https://wiki.linuxaudio.org/wiki/system_configuration#limitsconfaudioconf
 
 ### Power Management for Audio
+
 The original check found that the user could not access `/dev/cpu_dma_latency`, which applications such as Ardour and Reaper use to keep the CPU out of deep idle states. tc-benchtop-settings now gives it to the audio group (`99-cpu-dma-latency.rules`, from CachyOS), the group that the realtime limits also use. It also switches HDA power saving off while on AC power and restores it on battery (`20-audio-pm.rules` with its `audio-pm-ctl`, from CachyOS), against the crackling that some hardware has when the codec powers down and back up.
 See https://wiki.linuxaudio.org/wiki/system_configuration#quality_of_service_interface
 
 ### Swappiness for Audio
+
 Keep the selected `vm.swappiness=180` for zram-backed swap. The older check recommended 10 for avoiding disk-backed swap latency, but the September 16 correction explicitly retained 180 and required latency-critical audio memory to be locked. See [Memory Management](../Performance/Memory%20Management.md).
 See https://wiki.linuxaudio.org/wiki/system_configuration#sysctlconf
 

@@ -1,6 +1,10 @@
 # Storage and I/O
 
-The scheduler and removable-drive writeback rules retain the September 16 corrections. `/tmp` remains on tmpfs, limited to 20% of RAM and cleaned after 3 days (October 30).
+[Notebook](../README.md) · [Performance](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I choose the I/O scheduler by the device that handles the request. For example, a rotational disk and a USB flash drive can both benefit from a scheduler that limits the effect of a large transfer on other work. The encrypted mapping above a disk may have no scheduler of its own, as I found on [Build15.8](../Test%20Results/Agama%20VM/Build15.8.md).
+
+The device rules reflect my September 16 revisions. On [October 30](../Build%20Log/2026-10-30.md) I retained tmpfs for `/tmp`, limited it to 20% of RAM and selected a three-day cleanup interval.
 
 ## I/O scheduler
 
@@ -8,7 +12,9 @@ BFQ is used for rotational disks and slow removable flash because it prioritizes
 
 CachyOS-Settings has its own scheduler rules (`60-ioschedulers.rules`, compared October 25): mq-deadline for SATA SSDs and SD/eMMC, kyber for NVMe, BFQ for hard disks. Benchtop's rules stay as they are; they also keep slow removable USB flash on BFQ. CachyOS's SATA link power management at max_performance (`50-sata.rules`) and its rule that keeps internal hard disks from spinning down (`69-hdparm.rules`) were not adopted either: both trade power, and the second also noise and wear, for latency, which is system policy rather than hardware support.
 
-## /etc/udev/rules.d/70-iosched.rules
+### Earlier scheduler rules
+
+The source heading names `/etc/udev/rules.d/70-iosched.rules` and the example names `10-iosched.rules`. The December test log identifies the packaged rule as `90-tcbl-iosched.rules`. I use the block below to document the selection logic.
 
     # /etc/udev/rules.d/10-iosched.rules
 
@@ -58,6 +64,7 @@ CachyOS-Settings has its own scheduler rules (`60-ioschedulers.rules`, compared 
 	ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", \
 	    KERNEL=="sd*", SUBSYSTEMS=="usb", ATTR{removable}=="1", \
 	    ATTR{queue/scheduler}="bfq"
+
 [Link](https://github.com/pop-os/default-settings/pull/149)
 
 ### USB Disks
@@ -93,11 +100,14 @@ Note: libahci is a module in the OpenSUSE kernel, so this goes in modprobe.d ins
 
     sudo systemctl enable --now fstrim.timer
 
-Installed systems mount Btrfs with `discard=async`, the kernel's default for Btrfs since 6.2 on devices that support discard. systemd-repart's generated fstab puts a synchronous `discard` on every entry, so the installer's repart definition adds `discard=async` after it (see the Installer section of [Build Configuration](../Build%20Configuration.md#installer)). Synchronous discard trims every freed extent at once; the Btrfs documentation warns that it can have a severe performance hit, and on the first installed test system it did.
+On the early tik installation, systemd-repart wrote a synchronous `discard` option into fstab. Trimming each freed extent delayed I/O. I added `discard=async` after that option in the repart definition. Btrfs has defaulted to asynchronous discard on devices supporting it since kernel 6.2.
+
+The [Agama installer](../Build%20Configuration.md#installer) created a different configuration. On Build15.8 the encrypted mapping did not pass discard through. On [Build16.1](../Test%20Results/Agama%20VM/Build16.1.md) I verified the active mapping and the `discard=async` mount option after installation.
 
 Note: Many USB-attached SSDs support TRIM/UNMAP via UAS (USB Attached SCSI). Ensure the device is detected as UAS rather than BOT (Bulk-Only Transport):
 
     lsusb -t   # Check for "Driver=uas"
+
 Note: Some USB-SATA bridges do not pass through TRIM commands. Check with `lsblk --discard` — non-zero values in DISC-GRAN and DISC-MAX columns indicate TRIM support.
 
 ## /tmp on tmpfs

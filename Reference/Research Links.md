@@ -1,4 +1,8 @@
-# Research Links
+# Research links
+
+[Notebook](../README.md) · [References](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I keep manuals and comparisons here when they apply to several parts of the system. I record the settings I chose and the tests I ran in the [kernel](../Kernel/README.md), [hardware](../System%20Core/README.md) and [performance](../Performance/README.md) sections.
 
 ## Performance
 

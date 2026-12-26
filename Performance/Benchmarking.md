@@ -1,8 +1,12 @@
-# Benchmarking
+# Benchmark plan
+
+[Notebook](../README.md) · [Performance](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I want to measure the delay a user experiences while the workstation is busy and the time it takes the background work to finish. I would change one setting at a time and repeat the same interaction on the same hardware. These are proposed tests. I keep [observations of application stalls](Application%20Responsiveness.md) separate from the measurements I plan to collect.
 
 ## Latency (Desktop Responsiveness)
 
-This test plan measures how background work affects desktop frame rate and input latency. Run each workload separately:
+I would start with the desktop idle, then repeat the test under each load separately.
 
 * Large file copies (e.g., 50GB dd or rsync between disks)
 * Video encoding script (e.g., ffmpeg x265 encoding, all cores)
@@ -10,27 +14,22 @@ This test plan measures how background work affects desktop frame rate and input
 * Heavy memory pressure (e.g., stress-ng --vm 4 --vm-bytes 80%)
 * Concurrent disk + CPU + memory stress
 
-Tools:
+### Measurements
 
-* Frame timing: `libframetime` or MangoHUD's frametime logging in any Vulkan/GL app
-* Input diagnostics: `evhz` for mouse event rate and `wev` for Wayland events; neither by itself measures end-to-end input-to-display latency
-* Compositor latency: GNOME's built-in frame clock (`MUTTER_DEBUG=1`), or record a 240fps video of input-to-display
-* General system latency: `cyclictest` (from rt-tests package) — measures scheduling latency
-* GPU-load diagnostics: `intel_gpu_top` or `nvtop`, used alongside frame-time measurements rather than as direct frame-drop counters
+| Measurement | Method and limitation |
+|---|---|
+| Frame time | `libframetime` or MangoHUD in a Vulkan or OpenGL application. I would also examine the GNOME frame clock with `MUTTER_DEBUG=1`. |
+| Input to display | At 240 frames/s each video frame spans about 4.17 ms. I would count from the physical input to the first visible change. `evhz` and `wev` identify input events but omit the delay before display. |
+| Scheduling delay | `cyclictest` from rt-tests. I would record the median, 95th and 99th percentiles and maximum. |
+| GPU activity | `intel_gpu_top` or `nvtop` alongside frame timing. Utilization alone cannot tell me how many frames I missed. |
 
-Test procedure:
-1. Baseline: Measure idle desktop framerate and input latency
-2. Load: Start background workload (see list above)
-3. Interaction test: Open/close apps, switch windows, scroll web pages, drag windows, play video
-4. Record: Frame times, scheduling latency percentiles (p50, p95, p99, max)
-
-The proposed target under full CPU load is p99 scheduling latency below 1 ms, with no visible window-management stutter. Measure input-to-display latency separately.
+For each run I would open and close applications, switch and drag windows, scroll a page and play video. My proposed target under full CPU load is a 99th percentile scheduling delay below 1 ms with no visible stutter during window management. The camera measurement has too little resolution to test a 1 ms scheduling target. It answers a separate question about the entire path from input to display.
 
 ## Throughput
 
-Goal: Verify that desktop tuning does not significantly regress raw computational performance.
+I would repeat the following throughput measurements to determine what each latency improvement costs.
 
-Benchmarks:
+### Workloads
 
 * Kernel compile time: `time make -j$(nproc)` on a consistent kernel tree
 * File I/O: `fio` with typical desktop patterns (4K random read/write, sequential read/write)
@@ -39,7 +38,7 @@ Benchmarks:
 * Compression: `zstd` or `lz4` compression/decompression throughput
 * General: Phoronix Test Suite (`phoronix-test-suite benchmark pts/build-linux-kernel`)
 
-Compare against:
+### Comparison configurations
 
 * Vanilla kernel (same version, default config)
 * CachyOS defaults
@@ -48,23 +47,23 @@ Compare against:
 
 ## Gaming
 
-Compare frame pacing and throughput with the same hardware and game versions. CachyOS and Nobara were suggested comparison systems.
+I would hold the hardware and game versions constant when comparing frame pacing and throughput. I am considering CachyOS and Nobara as comparison systems.
 
-Benchmarks:
+### Frame pacing experiments
 
 * Frame times (not just average FPS — 1% lows and 0.1% lows matter more for perceived smoothness)
 * Use MangoHUD to log frame times: `MANGOHUD=1 MANGOHUD_LOG=1 <game>`
 * Test with GameMode enabled vs. disabled
 * Test with THP always vs. madvise
 
-Suggested test titles:
+### Test applications
 
 * A Vulkan-native Linux game (e.g., CS2 on Linux)
 * A Proton/Wine game (e.g., Cyberpunk 2077 via Proton)
 * An OpenGL game (e.g., Minecraft with shaders)
 * A GPU-compute workload (e.g., Blender Cycles render)
 
-Metrics:
+### Summary statistics
 
 * Average FPS
 * 1% low FPS
@@ -72,7 +71,7 @@ Metrics:
 * Frame time variance (std dev)
 * CPU scheduling latency during gameplay (cyclictest in background)
 
-Tools:
+### Instrumentation
 
 * MangoHUD (overlay + logging)
 * vkbasalt (post-processing, for visual quality testing)

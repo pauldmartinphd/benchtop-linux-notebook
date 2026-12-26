@@ -1,9 +1,14 @@
-# Drivers and Firmware
+# Drivers and firmware
 
-The lists below describe the intended hardware and format coverage. Package commands are working references and still need to resolve against the image’s selected repositories.
+[Notebook](../README.md) · [System services](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I distinguish the driver supplied by the kernel, the userspace tools that use it and the rules that give a user access to a device. For example, I verified on silversurfer that the PCI rescan service ran when I attached a [Thunderbolt dock](#thunderbolt-dock-enumeration). I investigated a separate [failure after resume](../Build%20Log/2026-11-19.md) while docked.
+
+The package commands below are working notes. I still need to reconcile the complete list with the repositories used by the installer.
 
 ## Goal
-Complete driver packaging and firmware built-in:
+
+I want the base installation to cover the following hardware without requiring the user to assemble a separate set of drivers.
 
 * Printers, Scanners, GPU, WiFi, Function Keys
 * Proprietary drivers built-in
@@ -12,7 +17,7 @@ Complete driver packaging and firmware built-in:
 
 ## AMDGPU
 
-##### /etc/modprobe.d/amdgpu.conf
+### /etc/modprobe.d/amdgpu.conf
 
 	# Force using of the amdgpu driver for Southern Islands (GCN 1.0+) and Sea
 	# Islands (GCN 2.x) generations.
@@ -96,11 +101,11 @@ Verify Nautilus/Gwenview can generate thumbnails for all formats after installat
 
 OpenRGB needs the /dev/i2c-* device nodes for RAM and motherboard lighting.  Load i2c-dev at boot, and give the device nodes to administrators (wheel) instead of the openrgb group, which has no members unless someone is added to it
 
-##### /etc/modules-load.d/i2c-dev.conf
+### /etc/modules-load.d/i2c-dev.conf
 
 	i2c-dev
 
-##### /etc/udev/rules.d/90-i2c-wheel.rules
+### /etc/udev/rules.d/90-i2c-wheel.rules
 
 	ACTION!="remove", SUBSYSTEM=="i2c-dev", RUN+="/usr/bin/setfacl -m g:wheel:rw $devnode"
 
@@ -110,7 +115,7 @@ Note: the rule has to sort after OpenSUSE's 60-openrgb.rules, whose `RUN=` assig
 
 Load the NTSYNC driver at boot, used with compatible wine/proton builds.  The module does not load on its own:
 
-##### /etc/modules-load.d/ntsync.conf
+### /etc/modules-load.d/ntsync.conf
 
 	ntsync
 
@@ -121,28 +126,24 @@ See [CachyOS Settings](https://github.com/CachyOS/CachyOS-Settings/blob/master/u
 
 ## Thunderbolt Dock Enumeration
 
-Devices behind a Thunderbolt or USB4 dock sometimes do not appear when it connects: the PCIe tunnel comes up, but PCIe hotplug (pciehp) misses the devices behind it.  Seen with Paul's dock on the HP ZBook Ultra G1a (Ryzen AI Max+ 395), where a manual PCI rescan brings them up (to confirm on the laptop):
+A Thunderbolt or USB4 tunnel can be active before PCIe hotplug (`pciehp`) discovers all the devices behind it. I encountered this on [my dock](../Personal/Thunderbolt%20dock.md). In `tc-benchtop-settings` I added a udev rule that starts `pci-rescan.service` after authorization. The service waits 0.5 seconds and rescans the PCI buses. I recorded the rule and the initrd change on [November 6](../Build%20Log/2026-11-06.md).
 
-	echo 1 | sudo tee /sys/bus/pci/rescan
-
-tc-benchtop-settings does this automatically, 0.5 seconds after a Thunderbolt or USB4 device is authorized:
-
-##### /usr/lib/udev/rules.d/90-thunderbolt-pci-rescan.rules
+### /usr/lib/udev/rules.d/90-thunderbolt-pci-rescan.rules
 
 	ACTION=="add|change", SUBSYSTEM=="thunderbolt", ENV{DEVTYPE}=="thunderbolt_device", ATTR{authorized}=="1", RUN+="/usr/bin/systemctl --no-block start pci-rescan.service"
 
-##### /usr/lib/systemd/system/pci-rescan.service
+### /usr/lib/systemd/system/pci-rescan.service
 
 	ExecStartPre=/usr/bin/sleep 0.5
 	ExecStart=/bin/sh -c 'echo 1 > /sys/bus/pci/rescan'
 
-Note: a kernel patch from Canonical (AceLan Kao, January 2026) takes the same approach, a rescan 300 ms after the tunnel is activated when pciehp has found nothing; it was still under review in February, and the reviewers suspected PCIe runtime power management rather than the tunnel.  The rescan here covers every PCI bus, not only the dock's.  One that finds nothing new changes nothing, so it stays even after a kernel fix.  To turn it off: `systemctl mask pci-rescan.service`
+AceLan Kao’s January 2026 kernel proposal used a 300 ms delay after tunnel activation when pciehp found nothing. Reviewers suspected PCIe runtime power management. I found no corresponding rescan in mainline 7.4-rc4 on [November 28](../Build%20Log/2026-11-28.md). My userspace service scans every PCI bus. I can disable it with `systemctl mask pci-rescan.service`.
 
-Tested on silversurfer on November 15: pci-rescan.service ran at boot and when the dock was plugged in, the dock's devices came up, and SELinux denied nothing.  Paul's own rule from before the package (`/etc/udev/rules.d/98-thunderbolt-rescan.rules`) was still in place, so it is being removed and the hotplug checked once more without it.
+On silversurfer the service ran and the devices appeared, but my earlier local rule was also installed. I still need to [repeat the hotplug test](../Personal/Thunderbolt%20dock.md#what-i-still-need-to-check) with only the packaged rule. The separate [disconnect during suspend](Power%20Management.md#closing-the-lid-while-docked) preceded the rescan.
 
-The driver is also in the initrd, so that a dock works at the disk prompt (as the ArchWiki advises for Thunderbolt at boot).  openSUSE's dracut builds host-only initrds and does not add it on its own.  Devices that need a PCIe tunnel may still wait for authorization, which boltd gives only after the disk is unlocked; to check on the laptop with the dock's keyboard and display:
+I included the Thunderbolt driver in the initrd because openSUSE’s host-only dracut build had omitted it. That is one requirement for using a dock at the disk prompt. A device that needs a PCIe tunnel may still have to wait for boltd to authorize it after disk unlock. I need to test the keyboard and display at that prompt.
 
-##### /usr/lib/dracut/dracut.conf.d/90-thunderbolt.conf
+### /usr/lib/dracut/dracut.conf.d/90-thunderbolt.conf
 
 	add_drivers+=" thunderbolt "
 
@@ -151,20 +152,20 @@ See [CachyOS issue 1057](https://github.com/CachyOS/linux-cachyos/issues/1057) (
 
 ## USB Device Emulation (raw-gadget)
 
-raw-gadget lets userspace emulate USB devices — one you are developing, or a custom-class device — for host-side testing and software proxying.  The `raw_gadget` module is already in the image, along with the configfs and legacy gadget modules (`g_hid`, `g_ether`, `g_mass_storage`, `gadgetfs`, `libcomposite`).  Emulating a device without a USB Device Controller needs `dummy_hcd`, a software controller the stock kernel does not build; the custom kernel adds it (see [Build Configuration](../Build%20Configuration.md#custom-kernel)).
+raw-gadget lets userspace emulate USB devices — one I am developing, or a custom-class device — for host-side testing and software proxying.  The `raw_gadget` module is already in the image, along with the configfs and legacy gadget modules (`g_hid`, `g_ether`, `g_mass_storage`, `gadgetfs`, `libcomposite`).  Emulating a device without a USB Device Controller needs `dummy_hcd`, a software controller the stock kernel does not build; the custom kernel adds it (see [Build Configuration](../Build%20Configuration.md#custom-kernel)).
 
 Give `/dev/raw-gadget` to administrators (wheel), as with the i2c nodes.  The modules do not load on their own.
 
-##### /etc/modules-load.d/raw-gadget.conf
+### /etc/modules-load.d/raw-gadget.conf
 
 	raw_gadget
 	dummy_hcd
 
-##### /etc/udev/rules.d/90-raw-gadget-wheel.rules
+### /etc/udev/rules.d/90-raw-gadget-wheel.rules
 
 	ACTION!="remove", KERNEL=="raw-gadget", RUN+="/usr/bin/setfacl -m g:wheel:rw $devnode"
 
-Note: dummy_hcd does not exist until the custom kernel builds it, so its modules-load line does nothing until then.  Any user of /dev/raw-gadget can present an arbitrary USB device to this machine, so the node is restricted to administrators rather than left open
+Note: dummy_hcd does not exist in the distribution kernel I checked ([proposed kernel change](../Kernel/README.md#usb-device-emulation)), so its modules-load line does nothing until then.  Any user of /dev/raw-gadget can present an arbitrary USB device to this machine, so the node is restricted to administrators rather than left open
 
 ## Firmware Flashing (flashrom)
 
@@ -172,7 +173,7 @@ flashrom is in the base set, for programming BIOS/UEFI/coreboot and SPI flash.  
 
 Give the supported USB programmers to administrators (wheel).  FT2232-based programmers are bound by ftdi_sio as a serial port; detaching them lets flashrom's libftdi take them.  serprog boards appear as /dev/ttyUSB* or /dev/ttyACM* and use the dialout group.
 
-##### /etc/udev/rules.d/90-flashrom-wheel.rules
+### /etc/udev/rules.d/90-flashrom-wheel.rules
 
 	# Illustrative ids: CH341A (WCH 1a86:5512), FT2232H (0403:6010), Dediprog
 	# SF100 (0483:dada). Verify against the programmers actually used.
@@ -180,14 +181,14 @@ Give the supported USB programmers to administrators (wheel).  FT2232-based prog
 	SUBSYSTEM=="usb", ATTR{idVendor}=="0403", ATTR{idProduct}=="6010", RUN+="/usr/bin/setfacl -m g:wheel:rw $devnode"
 	SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="dada", RUN+="/usr/bin/setfacl -m g:wheel:rw $devnode"
 
-##### /etc/modprobe.d/spi-intel.conf (custom kernel)
+### /etc/modprobe.d/spi-intel.conf (custom kernel)
 
 	# Keep the kernel from binding the PCH SPI flash controller, so flashrom can
 	# reach it. Gives up the kernel's MTD access and write-protection enforcement
 	# for the onboard flash.
 	blacklist spi_intel_pci
 
-Note: the internal programmer stays blocked by kernel lockdown until the custom kernel drops the Secure Boot lockdown trigger (Build Configuration), so the blacklist only matters from that kernel on.  `/dev/mem` and `/dev/port` are already built in (CONFIG_DEVMEM, CONFIG_DEVPORT)
+Note: the internal programmer stays blocked by kernel lockdown under the current kernel configuration ([kernel design](../Kernel/README.md#firmware-programmers)), so the blacklist only matters from that kernel on.  `/dev/mem` and `/dev/port` are already built in (CONFIG_DEVMEM, CONFIG_DEVPORT)
 
 ## Hardware Support Rules from Other Projects
 
@@ -197,7 +198,7 @@ tc-benchtop-settings carries udev rules copied unchanged from other projects, fo
 
 The kernel applies a country's wireless rules (channels and transmit power, which open up 5 and 6 GHz) only from the signed regulatory database, and the image had none, so every machine stayed in the restrictive world domain.  tc-benchtop-settings now requires wireless-regdb, and carries iw-setregdomain, which sets the domain to the country of the timezone when a wireless device appears
 
-##### /etc/sysconfig/regdomain (only to override the timezone)
+### /etc/sysconfig/regdomain (only to override the timezone)
 
 	COUNTRY=US
 
@@ -206,21 +207,23 @@ Note: OpenSUSE's kernel accepts only a signed database (CONFIG_CFG80211_REQUIRE_
 ## Monitoring Services
 
 ### Log Monitoring
+
 On OpenSUSE only root and the members of systemd-journal read the whole system journal.  Upstream systemd also gives read access to the wheel and adm groups (ACLs in its tmpfiles.d/systemd.conf), but OpenSUSE builds systemd with -Dadm-group=false -Dwheel-group=false.  Benchtop restores the wheel ACLs with upstream's own lines, unchanged, in 90-tcbl-journal-wheel.conf (benchtop-settings), so administrators read the system journal without sudo, as they use dumpcap and the SMBus devices.  This covers anyone made an administrator later.  The ACLs are set at boot; on a system installed before the change, journal files archived before that boot stay readable only by root and systemd-journal until they rotate out
 
 Checked on silversurfer (November 28, 2026, tc-benchtop-settings 0.1.0-44.1): journalctl -b as an administrator, without sudo, shows the system's messages (systemd, irqbalance, tailscaled) and no hint about groups
 
 ### Core Dumps
 
-##### /etc/tmpfiles.d/30-coredump.conf
+#### /etc/tmpfiles.d/30-coredump.conf
 
 	# Override coredump cleanup age from 2w (systemd default) to 3d
 	e /var/lib/systemd/coredump - - - 3d
+
 [Link](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/lib/tmpfiles.d/coredump.conf)
 
 ### Kernel Crash Logs (pstore)
 
-##### /etc/modprobe.d/pstore.conf
+#### /etc/modprobe.d/pstore.conf
 
 	# Keep the kernel log of a crash across the reboot
 	options efi_pstore pstore_disable=0
@@ -228,6 +231,7 @@ Checked on silversurfer (November 28, 2026, tc-benchtop-settings 0.1.0-44.1): jo
 OpenSUSE's kernel builds the UEFI backend of pstore switched off.  At an oops or panic the kernel writes the end of its log into UEFI variables, and at the next boot systemd-pstore moves it to /var/lib/systemd/pstore.  To test on a spare machine: `echo c | sudo tee /proc/sysrq-trigger`, then check /var/lib/systemd/pstore after the reboot
 
 ### Hardware Monitoring
+
 smartd is on out of the box: OpenSUSE's 95-default-SUSE.preset enables smartd.service, which watches every disk (DEVICESCAN).  rasdaemon is on from the first boot: 85-tcbl.preset enables rasdaemon.service, which OpenSUSE's presets leave off.  It records machine-check exceptions, PCIe AER, memory (EDAC) and disk errors in /var/lib/rasdaemon, and `ras-mc-ctl --summary` and `ras-mc-ctl --errors` read them.  Memory errors are reported only on machines with ECC memory; machine checks and PCIe errors are reported on all of them
 
 ### Performance Monitoring Tools

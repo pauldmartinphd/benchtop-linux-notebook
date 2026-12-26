@@ -1,6 +1,8 @@
 # Self-hosted services and clients
 
-Candidate services, clients, and protocols for the workstation. This list does not imply that Benchtop will install or operate each server component.
+[Notebook](../README.md) · [Networking](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I want a workstation to be able to use services I host elsewhere. I keep the server, protocol and client in the same list so I can decide which component belongs on the desktop. I document the [network services and firewall configuration](Network%20Services.md) separately.
 
 ## VPN and Remote Access
 

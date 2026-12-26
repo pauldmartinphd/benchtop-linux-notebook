@@ -1,6 +1,8 @@
 # Future performance experiments
 
-These tools and optimization ideas need evaluation; they are not selected defaults. The gaming-session settings are in [Gaming Mode](Gaming%20Mode.md).
+[Notebook](../README.md) · [Performance](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I added System76 Scheduler and Benchtop Focus Priority on November 5. I keep them here as a baseline for the other scheduling experiments. The [gaming notes](Gaming%20Mode.md) identify which tools I already distribute. I have yet to measure the effects of the optimization proposals below.
 
 ## Performance Tools and Applications
 

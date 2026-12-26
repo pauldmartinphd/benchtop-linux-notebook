@@ -1,6 +1,8 @@
 # Network tuning
 
-The selected configuration remains CUBIC with fq_codel, as recorded in the September 16 correction.
+[Notebook](../README.md) · [Performance](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I kept CUBIC with fq_codel in the September 16 revision. I would test an alternative on a link with known latency and loss, holding the endpoints and workload constant. The [network service settings](../Networking/Network%20Services.md) cover DNS and local discovery.
 
 ## TCP Congestion Control
 
@@ -16,15 +18,16 @@ The selected configuration remains CUBIC with fq_codel, as recorded in the Septe
 	# Increase netdev receive queue
 	# May help prevent losing packets
 	net.core.netdev_max_backlog = 4096
+
 [Link](https://www.reddit.com/r/linux_gaming/comments/10oc0dq/psa_for_people_having_trouble_connecting_to/)
 [Link](https://blog.cloudflare.com/http-2-prioritization-with-nginx/)
 [Link](https://github.com/CachyOS/CachyOS-Settings/blob/master/usr/lib/sysctl.d/70-cachyos-settings.conf)
 
 ### Alternative to evaluate
 
-BBR/BBRv3 was listed as an alternative for lossy or high-latency connections, with CachyOS as a reference. The notes contain no controlled comparison establishing that it would improve Benchtop’s workloads. Keep it separate from the selected CUBIC setting.
+I considered BBR and BBRv3 for lossy or high-latency connections after reviewing CachyOS. I have yet to compare them with CUBIC on my workloads.
 
-The earlier BBR experiment used this pair; it is not an instruction to replace the default:
+I used the following pair in the earlier BBR experiment.
 
     net.ipv4.tcp_congestion_control = bbr
     net.core.default_qdisc = fq

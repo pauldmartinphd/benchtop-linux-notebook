@@ -1,4 +1,8 @@
-# Theming and Visual Design
+# Desktop themes
+
+[Notebook](../README.md) · [Desktop and input](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I need a style change to reach GTK and Qt applications both on the host and in Flatpak runtimes. On November 5 I verified the patched Kvantum style in a Qt 6 test under Xvfb. That result left two questions open. I still needed to check which theme a running application on silversurfer had selected and whether a Flatpak application received the same change.
 
 ## In TCBL (November 5, 2026)
 
@@ -25,7 +29,7 @@ The themes below are built from their GitHub upstreams in benchtop-themes (see [
 * https://github.com/ricewind012/discord-gnome-theme
 * https://github.com/birneee/obsidian-adwaita-theme
 
-#TODO — Firefox: the GNOME theme automatically when Adwaita is selected
+### Firefox and the GNOME theme
 
 - Wanted: when the system uses the Adwaita style (adw-gtk3, the default), each user's Firefox (the Flatpak from Flathub, installed by `tcbl-default-applications.service`) gets the Firefox GNOME theme (rafaelmardojai/firefox-gnome-theme) exactly as Add Water installs it, and the theme is kept up to date, without Add Water's application being installed.
 - Add Water (Flathub `dev.qwery.AddWater`, GPL-3.0-or-later, <https://github.com/largestgithubuseronearth/addwater>) installs that theme into Firefox profiles, supports the Flatpak Firefox, and updates the theme in the background. How it installs into a profile, and how it updates, has not been read yet.
@@ -50,16 +54,22 @@ The themes below are built from their GitHub upstreams in benchtop-themes (see [
 - Possible race (not observed): Benchtop Theme Switcher still rewrites `theme=` in `kvantum.kvconfig` for Flatpak applications. On a change from dark to light, a host application that reloads before the file is rewritten loads `KvLibadwaitaDark` by name and stays dark until the next change or restart. A change from light to dark is not affected.
 - Upstream: in tsujan/Kvantum issue #1148, tsujan wrote that `kvantum-dark` is at odds with Kvantum's flexibility and that he had wanted to remove it, so a key on the same mechanism may be declined. TCBL maintains the patch either way.
 
-#TODO — Kvantum: build `org.kde.KStyle.Kvantum` with the patch in the TCBL Flatpak repository (with the Yaru GTK 3 extensions), set the Flatpak override to `kvantum-auto`, and remove the Kvantum part of Benchtop Theme Switcher, which ends the race above.
+### Work on the Flatpak runtime
 
-#TODO — Benchtop Theme Switcher: random black flashes of the screen, often, while it is enabled (silversurfer, November 15, 2026); Paul disabled it. Cause not known: the extension acts only when `color-scheme` changes, so either that key changes often or the flashes have another cause. While it is disabled, GTK 3 and Flatpak Qt applications do not follow dark mode.
+I plan to build `org.kde.KStyle.Kvantum` with the patch in the TCBL Flatpak repository (with the Yaru GTK 3 extensions), set the Flatpak override to `kvantum-auto`, and remove the Kvantum part of Benchtop Theme Switcher, which ends the race above.
 
-#TODO — Qt applications on silversurfer (November 15, 2026): whether a Kvantum theme is applied at all, and whether it looks like Adwaita (KvLibadwaita imitates libadwaita and will not match it exactly); the resize cursor at window corners differs from GNOME's.
+### Observations on silversurfer
 
-#TODO — A system-wide theme switcher for a set of themes TCBL supports: GTK, GNOME Shell, Qt and Kvantum, icons and cursors, on the host and in Flatpak applications (Paul, November 15, 2026). Benchtop Theme Switcher, which switches only between light and dark, is the starting point.
+On November 15 I disabled Benchtop Theme Switcher after frequent black flashes while it was enabled. Cause not known: the extension acts only when `color-scheme` changes, so either that key changes often or the flashes have another cause. While it is disabled, GTK 3 and Flatpak Qt applications do not follow dark mode.
+
+On the same machine I still need to check whether a Kvantum theme is applied at all, and whether it looks like Adwaita (KvLibadwaita imitates libadwaita and will not match it exactly); the resize cursor at window corners differs from GNOME's.
+
+### Proposed system-wide theme selection
+
+I want a single control for the themes I support across GTK, GNOME Shell, Qt and Kvantum, icons and cursors, on the host and in Flatpak applications (November 15, 2026). Benchtop Theme Switcher, which switches only between light and dark, is the starting point.
 
 - Flatpak (read in flatpak's `flatpak-run.c`, main, November 15): an application gets the session's environment except a short list that Flatpak resets (`PATH`, the `LD_` variables, `XDG_CONFIG_DIRS`, `XDG_DATA_DIRS`, `SHELL`, the temporary directories, `XDG_RUNTIME_DIR`), so Flatpak Qt applications already receive `QT_STYLE_OVERRIDE=kvantum-auto` from the session. Flathub's Kvantum does not know that key, which is why TCBL's override sets `kvantum`. No Flatpak can change another application's permissions or environment; only override files can.
-- With TCBL's own Kvantum extension (the TODO above), the override could go: the patched extension understands `kvantum-auto`, and if it carries the supported Kvantum themes itself, with KvLibadwaita as the default, applications need no access to `~/.config/Kvantum`. Not decided: how a theme chosen in the switcher (such as a Yaru accent) would reach the extension without that access; the desktop portal's `accent-color` is one possibility. This records an idea, not a decision.
+- With TCBL's own Kvantum extension (the proposal above), the override could go: the patched extension understands `kvantum-auto`, and if it carries the supported Kvantum themes itself, with KvLibadwaita as the default, applications need no access to `~/.config/Kvantum`. Not decided: how a theme chosen in the switcher (such as a Yaru accent) would reach the extension without that access; the desktop portal's `accent-color` is one possibility. This records an idea, not a decision.
 
 ## macOS-Inspired
 

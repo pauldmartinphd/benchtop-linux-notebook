@@ -1,19 +1,17 @@
-# GNOME Tablet Mode
+# GNOME tablet mode
 
-Tablet mode needs larger touch targets and workspaces that can be managed by touch. Check the extensions below against the GNOME release in the image.
+[Notebook](../README.md) · [Desktop and input](README.md) · [Build configuration](../Build%20Configuration.md) · [Build log](../Build%20Log/README.md)
+
+I want to be able to operate the desktop without a pointer or physical keyboard. Moving a window to an empty workspace when I maximize it would let me switch applications with a gesture. I still need to check the extensions against the GNOME version I distribute.
 
 ## Settings
 
-* Fly-pie
-* Keyboard like iPad
-* Increase menu bar size
-* Automatic maximize to new desktop
-* Bigger close button
-* Remove minimize and maximize button
-* Remove drag to maximize
-* Button to disable tablet mode
+* Evaluate Fly-Pie and an on-screen keyboard with the behavior of the iPad keyboard.
+* Enlarge the menu bar and close button. Remove the minimize and maximize buttons in tablet mode.
+* Maximize new windows on separate workspaces and disable drag-to-maximize.
+* Provide a control to leave tablet mode.
 
-## Required Extensions
+## Extensions to evaluate
 
 * [Maximize To Empty Workspace](https://extensions.gnome.org/extension/3100/maximize-to-empty-workspace/) — Moves windows when maximized to an empty workspace so every window has its workspace
 

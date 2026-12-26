@@ -1,13 +1,24 @@
-# Upstream reports
+# Upstream reports and local changes
 
-Reports drafted for filing upstream, with where each goes and what to check first. Each moves to the build log, with its link, once filed. Before filing one, search the project's issues for a duplicate (done for 9). Reports decided against are listed at the end; their drafts are in this file's history (commit `68641e5`).
+[Notebook](README.md) · [Build](Build%20Configuration.md) · [Build log](Build%20Log/README.md)
 
-Source references are to the versions read on November 2, 2026: systemd `main`, tik 1.5.1 (the version in Tumbleweed), and yast-samba-server `master` (5.0.2).
+I keep the report numbers I used in the build log. A merged change can still take time to reach the installed system, so I record the local workaround separately from the status of the upstream report. The table gives the last disposition recorded in this notebook.
+
+| Report | Result | Follow-up |
+|---|---|---|
+| 2 · systemd-repart | I closed the draft without filing it when I retired tik on [December 5](Build%20Log/2026-12-05.md). | I never established whether a second discard caused the installation delay. |
+| 5 · chrony | I filed [bsc#1291205](https://bugzilla.opensuse.org/show_bug.cgi?id=1291205) on November 21. | Recheck the packaged clock settings before removing `90-tcbl-rtc.conf`. |
+| 9 · sdbootutil | [Issue 483](https://github.com/openSUSE/sdbootutil/issues/483) and [pull request 484](https://github.com/openSUSE/sdbootutil/pull/484). The patch merged on November 21. | Check the boot entries for the running snapshot and a different snapshot. |
+| 10 · tuned | I filed [bsc#1293386](https://bugzilla.opensuse.org/show_bug.cgi?id=1293386) on December 4. | I verified the tmpfiles change on [Build16.1](Test%20Results/Agama%20VM/Build16.1.md). I can drop it when the package supplies the rule. |
+
+I checked systemd `main`, tik 1.5.1 and yast-samba-server `master` (5.0.2) on November 2. I give later observations with each report. Earlier drafts I decided against filing remain in commit `68641e5`. I also considered reporting the [suspend at logout while docked](Personal/Thunderbolt%20dock.md#logout-with-the-lid-closed). I need to repeat the test before deciding whether to report it against logind or GDM.
+
+I stopped tracking [systemd issue 38829](https://github.com/systemd/systemd/issues/38829) on December 5 when Benchtop stopped installing with systemd-repart. That issue concerned [synchronous discard in the generated fstab](Build%20Log/2026-10-27.md). The draft below concerned a second discard while formatting the disk.
 
 ## 2. systemd: mkfs.btrfs discards again after `--empty=force` has discarded the whole disk
 
 - Where: <https://github.com/systemd/systemd/issues> (bug report form; component systemd-repart).
-- Status: the code path is confirmed in `main`; that it causes the pause is likely, not proven. TCBL's installer already passes `--nodiscard` to mkfs.btrfs; the install test that would show whether the pause is gone is still pending. Before filing: fill in the systemd version from the installer (`systemctl --version`), and add the result of the install test. Dropped December 5, 2026: tik is retired and TCBL no longer installs with systemd-repart, so that test will not be run; not filed.
+- **Closed without filing.** I confirmed the code path in `main`, but I did not trace the pause. The tik installer already passed `--nodiscard` to mkfs.btrfs. I retired it on December 5 before I could record the installer’s systemd version with `systemctl --version` and run the proposed comparison. I retained the original draft below.
 
 Title:
 
@@ -151,7 +162,7 @@ I tried that line in /etc/tmpfiles.d: the directory got tuned_log_t and tuned-pp
 Same denial on the forum in September: https://forums.opensuse.org/t/tuned-ppd-service-start-error/195986
 ~~~
 
-## Not filed (decided November 20, 2026)
+## Other reports I decided against filing on November 20, 2026
 
 - 1. yast2-samba-server, `Supplements: samba`: YaST is being retired, and TCBL is not affected (its base pattern conflicts with `yast2`).
 - 3. tik, end the session instead of powering off on a failure: specific to TCBL's image, which is also a live system; Aeon's installer image is not.
